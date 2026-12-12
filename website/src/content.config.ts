@@ -28,10 +28,16 @@ const hypotheses = defineCollection({
     confidence: z.enum(['low', 'moderate', 'high']),
     kind: z.string().min(1),
     analysisStatus: z.enum(['not-started', 'planned', 'in-progress', 'infeasible', 'completed']).default('not-started'),
+    analysisOutcome: z.enum(['conditional-support', 'contradiction', 'inconclusive']).optional(),
+    analysisResult: z.string().min(1).optional(),
     assumptions: z.array(z.string().min(1)).min(1),
     falsification: z.array(z.string().min(1)).min(1),
     analysis: z.string().min(1),
-  }).strict().refine(data => data.updated >= data.date, 'Update date precedes initial date'),
+  }).strict().refine(data => data.updated >= data.date, 'Update date precedes initial date')
+    .refine(data => data.analysisStatus === 'completed'
+      ? Boolean(data.analysisOutcome && data.analysisResult)
+      : data.analysisOutcome === undefined && data.analysisResult === undefined,
+    'A completed analysis requires an outcome and result link; unfinished analyses cannot claim a result'),
 });
 
 const literature = defineCollection({

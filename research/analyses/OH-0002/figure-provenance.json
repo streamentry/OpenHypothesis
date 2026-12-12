@@ -1,0 +1,48 @@
+{
+  "generator": "tools/plot_bulk_results.py",
+  "generator_sha256": "223a8f84fef61606f1c85b1ae05471d400ee593a5daddcbe9d0954235174e236",
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "figure_license": "CC-BY-4.0 for original plots; source data retain their own terms",
+  "new_inferential_fits_performed": false,
+  "inputs": [
+    {
+      "path": "research/analyses/OH-0002/results.json",
+      "sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d"
+    },
+    {
+      "path": "research/analyses/OH-0002/replication/results.json",
+      "sha256": "8039c699ed5fd68aa8f52d9eb3395764fb2e52e9c8c82ca744647092e042c80e"
+    },
+    {
+      "path": "research/analyses/OH-0002/qc-followup/results.json",
+      "sha256": "c2e41fb05fd9b05d64a05275d499267c1dd27b3e7d40049cbcdd271edb5e7a06"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/analyses/OH-0002/library-depth.png",
+      "sha256": "724d11c9fcd714de40c674909b1649817a7b03cea212c722f3fa3b7decfeab7e"
+    },
+    {
+      "path": "research/analyses/OH-0002/library-depth.svg",
+      "sha256": "12d39a758cec1e6c1a95fa1b82ecc6e5779677aefa66313fef0c78143152258f"
+    },
+    {
+      "path": "research/analyses/OH-0002/replication/association.png",
+      "sha256": "9d5f7d9a38fc195367dd0e338d9c328466dbc3d16f4ffc3cb915fa085a68d4a1"
+    },
+    {
+      "path": "research/analyses/OH-0002/replication/association.svg",
+      "sha256": "a304a7a9416489efc3fd5705ffbed9d3f8223c8815c6d7927098571d9191e1f9"
+    },
+    {
+      "path": "research/analyses/OH-0002/qc-followup/association.png",
+      "sha256": "ee25c3a6bf7dc9e127fbab81d533c51435f9922446e171b8a47b3415bf8f7d2e"
+    },
+    {
+      "path": "research/analyses/OH-0002/qc-followup/association.svg",
+      "sha256": "bb74017effb39a387c6c8b5347d9e9ae14adee1c88b5d83dc3595f1bbf694ba4"
+    }
+  ]
+}

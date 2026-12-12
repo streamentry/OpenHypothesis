@@ -103,6 +103,12 @@ export function verifyBuild(directory = 'dist', config = readSiteConfig()) {
   for (const entry of catalog.hypotheses) {
     assert.ok(entry.status && entry.confidence && entry.analysisStatus && entry.falsification.length && entry.sources.length);
     assert.ok(existsSync(localFile(new URL(entry.url))));
+    if (entry.analysisStatus === 'completed') {
+      assert.ok(['conditional-support', 'contradiction', 'inconclusive'].includes(entry.analysisOutcome), 'Completed analysis has a bounded outcome');
+      assert.match(entry.analysisResult, /^https:\/\/github\.com\/streamentry\/OpenHypothesis\/blob\/main\/research\/analyses\//, 'Completed result links to its auditable report');
+      const page = readFileSync(localFile(new URL(entry.url)), 'utf8');
+      assert.ok(page.includes(`Computational result: ${entry.analysisOutcome.replaceAll('-', ' ')}`), 'Result is visible apart from editorial status');
+    }
     if (entry.id === 'OH-0001') {
       assert.equal(entry.status, 'draft');
       assert.equal(entry.analysisStatus, 'infeasible');

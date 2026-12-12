@@ -1,0 +1,241 @@
+name: Research prerelease
+
+on:
+  workflow_run:
+    workflows: [Research checks]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-prerelease-main
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'streamentry/OpenHypothesis' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.repository.full_name == github.repository &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.manifest.outputs.ready }}
+      manifest_sha256: ${{ steps.manifest.outputs.manifest_sha256 }}
+      notes_sha256: ${{ steps.manifest.outputs.notes_sha256 }}
+    steps:
+      - name: Require a successful check of the current main commit
+        id: source
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const repository = context.payload.repository;
+            if (context.eventName !== 'workflow_run' || run.name !== 'Research checks' ||
+                run.event !== 'push' || run.status !== 'completed' || run.conclusion !== 'success' ||
+                run.head_branch !== 'main' || run.repository?.id !== repository.id ||
+                run.head_repository?.id !== repository.id || !/^[0-9a-f]{40}$/.test(run.head_sha)) {
+              throw new Error('The triggering run is not an eligible same-repository main push.');
+            }
+            const {data: main} = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+            const eligible = main.object.type === 'commit' && main.object.sha === run.head_sha;
+            core.setOutput('eligible', String(eligible));
+            if (!eligible) core.notice('Main has advanced; this checked revision will not be released.');
+
+      - name: Check out only the revision that passed Research checks
+        if: steps.source.outputs.eligible == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Validate the explicit release decision and checked-in notes
+        id: manifest
+        if: steps.source.outputs.eligible == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const crypto = require('node:crypto');
+            const root = fs.realpathSync(process.env.GITHUB_WORKSPACE);
+            function checkedFile(relative) {
+              if (typeof relative !== 'string' || relative.length > 240 ||
+                  !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(relative) ||
+                  relative.split('/').some(part => !part || part === '.' || part === '..')) {
+                throw new Error('Release paths must be ordinary repository-relative file paths.');
+              }
+              let current = root;
+              for (const part of relative.split('/')) {
+                current = path.join(current, part);
+                if (fs.lstatSync(current).isSymbolicLink()) throw new Error('Release inputs may not be symlinks.');
+              }
+              if (!fs.statSync(current).isFile()) throw new Error('Release input is not a regular file.');
+              return fs.readFileSync(current);
+            }
+            const raw = checkedFile('release-manifest.json');
+            if (raw.length > 16384) throw new Error('Release manifest is unexpectedly large.');
+            const manifest = JSON.parse(raw.toString('utf8'));
+            const keys = ['schemaVersion', 'ready', 'version', 'releaseNotes', 'prerelease'];
+            if (!manifest || Array.isArray(manifest) || typeof manifest !== 'object' ||
+                Object.keys(manifest).length !== keys.length || keys.some(key => !(key in manifest)) ||
+                manifest.schemaVersion !== 1 || typeof manifest.ready !== 'boolean' ||
+                manifest.prerelease !== true || typeof manifest.version !== 'string' ||
+                !/^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.test(manifest.version) ||
+                typeof manifest.releaseNotes !== 'string' || !manifest.releaseNotes.endsWith('.md') ||
+                !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(manifest.releaseNotes) ||
+                manifest.releaseNotes.split('/').some(part => !part || part === '.' || part === '..')) {
+              throw new Error('Invalid release manifest; require explicit readiness, numeric vX.Y.Z and Markdown notes.');
+            }
+            core.setOutput('ready', String(manifest.ready));
+            if (!manifest.ready) {
+              core.notice('The checked-in release manifest is not ready; no publication is requested.');
+              return;
+            }
+            const notes = checkedFile(manifest.releaseNotes);
+            if (!notes.toString('utf8').trim() || notes.length > 65536) throw new Error('Release notes are empty or too large.');
+            core.setOutput('manifest_sha256', crypto.createHash('sha256').update(raw).digest('hex'));
+            core.setOutput('notes_sha256', crypto.createHash('sha256').update(notes).digest('hex'));
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact successful revision without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Publish an experimental prerelease without retagging
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          PREPARED_MANIFEST_SHA256: ${{ needs.prepare.outputs.manifest_sha256 }}
+          PREPARED_NOTES_SHA256: ${{ needs.prepare.outputs.notes_sha256 }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const crypto = require('node:crypto');
+            const run = context.payload.workflow_run;
+            const repository = context.payload.repository;
+            const sha = run.head_sha;
+            if (context.eventName !== 'workflow_run' || run.name !== 'Research checks' ||
+                run.event !== 'push' || run.status !== 'completed' || run.conclusion !== 'success' ||
+                run.head_branch !== 'main' || run.repository?.id !== repository.id ||
+                run.head_repository?.id !== repository.id || !/^[0-9a-f]{40}$/.test(sha)) {
+              throw new Error('Refusing publication from an ineligible triggering run.');
+            }
+            async function requireCurrentMain() {
+              const {data: main} = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+              if (main.object.type !== 'commit' || main.object.sha !== sha) {
+                throw new Error('Main advanced after preparation; no new release may be published from this run.');
+              }
+            }
+            await requireCurrentMain();
+            const root = fs.realpathSync(process.env.GITHUB_WORKSPACE);
+            function checkedFile(relative) {
+              if (typeof relative !== 'string' || relative.length > 240 ||
+                  !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(relative) ||
+                  relative.split('/').some(part => !part || part === '.' || part === '..')) {
+                throw new Error('Unsafe release input path.');
+              }
+              let current = root;
+              for (const part of relative.split('/')) {
+                current = path.join(current, part);
+                if (fs.lstatSync(current).isSymbolicLink()) throw new Error('Release inputs may not be symlinks.');
+              }
+              if (!fs.statSync(current).isFile()) throw new Error('Release input is not a regular file.');
+              return fs.readFileSync(current);
+            }
+            const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+            const raw = checkedFile('release-manifest.json');
+            if (digest(raw) !== process.env.PREPARED_MANIFEST_SHA256) throw new Error('Prepared manifest changed.');
+            const manifest = JSON.parse(raw.toString('utf8'));
+            if (manifest.ready !== true || manifest.prerelease !== true ||
+                !/^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.test(manifest.version)) {
+              throw new Error('An explicit valid prerelease decision is required.');
+            }
+            const notes = checkedFile(manifest.releaseNotes);
+            if (digest(notes) !== process.env.PREPARED_NOTES_SHA256) throw new Error('Prepared notes changed.');
+            const version = manifest.version;
+            async function readTag() {
+              try { return (await github.rest.git.getRef({...context.repo, ref: `tags/${version}`})).data; }
+              catch (error) { if (error.status === 404) return null; throw error; }
+            }
+            async function tagCommit(reference) {
+              if (!reference) throw new Error('The release tag is missing.');
+              let object = reference.object;
+              const seen = new Set();
+              for (let depth = 0; depth < 16; depth++) {
+                if (object.type === 'commit') return object.sha;
+                if (object.type !== 'tag' || seen.has(object.sha)) throw new Error('Invalid tag object chain.');
+                seen.add(object.sha);
+                object = (await github.rest.git.getTag({...context.repo, tag_sha: object.sha})).data.object;
+              }
+              throw new Error('Annotated tag nesting is too deep.');
+            }
+            async function existingRelease() {
+              // Listing also detects drafts, which must never be overwritten.
+              const all = await github.paginate(github.rest.repos.listReleases, {...context.repo, per_page: 100});
+              const matches = all.filter(release => release.tag_name === version);
+              if (matches.length > 1) throw new Error('Multiple releases already use this version.');
+              return matches[0] || null;
+            }
+            function verifyPublishedPrerelease(release) {
+              if (release.draft || release.prerelease !== true) {
+                throw new Error('An existing draft/stable release will not be changed by this workflow.');
+              }
+              core.notice(`Prerelease already exists at the tested commit; preserving it: ${release.html_url}`);
+            }
+            let tag = await readTag();
+            if (tag && await tagCommit(tag) !== sha) throw new Error('Existing tag points to a different commit; refusing to move it.');
+            const previous = await existingRelease();
+            if (previous) {
+              if (!tag) throw new Error('An existing release has no matching tag; refusing to alter it.');
+              if (await tagCommit(await readTag()) !== sha) throw new Error('Existing release tag changed to another commit.');
+              verifyPublishedPrerelease(previous);
+              return;
+            }
+            if (!tag) {
+              await requireCurrentMain();
+              try { await github.rest.git.createRef({...context.repo, ref: `refs/tags/${version}`, sha}); }
+              catch (error) { if (error.status !== 422) throw error; }
+              // A concurrent creator may have won; never update or force a ref.
+              tag = await readTag();
+              if (await tagCommit(tag) !== sha) throw new Error('New/existing tag does not resolve to the tested commit.');
+            }
+            await requireCurrentMain();
+            if (await tagCommit(await readTag()) !== sha) throw new Error('Tag changed before publication.');
+            const sourceUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${sha}`;
+            const body = notes.toString('utf8').trim() + '\n\n---\n\n' +
+              '**Experimental research prerelease.** Scientific records retain their stated editorial status; ' +
+              'passing computational checks does not constitute human scientific review or biological validation.\n\n' +
+              `Source commit: [${sha}](${sourceUrl})\n\n` +
+              `Verified CI: [Research checks run ${run.id}](${run.html_url})\n`;
+            try {
+              const {data: release} = await github.rest.repos.createRelease({
+                ...context.repo, tag_name: version, target_commitish: sha,
+                name: `OpenHypothesis ${version} — experimental research draft`,
+                body, draft: false, prerelease: true, make_latest: 'false', generate_release_notes: false
+              });
+              core.notice(`Published prerelease: ${release.html_url}`);
+              await core.summary.addHeading('Published experimental prerelease')
+                .addLink(version, release.html_url).addRaw(`\n\nSource commit: ${sha}\n`).write();
+            } catch (error) {
+              if (error.status !== 422) throw error;
+              const concurrent = await existingRelease();
+              if (!concurrent || await tagCommit(await readTag()) !== sha) throw error;
+              verifyPublishedPrerelease(concurrent);
+            }

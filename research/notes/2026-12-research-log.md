@@ -15,3 +15,29 @@ Reusable outputs include metadata-audit code, source and checksum records, point
 ## 12 December (later): independent-cohort screen, rounds 1–2 (GSE280513 ineligible)
 
 The [cohort screen](../analyses/OH-0001/cohort-screen.md) fixed eligibility rules before any outcome access, then checked TMS's other ages and seven external sources. TMS cannot be rescued without changing the contrast. Direct NCBI GEO SOFT metadata inspection of the strongest unsorted lead (`GSE280513`, Sinha et al., Hepatology 2026, PMID 40622856) showed only 4 samples total (2 young 2-month-old vs 2 aged 30-month-old male mice), failing the ≥4-mice-per-arm floor without viewing any expression matrix or Cd38 value. Five other external studies fail on accession, sample count, cell sorting or age-batch confounding, and Lin 2024 (PMID 38334462) has no PMC full text or NCBI GEO link. No eligible cohort is verified; OH-0001 remains `draft / analysis infeasible`, with an Owner Decision Packet recorded for the next fork.
+
+## 12 December (continued): OH-0002 executed; failure and contrary evidence retained
+
+The project owner authorized continued work. The team proceeded with a separately scoped bulk-RNA question rather than changing OH-0001's eligibility rules. The [PR #5 cohort screen and Owner Decision Packet](../analyses/OH-0001/cohort-screen.md) remain the historical record of that earlier fork; the bulk-analysis path has now been executed. The [OH-0002 report](../analyses/OH-0002/report.md) contains the consolidated methods, results and limitations.
+
+Three outcomes must remain separate:
+
+| Execution | Outcome | What changed the research decision |
+| --- | --- | --- |
+| Original GSE132040, 35 male liver records | **Analysis infeasible** | Median-ratio normalization had only 10 all-positive reference genes against a frozen minimum of 1,000. One retained library had only 22 mouse gene-assigned counts. No primary model or sensitivity family was fitted. |
+| Separately frozen post-QC GSE132040 follow-up, 33 records | **Inconclusive; exploratory** | The inherited four-million gene-assigned-count threshold removed two libraries. Both primary age intervals cross zero. This choice was made after parent QC and knowledge of the independent contrary result; its own coefficients were fitted only after a separate public freeze. |
+| Separate GSE291420 cohort, 45 male liver samples | **Contradiction of the narrow positive prediction on supplied values** | The marker-adjusted primary age interval lies below zero; the unadjusted interval crosses zero. All 94 sensitivity age slopes are negative. Exact normalization provenance remains unresolved, so this remains a provisional directional repeat. |
+
+The original analysis's [format amendment](../analyses/OH-0002/format-amendment-v1.1.md) preserves the initial schema stop and documents the deposited symbol format and annotation before regression. The [post-QC plan](../analyses/OH-0002/qc-followup/plan.md) records the prior information and fixed subset; it does not overwrite the original failure. The [independent-cohort screen](2026-12-12-morsy-cohort-screen.md) and [repeat protocol](../analyses/OH-0002/replication/plan.md) retain sample aliases and the raw/normalized-value conflict instead of resolving that conflict from a favorable or unfavorable result.
+
+A separate AI software/methods reviewer reconstructed the executed models and checked the numerical outputs. Offline verification checks the recorded source identities, freeze history, code provenance, execution records and artifacts. This is an audit of computation, not human scientific review or biological validation. Marker adjustment does not identify macrophage fractions, cell-intrinsic induction or causality.
+
+**Decision:** retain the original infeasibility, the exploratory inconclusive result and the provisional contrary result together. No positive confirmation is claimed. Human domain review, compatible independent raw-count evidence and evidence of actual outside usefulness remain open.
+
+## 12 December: reproducible acquisition and release capability
+
+`npm run reproduce:bulk` now acquires the checksum-pinned inputs without rewriting the original execution record, then verifies all three OH-0002 executions. A fresh reproduction requires full Git history containing the three public freeze commits; source ZIPs and incomplete shallow clones cannot satisfy those historical checks. The [tool guide](../../tools/README.md) documents the command and commits.
+
+A [versioned prerelease workflow](../../.github/workflows/release.yml) and [release guide](../../docs/releasing.md) are available. Publication requires an explicitly ready manifest, successful same-repository main-push CI and the exact current tested SHA. Existing tags/releases are preserved. This entry records capability, not an issued release or completed deployment.
+
+The [Pages workflow](../../.github/workflows/pages.yml) remains a separate deployment path requiring repository configuration and verification of the actual public site. A GitHub release, successful build, AI review or passing test suite does not establish a live site, human editorial approval, researcher adoption, citation impact or completion of the longer-term project mission.

@@ -11,7 +11,7 @@ npm run verify
 npm run dev
 ```
 
-The default URL is `http://localhost:4321`. Without `SITE_URL`, every HTML page is `noindex`, `robots.txt` disallows crawling, and the sitemap contains no indexable URLs. No production domain or deployment is configured.
+The default URL is `http://localhost:4321`. Without `SITE_URL`, every HTML page is `noindex`, `robots.txt` disallows crawling, and the sitemap contains no indexable URLs. The repository includes an opt-in GitHub Pages deployment workflow; its presence does not establish that Pages is enabled or a site is live.
 
 ## Build for a chosen destination
 
@@ -25,6 +25,14 @@ SITE_URL=https://openhypothesis.test BASE_PATH=/research/ npm run verify
 ```
 
 Use the same variables for `build`, `verify` and `preview`. Do not override only Astro's `--site`/`--base` CLI flags: site links and metadata share the environment configuration. `npm run verify:matrix` builds and validates both local-preview and public-subpath scenarios in ignored `verification-builds/` directories.
+
+## Deploy to GitHub Pages
+
+[The Pages workflow](../.github/workflows/pages.yml) builds and verifies `https://streamentry.github.io/OpenHypothesis/` on `main`, using `SITE_URL=https://streamentry.github.io` and `BASE_PATH=/OpenHypothesis/`. The build job is read-only; only its separate deployment job receives Pages/OIDC write permissions.
+
+Before the first publication, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**. Then run **Actions → GitHub Pages → Run workflow** on `main` with `deploy=true`. The default manual input is `false`, which builds without publishing. Add the repository Actions variable `PAGES_ENABLED=true` only when automatic publication after pushes to `main` is desired. Merging the workflow with that variable unset does not attempt a deployment.
+
+See the [deployment guide](../docs/deployment.md) for exact settings, trigger behavior, pinned action revisions, live verification and recovery. No custom domain, additional secret or separate deployment branch is needed for this path.
 
 ## Content and scientific status
 
@@ -51,4 +59,4 @@ To regenerate the typographic PNG, run `python3 scripts/create-social-card.py` i
 - [Markdown processors and plugins](https://docs.astro.build/en/guides/markdown-content/)
 - [Static endpoints](https://docs.astro.build/en/guides/endpoints/) and [build CLI](https://docs.astro.build/en/reference/cli-reference/)
 
-Dependencies are pinned in `package.json` and `package-lock.json`. No deployment action or live-site claim is included in this milestone.
+Dependencies are pinned in `package.json` and `package-lock.json`; deployment actions are pinned to verified full commit revisions. Record an actual successful deployment and check its live URL before describing the site as published.

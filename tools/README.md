@@ -1,8 +1,48 @@
 # Computational tools
 
+## Reproduce the three executed bulk analyses
+
+Use a full Git clone, Python 3.12 and the numerical dependencies pinned in [requirements-analysis.txt](../requirements-analysis.txt). Node.js 20+ runs the repository command aliases and standard-library JavaScript tools.
+
+```sh
+python3 -m pip install -r requirements-analysis.txt
+npm run test:numerical
+npm run reproduce:bulk
+```
+
+`reproduce:bulk` first runs `tools/acquire_bulk_inputs.py --download`, which fills the ignored raw-data caches and validates the four pinned source files (about 73 MB total). It then runs `npm run verify:bulk`, reproducing all three numerical records and checking their recorded provenance and artifacts. **Acquisition does not overwrite published outputs or parent execution records.** With all inputs already cached, run:
+
+```sh
+npm run verify:bulk
+```
+
+The verification stage is offline and does not rewrite results. Re-running the original analysis in writing mode would change its execution record, which the exploratory follow-up deliberately pins. Use the acquisition-plus-verification command for reproduction instead.
+
+| Runner / record | Preserved outcome | Evidence role |
+| --- | --- | --- |
+| [bulk_analysis.py](bulk_analysis.py), [original outputs](../research/analyses/OH-0002/results.json) | **Analysis infeasible**, n=35 | The median-ratio reference-gene gate failed. No primary regression or sensitivity coefficients were fitted. |
+| [bulk_qc_followup.py](bulk_qc_followup.py), [follow-up outputs](../research/analyses/OH-0002/qc-followup/results.json) | **Inconclusive**, n=33 | Explicitly post-QC exploratory; separately frozen before fitting its coefficients, after parent QC and external outcome information were known. |
+| [bulk_replication.py](bulk_replication.py), [repeat outputs](../research/analyses/OH-0002/replication/results.json) | **Contradiction on supplied values**, n=45 | Measurement-provisional directional repeat. The adjusted primary interval is negative; the unadjusted interval crosses zero. Raw-count confirmation remains unresolved. |
+
+The [combined report](../research/analyses/OH-0002/report.md) explains interpretation and limitations. The original [format amendment](../research/analyses/OH-0002/format-amendment-v1.1.md) preserves the initial schema stop and documents the supplied gene-symbol format, external annotation and exclusions. The [follow-up](../research/analyses/OH-0002/qc-followup/plan.md) and [repeat](../research/analyses/OH-0002/replication/plan.md) each have separate plans, configurations and execution records. A successful verification means the recorded result is reproducible, including an infeasible or contrary result; it does not mean the hypothesis is supported.
+
+### Required Git history
+
+The runners compare checked-in plans/configurations/sample maps against public freeze commits. A source ZIP has no Git object history and cannot perform these checks. A fresh clone must contain these commits:
+
+| Public commit | Role |
+| --- | --- |
+| [d2a07ec2faa20723569a8ae203528f542f7f07ee](https://github.com/streamentry/OpenHypothesis/commit/d2a07ec2faa20723569a8ae203528f542f7f07ee) | Original OH-0002 freeze |
+| [88a4963790d38248f6a6a28fcc98f2a1833873ce](https://github.com/streamentry/OpenHypothesis/commit/88a4963790d38248f6a6a28fcc98f2a1833873ce) | Format amendment and separate GSE291420 protocol freeze |
+| [f84049c17ef6e4d6b3365cc8f8346544575e7924](https://github.com/streamentry/OpenHypothesis/commit/f84049c17ef6e4d6b3365cc8f8346544575e7924) | Post-QC exploratory follow-up freeze |
+
+Clone without `--depth`. If an existing checkout is shallow, obtain its full history with `git fetch --unshallow origin`. Fetch any missing pinned public commit from `origin` before verification; do not disable the freeze checks. The exact three verification invocations, including the original format-amendment argument, are maintained in [package.json](../package.json).
+
+The Python tests use synthetic values and independent numerical calculations to exercise normalization, HC3 intervals, sample/identifier gates, complete sensitivity families, decision priority, source integrity and read-only verification. Real-data reproduction uses the separately recorded source inputs and outputs. CI's numerical tests do not download or validate a biological result by themselves.
+
 ## Reproduce the executed metadata audit
 
-The only executed real-data study so far is the OH-0001 metadata feasibility audit. Python 3.10+ is sufficient for its standard-library-only script; CI uses Python 3.12. It does not read expression matrices.
+The OH-0001 metadata feasibility audit remains a separate standard-library-only task. Python 3.10+ is sufficient for its script; CI uses Python 3.12. It does not read expression matrices, and the later OH-0002 analyses do not change its original stop decision.
 
 ```sh
 python3 tools/tms_metadata.py --download

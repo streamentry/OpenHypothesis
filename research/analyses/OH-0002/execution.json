@@ -1,0 +1,68 @@
+{
+  "classification": "analysis_infeasible",
+  "command": [
+    "python3",
+    "tools/bulk_analysis.py",
+    "--protocol",
+    "research/analyses/OH-0002/protocol-v1.1.json",
+    "--freeze-commit",
+    "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "--amendment-commit",
+    "88a4963790d38248f6a6a28fcc98f2a1833873ce"
+  ],
+  "executed_at_utc": "2026-12-12T10:07:44.520578+00:00",
+  "output_hashes": {
+    "model-results.csv": {
+      "bytes": 377,
+      "sha256": "9d19065f0996b38afe8822152c697981587209de1b8cb3a2d32466002eddaeae"
+    },
+    "results.json": {
+      "bytes": 50440,
+      "sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d"
+    },
+    "sample-derived.csv": {
+      "bytes": 6036,
+      "sha256": "0f5e48339db227b6d80a3ae7df32fc30a2386f255abbb404cad67b4199072100"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "provenance": {
+    "annotation_source": {
+      "bytes": 26367716,
+      "filename": "gencode.vM19.annotation.gtf.gz",
+      "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz"
+    },
+    "candidate_samples_sha256": "ab933f4bfe0ce995b1ad374481d4e92fdd5b576ca9274ba646f343b709f427d7",
+    "counts": {
+      "bytes": 40106215,
+      "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz"
+    },
+    "engine_sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6",
+    "format_amendment_sha256": "02b760ea1b5bf3c5a1d8bd6fde5e80719390b9dc72ab676a7f0c11f1496c4791",
+    "format_parser_sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b",
+    "metadata": {
+      "bytes": 17294,
+      "filename": "GSE132040_MACA_Bulk_metadata.csv.gz",
+      "sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430"
+    },
+    "numerical_versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "plan_sha256": "2bd19f075549af0b2e1b138e7f15307b2cdacc3d722ea6661f25bb321867eb45",
+    "protocol_sha256": "35ad37e95f6200fed9834701dfd02105f7f7738c0db466b96ab41161e34d8e29",
+    "public_format_amendment_commit": "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "public_format_amendment_url": "https://github.com/streamentry/OpenHypothesis/commit/88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "public_freeze_commit": "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "verification_tolerances": {
+      "absolute": 1e-10,
+      "relative": 1e-09
+    }
+  },
+  "python": "3.12.16",
+  "raw_count_matrix_redistributed": false
+}

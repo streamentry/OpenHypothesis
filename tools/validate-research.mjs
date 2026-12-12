@@ -1,9 +1,11 @@
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const statuses = new Set(['draft', 'reviewed', 'tested', 'superseded', 'rejected']);
 const confidenceLevels = new Set(['low', 'moderate', 'high']);
+const analysisStatuses = new Set(['not-started', 'planned', 'in-progress', 'infeasible', 'completed']);
+const outcomes = new Set(['conditional-support', 'contradiction', 'inconclusive']);
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const date = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
@@ -29,7 +31,13 @@ export function validateHypothesis(source, filename, root) {
     if (url.protocol !== 'https:' || url.username || url.password) fail('sources require public HTTPS URLs without credentials');
   }
   const analysis = resolve(dirname(filename), data.analysis);
-  if (!analysis.startsWith(resolve(root) + sep) || !existsSync(analysis)) fail('analysis must link to an existing file within the repository');
+  if (!analysis.startsWith(resolve(root) + sep) || !existsSync(analysis) || !statSync(analysis).isFile()) fail('analysis must link to an existing file within the repository');
+  if (!analysisStatuses.has(data.analysisStatus ?? 'not-started')) fail('unknown analysis status');
+  if (data.analysisStatus === 'completed') {
+    if (!outcomes.has(data.analysisOutcome) || !text(data.analysisResult)) fail('completed analysis requires a bounded outcome and result link');
+    const result = resolve(dirname(filename), data.analysisResult);
+    if (!result.startsWith(resolve(root) + sep) || !existsSync(result) || !statSync(result).isFile()) fail('analysisResult must link to an existing file within the repository');
+  } else if (data.analysisOutcome !== undefined || data.analysisResult !== undefined) fail('unfinished analysis cannot claim a result');
   const body = source.slice(match[0].length);
   if (!/^## /m.test(body)) fail('research body requires structured sections');
   return data;

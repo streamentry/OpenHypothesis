@@ -10,6 +10,8 @@ const hypothesis = record.collection === 'hypotheses';
 const label = hypothesis ? 'Hypotheses' : 'Literature maps';
 const infeasible = hypothesis && record.data.analysisStatus === 'infeasible';
 const analysis = hypothesis ? resolveRepositoryLink(record.data.analysis, sourcePath(record)) : null;
+const result = hypothesis && record.data.analysisResult ? resolveRepositoryLink(record.data.analysisResult, sourcePath(record)) : null;
+const outcome = hypothesis ? record.data.analysisOutcome?.replaceAll('-', ' ') : null;
 const feasibility = record.collection === 'hypotheses' && record.data.analysisStatus === 'infeasible'
   ? resolveRepositoryLink(path.posix.join(path.posix.dirname(record.data.analysis), 'feasibility.md'), sourcePath(record))
   : null;
@@ -29,12 +31,18 @@ const feasibility = record.collection === 'hypotheses' && record.data.analysisSt
           <div><dt>Updated</dt><dd><time datetime={record.data.updated}>{formatDate(record.data.updated)}</time></dd></div>
           {hypothesis && <div><dt>Confidence</dt><dd>{record.data.confidence}</dd></div>}
           {hypothesis && <div><dt>Analysis status</dt><dd>{record.data.analysisStatus.replaceAll('-', ' ')}</dd></div>}
+          {outcome && <div><dt>Computational outcome</dt><dd>{outcome}</dd></div>}
         </dl>
       </header>
       {infeasible && <aside class="notice notice-warning" aria-label="Analysis eligibility">
         <h2>Analysis stopped at the feasibility check</h2>
         <p>The proposed dataset does not meet the declared eligibility criteria. This is an inconclusive research record, with no support or refutation of the biological prediction.</p>
         <a href={feasibility}>Read the sample audit and stop decision <span aria-hidden="true">↗</span></a>
+      </aside>}
+      {result && <aside class="notice" aria-label="Completed computational analysis">
+        <h2>Computational result: {outcome}</h2>
+        <p>The computational work recorded here has been executed. The report separates protocol stops, exploratory analyses and individual study outcomes. These results do not establish a biological mechanism.</p>
+        <a href={result}>Read the results, figures and reproduction record <span aria-hidden="true">↗</span></a>
       </aside>}
       {record.data.status === 'draft' && <p class="draft-note"><strong>Working draft.</strong> This record has not received independent human domain review. Editorial status and biological validation are separate.</p>}
       <div class="article-grid">
@@ -43,6 +51,7 @@ const feasibility = record.collection === 'hypotheses' && record.data.analysisSt
           <h2>Trace this record</h2>
           <a href={repositoryUrl(sourcePath(record))}>Canonical source on GitHub <span aria-hidden="true">↗</span></a>
           {analysis && <a href={analysis}>Versioned analysis plan <span aria-hidden="true">↗</span></a>}
+          {result && <a href={result}>Full computational result <span aria-hidden="true">↗</span></a>}
           <a href={withBase('methodology/')}>Evidence & review standards</a>
           <h2>Topics</h2>
           <ul class="tag-list">{record.data.tags.map(tag => <li>{tag}</li>)}</ul>

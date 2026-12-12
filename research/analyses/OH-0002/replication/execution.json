@@ -1,0 +1,64 @@
+{
+  "classification": "contradiction",
+  "command": [
+    "python3",
+    "tools/bulk_replication.py",
+    "--freeze-commit",
+    "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "--download"
+  ],
+  "executed_at_utc": "2026-12-12T10:08:30.026075+00:00",
+  "independent_raw_count_replication_gate": "unresolved",
+  "measurement_provisional": true,
+  "output_hashes": {
+    "matrix-source.json": {
+      "bytes": 341,
+      "sha256": "d2cf86367f9a4c6c368ce0d17e7646637d548c7b676671a3bc4de49593ec97fd"
+    },
+    "model-results.csv": {
+      "bytes": 67817,
+      "sha256": "c9ca915af57aadad7d9ec40c80b054ae1237291c7baea47694230b7c493c2398"
+    },
+    "results.json": {
+      "bytes": 756828,
+      "sha256": "8039c699ed5fd68aa8f52d9eb3395764fb2e52e9c8c82ca744647092e042c80e"
+    },
+    "sample-derived.csv": {
+      "bytes": 10974,
+      "sha256": "5a1e0090d6a04e63cd4303bc3dbccfc2c72587aea6601addbc13c096293eb8e3"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "provenance": {
+    "engine_sha256": "c57cb401fe763e60eadbd09bc83a01b5ab8078e5b4ee4b352fc323ab6c4a6f3c",
+    "independent_raw_count_replication_gate": "unresolved",
+    "matrix": {
+      "bytes": 6336587,
+      "filename": "GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "measurement_provisional": true,
+      "sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz"
+    },
+    "measurement_provisional": true,
+    "numerical_versions": {
+      "numpy": "2.3.5",
+      "python": "3.12.16",
+      "scipy": "1.17.0"
+    },
+    "plan_sha256": "33d75fb1ea05bb9f6e5fc18c9bfa82482510e8282757481bfaace852f19b73c1",
+    "protocol_sha256": "4077fdb22e63694e823e8dc837ff02b4819a1c0ed5cc1c556c003e509f4e48fb",
+    "public_freeze_commit": "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "sample_map_sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+    "shared_engine": {
+      "bytes": 42960,
+      "filename": "tools/bulk_analysis.py",
+      "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+    },
+    "verification_tolerances": {
+      "absolute": 1e-10,
+      "relative": 1e-09
+    }
+  },
+  "raw_matrix_redistributed": false
+}
