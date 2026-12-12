@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use OpenHypothesis, cite the specific research record and commit or release; proposals are not validated findings."
+title: OpenHypothesis
+type: software
+authors:
+  - name: OpenHypothesis contributors
+repository-code: https://github.com/streamentry/OpenHypothesis
+abstract: "Open, AI-assisted mechanistic hypothesis development and computational research in biology and aging."

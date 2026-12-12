@@ -1,0 +1,12 @@
+{
+  "name": "openhypothesis-research",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tools/decompose.test.mjs",
+    "decompose": "node tools/decompose.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
