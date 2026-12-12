@@ -2,7 +2,7 @@
 
 The finite target for **v0.1** is a reusable, auditable research workflow demonstrated on public data. A release can contain null, contradictory or inconclusive results. A successful build, a plausible mechanism, or a favorable AI review does not establish a biological finding.
 
-This document defines acceptance criteria; it does not announce a version tag, published release, DOI, live website, human editorial approval, or completion of the long-term project mission.
+This document defines acceptance criteria and records the verified v0.1.0 experimental prerelease below. It does not claim a DOI, live website, human editorial approval or completion of the long-term project mission.
 
 ## Required evidence for v0.1
 
@@ -57,19 +57,19 @@ After a deployment, verify the actual HTTPS page, a research record, the subpath
 
 ## Release validation record
 
-This record is prepared with the candidate and updated after observed distribution. The [prerelease workflow](../.github/workflows/release.yml) adds the exact successful main SHA and CI URL to the actual release notes. Pending entries remain unresolved; a workflow definition is not evidence of publication.
+Updated after observed distribution on 12 December 2026. The release tag, published prerelease object, successful main CI and publisher completion were checked directly. The [prerelease workflow](../.github/workflows/release.yml) also appends the exact successful main SHA and CI URL to the actual release notes.
 
 | Item | Evidence |
 | --- | --- |
-| Candidate commit | The exact tested main commit is recorded automatically in the published prerelease; candidate merge and publication are pending at this edit. |
+| Released commit | [`eb0f91bf9b45605fee83a203913a65fc9c9589b5`](https://github.com/streamentry/OpenHypothesis/commit/eb0f91bf9b45605fee83a203913a65fc9c9589b5), merged by [PR #7](https://github.com/streamentry/OpenHypothesis/pull/7). The `v0.1.0` tag resolves exactly to this commit. |
 | Frozen plan and executed result | [OH-0002 report](../research/analyses/OH-0002/report.md): original freeze `d2a07ec`, format amendment/independent repeat `88a4963`, separately exploratory follow-up `f84049c`. Original failure, exploratory inconclusive result and measurement-provisional contrary repeat are all retained. |
-| Documented reproduction command and result | `npm run reproduce:bulk` acquires pinned sources without rewriting outputs, then verifies the three executions. The independent [review note](../research/notes/OH-0002-code-review.md) records actual re-extraction and all 176 fit comparisons, not only synthetic tests. |
+| Documented reproduction command and result | All three offline verifications passed in a fresh full Git clone of PR #7 head `d4d4afa`, using the checksum-pinned input cache and pinned NumPy/SciPy versions. All three public freeze commits were present; tracked files remained unchanged. Its Git tree `3935f9baaac5af35c4ab60a566b4fdda4beed973` equals the released tree. `npm run reproduce:bulk` safely acquires inputs before those verifications. The [review note](../research/notes/OH-0002-code-review.md) records separate re-extraction and all 176 fit comparisons. |
 | Local verification | 47 Node research tests, 20 metadata tests, 37 numerical tests and 5 website tests passed. Astro reported zero errors/warnings/hints; preview and public-subpath builds each verified nine HTML pages plus discovery files. All three actual analyses passed offline verification. Actionlint 1.7.12 passed for all three workflows; figure input/output digests matched. |
-| CI run and outcome | Required for the exact main commit by the publisher; actual release/CI evidence will be recorded after the candidate merge. |
-| CFF schema validation | The unchanged CFF 1.2.0 file passed the official schema during preparation of [PR #4](https://github.com/streamentry/OpenHypothesis/pull/4). No release date, version or DOI has been invented. Validate again when actual released-version metadata is added. |
+| CI run and outcome | [Release-commit Research checks](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649): research on Node 20 and 24, numerical analysis and website all successful. [Prerelease publisher](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672): preparation and publication both successful. |
+| CFF schema validation | CFF 1.2.0 validated against the official schema after adding the observed release version `0.1.0`, date `2026-12-12`, exact released commit and release URL. No DOI is claimed. |
 | Human editorial review, if any | None recorded. The reasoned AI computational-package assessment is 19/20; unresolved measurement semantics reduce Evidence to 1/2. The human editorial hard gate remains unmet, and both hypotheses remain draft. |
-| Tag/release URL | Candidate version `v0.1.0`, experimental prerelease; not yet claimed as published in this record. See [release notes](../release-notes.md) and the [release procedure](releasing.md). |
-| Live site/deployment, if any | No verified live deployment. Settings activation and the first successful deployment remain required; the workflow is opt-in. |
+| Tag/release URL | [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0), published 12 December 2026 at 10:50:57 UTC (17:50:57 Asia/Ho_Chi_Minh). Verified `prerelease: true`, `draft: false`; tag target equals the successful release-commit CI SHA. |
+| Live site/deployment, if any | [Pages build](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287690) and artifact upload succeeded; deployment was skipped as configured. Repository metadata still reported `has_pages: false`, `homepage: null`. Enable Pages with GitHub Actions, then explicitly deploy and verify the public URL. |
 
 ## Long-term mission: evidence that must come from outside the build
 
