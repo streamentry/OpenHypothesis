@@ -79,3 +79,11 @@ The actual annotation download used the original EBI HTTPS URL and succeeded wit
 The result preserves the original infeasibility, provisional contrary repeat, exploratory inconclusive follow-up and same-cohort post-outcome ratio diagnostic. The ratio verifier used Git-backed three-gene derived values rather than a new raw-source re-extraction. The Table S1 workbook measurement audit was not included in this workflow. No outside researcher or human editorial review is represented by project automation.
 
 **Decision:** record fresh-input computational reproduction as achieved for this exact commit and environment. Retain both acquisition failures, all scientific outcome labels and unresolved normalization provenance. Independent human reproduction, domain review and biological evidence remain separate goals.
+
+## 12 December: v0.2.0 published with durable evidence and original freeze history
+
+[v0.2.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.2.0) was published at `6f89305418bbad8c2cd9677d22d2237cf71bdf08` on 12 December 2026, 13:43:23 UTC. Its tag target, successful exact-main CI, publisher jobs and experimental/non-draft GitHub release flags were checked directly. The [release record](../../docs/verification/2026-12-12-v0.2.0-release.json) preserves that evidence. The scientific records themselves remain editorial drafts.
+
+The normal merge retains five existing public protocol commits in release ancestry, correcting their earlier dependence on temporary branches after squash merges. A fresh single-branch clone contained every freeze without additional fetches. This archival connection occurred after the analyses and fresh-input run; original commit objects, dates, scientific files and evidence roles are unchanged. The v0.1.0 release remains intact.
+
+**Decision:** the v0.2 operational distribution milestone is complete. Reset release readiness to false and stamp only the observed version/date/commit in citation metadata. Keep the producer-level normalization question, outside reproduction, human domain review and demonstrated research use open. Additional models on the same unresolved values cannot substitute for those next observations.

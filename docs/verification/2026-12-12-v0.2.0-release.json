@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-12",
+  "repository": "streamentry/OpenHypothesis",
+  "release": {
+    "id": 479507601,
+    "tag": "v0.2.0",
+    "url": "https://github.com/streamentry/OpenHypothesis/releases/tag/v0.2.0",
+    "draft": false,
+    "prerelease": true,
+    "published_at_utc": "2026-12-12T13:43:23Z",
+    "published_at_asia_ho_chi_minh": "2026-12-12T20:43:23+07:00",
+    "commit": "6f89305418bbad8c2cd9677d22d2237cf71bdf08",
+    "git_tree": "a7eaadb2173365347d090d7b38c5bb26544dca27"
+  },
+  "ci": {
+    "id": 48981199404,
+    "url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48981199404",
+    "event": "push",
+    "head_sha": "6f89305418bbad8c2cd9677d22d2237cf71bdf08",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 150654232124,
+        "name": "numerical-analysis",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150654232381,
+        "name": "website",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150654232467,
+        "name": "research (24)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150654232496,
+        "name": "research (20)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "publisher": {
+    "id": 48981239502,
+    "url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48981239502",
+    "event": "workflow_run",
+    "head_sha": "6f89305418bbad8c2cd9677d22d2237cf71bdf08",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 150654364252,
+        "name": "prepare",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150654426675,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "candidate": {
+    "pr": 16,
+    "url": "https://github.com/streamentry/OpenHypothesis/pull/16",
+    "commit": "91c0b92c9654c610eddf922806bd2b1f6ea74443",
+    "tree": "a7eaadb2173365347d090d7b38c5bb26544dca27",
+    "merge_method": "merge",
+    "parents": [
+      "c421ee8a9cd37527e41c92ce9954f3fdb1325697",
+      "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+      "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+      "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+      "3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4"
+    ]
+  },
+  "reproduction": {
+    "run_id": 48980446026,
+    "attempt": 1,
+    "source_commit": "c421ee8a9cd37527e41c92ce9954f3fdb1325697",
+    "source_tree": "f6883ffbc04943480ae9b6b93bb6302385f74401",
+    "verification_record": "2026-12-12-fresh-inputs-success/verification.json",
+    "artifact_provenance": "2026-12-12-fresh-inputs-success/artifact-provenance.json",
+    "sources_fresh_and_verified": 4,
+    "analysis_verifiers_passed": 4,
+    "tracked_files_unchanged": 195,
+    "recorded_artifacts_unchanged": 16,
+    "actual_annotation_transport": "original URL, first attempt",
+    "mirror_used": false,
+    "supplementary_workbook_audit_included": false,
+    "ratio_uses_archived_derived_values": true,
+    "scope": "project automation; not outside researcher reproduction"
+  },
+  "live_site": {
+    "url": "https://streamentry.github.io/OpenHypothesis/",
+    "original_observation_record": "2026-12-12-live-pages.json",
+    "original_deployed_commit": "2927aa10a9147611e6428a064a93222e57dc35ee",
+    "release_commit_pages_run_id": 48981199499,
+    "release_commit_pages_conclusion": "success",
+    "release_commit_pages_jobs": [
+      {
+        "id": 150654232584,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150654399653,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "post_release_http_check": {
+      "observed_at_utc": "2026-12-12T13:45:27.017139+00:00",
+      "responses": [
+        {
+          "url": "https://streamentry.github.io/OpenHypothesis/",
+          "status": 200,
+          "canonical": "https://streamentry.github.io/OpenHypothesis/",
+          "robots": "index, follow",
+          "sha256": "77ae6fbb76951753f18a903353ee9365e89c1e36454dd5b652d3543c898aec65"
+        },
+        {
+          "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/",
+          "status": 200,
+          "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/",
+          "robots": "noindex, follow",
+          "sha256": "bd920b4da988078e4069596d6e8e885fbd5ce387d007c930beb7cb6e49b60272"
+        }
+      ],
+      "scope": "Availability, canonical URLs, draft indexing and diagnostic summary; no browser visual review. Deployment revision is recorded by GitHub, not embedded in HTML."
+    }
+  },
+  "previous_release": {
+    "tag": "v0.1.0",
+    "commit": "eb0f91bf9b45605fee83a203913a65fc9c9589b5",
+    "unchanged": true
+  },
+  "limitations": [
+    "Scientific records remain editorial drafts; no recorded human scientific approval.",
+    "Source processing semantics remain unresolved; direct file identity does not establish raw or unlogged counts.",
+    "Fresh-input reproduction occurred at the stated earlier source commit. Release changes add documentary evidence and retain original history; original analysis code and scientific records are unchanged.",
+    "The separate supplementary liver-sheet audit was not included in the four-verifier hosted run.",
+    "Successful release/deployment is not biological validation, outside adoption, citation, or experimental testing."
+  ],
+  "publication_integrity": {
+    "notes_sha256": "77ba408571821516ddd5b986ed2c60e439438dedbb772c734541551c3667f7f3",
+    "manifest_sha256": "e8bf8dbd37ed2a0a1885ed0cd46ee54ba5cee50f4318285eae0bdff343d09e8e",
+    "published_body_sha256": "5f37f50881211605a749fdd345eb13120acf0425d80de3b1655b7799b93db20d",
+    "published_notes_preserve_checked_in_text": true,
+    "source_commit_and_successful_ci_appended": true
+  },
+  "history_retention": {
+    "original_freezes": [
+      "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+      "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+      "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+      "b9ccd7e403fb959ef98b46ecda00e93aa4750de0",
+      "3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4"
+    ],
+    "all_are_ancestors_of_release_commit": true,
+    "candidate_single_branch_clone_verified": true,
+    "candidate_clone_shallow": false,
+    "candidate_clone_remote_refs": [
+      "refs/remotes/origin/release/v0.2.0"
+    ],
+    "separate_freeze_fetches_required": false,
+    "original_freeze_objects_unchanged": true,
+    "connection_after_original_analyses_and_hosted_run": true,
+    "reviewed_tree_preserved": true,
+    "all_are_ancestors_of_fetched_release_tag": true
+  },
+  "unchanged_since_reproduction": {
+    "paths_checked": [
+      "tools",
+      "research/analyses",
+      "research/hypotheses",
+      "research/literature",
+      ".github/workflows",
+      "package.json",
+      "requirements-analysis.txt",
+      "data/manifests"
+    ],
+    "changed_paths": []
+  },
+  "post_publication_citation": {
+    "version": "0.2.0",
+    "date_released": "2026-12-12",
+    "commit": "6f89305418bbad8c2cd9677d22d2237cf71bdf08",
+    "url": "https://github.com/streamentry/OpenHypothesis/releases/tag/v0.2.0",
+    "schema": "https://citation-file-format.github.io/1.2.0/schema.json",
+    "schema_sha256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+    "schema_validated": true,
+    "metadata_added_after_observed_publication": true
+  },
+  "release_metadata_verified_at_utc": "2026-12-12T13:45:03.852387+00:00",
+  "record_completed_at_utc": "2026-12-12T13:46:24.933503+00:00"
+}

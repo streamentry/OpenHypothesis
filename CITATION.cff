@@ -7,4 +7,7 @@ authors:
   - name: OpenHypothesis contributors
 repository-code: https://github.com/streamentry/OpenHypothesis
 abstract: "Open, AI-assisted mechanistic hypothesis development and computational research in biology and aging."
-url: https://github.com/streamentry/OpenHypothesis
+version: "0.2.0"
+date-released: "2026-12-12"
+commit: 6f89305418bbad8c2cd9677d22d2237cf71bdf08
+url: https://github.com/streamentry/OpenHypothesis/releases/tag/v0.2.0
