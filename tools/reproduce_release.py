@@ -39,6 +39,7 @@ COMMANDS = (
     ("verify-post-QC-exploratory", ("tools/bulk_qc_followup.py", "--freeze-commit", FREEZES[2], "--verify")),
     ("verify-post-outcome-ratio-diagnostic", ("tools/bulk_ratio_diagnostic.py", "--freeze-commit", FREEZES[3], "--verify")),
 )
+OFFICIAL_ANNOTATION_MIRROR = "https://g-a8b222.dd271.03c0.data.globus.org/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz"
 
 
 def utc_now():
@@ -98,6 +99,45 @@ def inspect_sources(root, sources):
         inspected.append({**source, "actual_bytes": actual_bytes, "actual_sha256": actual_sha,
                           "verified": actual_bytes == source["expected_bytes"] and actual_sha == source["expected_sha256"]})
     return inspected
+
+
+def validate_annotation_acquisition(acquisition, source):
+    """Require an honest, internally consistent transport record for these pins."""
+    if (not isinstance(acquisition, dict) or type(acquisition.get("schema_version")) is not int
+            or acquisition.get("schema_version") != 1 or acquisition.get("status") != "verified"):
+        raise ValueError("Annotation acquisition record is missing or unsuccessful")
+    annotation = acquisition.get("annotation", {})
+    if not isinstance(annotation, dict):
+        raise ValueError("Annotation acquisition record must describe the source as an object")
+    identity = {"filename": Path(source["path"]).name, "declared_url": source["url"],
+                "expected_bytes": source["expected_bytes"], "expected_sha256": source["expected_sha256"],
+                "cached_at_start": source["cached_at_start"]}
+    expected = {"bytes": source["expected_bytes"], "sha256": source["expected_sha256"]}
+    if (any(annotation.get(key) != value for key, value in identity.items()) or annotation.get("verified") is not True
+            or annotation.get("cached_at_start") is not source["cached_at_start"]):
+        raise ValueError("Annotation acquisition record differs from the pinned source or starting cache")
+    if annotation.get("observed") != expected:
+        raise ValueError("Annotation acquisition record has mismatched observed bytes or SHA-256")
+    attempts = annotation.get("attempts")
+    if source["cached_at_start"]:
+        if annotation.get("mode") != "cached" or annotation.get("actual_url") is not None or attempts != []:
+            raise ValueError("Cached annotation must not claim a newly observed download source")
+        return
+    allowed_urls = (source["url"], OFFICIAL_ANNOTATION_MIRROR)
+    expected_order = [allowed_urls[0], allowed_urls[0], allowed_urls[1]]
+    if annotation.get("mode") != "downloaded" or not isinstance(attempts, list) or not 1 <= len(attempts) <= 3:
+        raise ValueError("Fresh annotation requires its bounded download-attempt record")
+    for index, attempt in enumerate(attempts):
+        if (not isinstance(attempt, dict) or type(attempt.get("number")) is not int
+                or attempt.get("number") != index + 1 or attempt.get("requested_url") != expected_order[index]):
+            raise ValueError("Annotation acquisition attempt order or endpoint is invalid")
+        if index < len(attempts) - 1 and (attempt.get("status") != "failed" or attempt.get("retryable") is not True or not attempt.get("error")):
+            raise ValueError("Annotation acquisition omitted a failed transient attempt")
+    last = attempts[-1]
+    if (last.get("status") != "verified" or last.get("actual_url") not in allowed_urls
+            or annotation.get("actual_url") != last.get("actual_url") or last.get("http_status") != 200
+            or last.get("observed") != expected or last.get("received_bytes") != source["expected_bytes"]):
+        raise ValueError("Annotation acquisition has no matching successful official transfer")
 
 
 def read_outcomes(root):
@@ -165,6 +205,14 @@ def render_markdown(record):
     lines.extend(["", f"Fresh source cache required: `{record['require_empty_cache']}`.",
                   f"Sources absent before acquisition: `{record.get('source_cache_empty_at_start', 'not assessed')}`.",
                   f"Tracked files unchanged: `{record.get('tracked_files', {}).get('unchanged', 'not assessed')}`.", ""])
+    annotation = record["annotation_acquisition"]["annotation"] if record.get("annotation_acquisition_validated") else {}
+    if annotation:
+        lines.extend(["## Annotation transport", "", f"Declared frozen source: `{annotation.get('declared_url')}`.", ""])
+        if annotation.get("mode") == "cached":
+            lines.extend(["Checksum-valid cached annotation; its earlier download source is unknown to this execution.", ""])
+        elif annotation.get("actual_url"):
+            lines.extend([f"Observed download source: `{annotation['actual_url']}`.", ""])
+        lines.extend([f"Recorded download attempts: `{len(annotation.get('attempts', []))}`. The JSON retains the requested/final URLs and preceding failures.", ""])
     if record.get("error") or record.get("integrity_error"):
         lines.extend(["## Failure", "", "The execution did not pass. Inspect verification.json and the workflow log for the failed gate.", ""])
     lines.extend(["The JSON record contains exact source hashes, commands, exit codes, environment versions and preserved artifact hashes. Raw source matrices are excluded.", ""])
@@ -183,6 +231,7 @@ def reproduce(root, output_dir, require_empty_cache=False):
               "environment": environment(), "workflow": workflow_context(), "freeze_commits": list(FREEZES)}
     before = None
     sources = []
+    acquisition_path = output_dir / "annotation-acquisition.json"
     try:
         record["commit"] = git(root, "rev-parse", "HEAD")
         record["git_tree"] = git(root, "rev-parse", "HEAD^{tree}")
@@ -203,10 +252,18 @@ def reproduce(root, output_dir, require_empty_cache=False):
         if require_empty_cache and not record["source_cache_empty_at_start"]:
             raise ValueError("Fresh-source reproduction refuses an existing pinned input cache")
         for phase, args in COMMANDS:
+            if phase == "acquire-pinned-inputs":
+                args = (*args, "--record", str(acquisition_path))
             step = run_command(root, phase, args)
             record["commands"].append(step)
+            if phase == "acquire-pinned-inputs" and acquisition_path.is_file():
+                record["annotation_acquisition"] = json.loads(acquisition_path.read_text())
             if step["exit_code"] != 0:
                 raise RuntimeError(f"{phase} failed with exit code {step['exit_code']}")
+            if phase == "acquire-pinned-inputs":
+                annotation_source = next(source for source in sources if source["id"] == "annotation")
+                validate_annotation_acquisition(record.get("annotation_acquisition", {}), annotation_source)
+                record["annotation_acquisition_validated"] = True
         record["sources"] = inspect_sources(root, sources)
         if not all(item["verified"] for item in record["sources"]):
             raise ValueError("A source file failed the final size/hash verification")

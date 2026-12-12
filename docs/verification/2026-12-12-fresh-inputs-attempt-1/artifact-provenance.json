@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-12",
+  "repository": "streamentry/OpenHypothesis",
+  "workflow_run_id": 48978460946,
+  "workflow_run_attempt": 1,
+  "workflow_run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48978460946/attempts/1",
+  "source_commit": "808bbe988e56d637470b036f07857d39d96f0a85",
+  "source_git_tree": "9b79a2aa69409fa3c5de9d01b16a6847368bb7d9",
+  "artifact_id": 16618695522,
+  "artifact_name": "published-data-reproduction-48978460946-1",
+  "archive_bytes": 4019,
+  "archive_sha256": "b1f149765f87d0bc563e9739885cce9e378be56081dd7b35921aa38064bb47b5",
+  "files": {
+    "verification.json": {
+      "bytes": 12210,
+      "sha256": "29df248d5709441cc2a62cce6ef547d2b9c8b22b701ba7add6e67ab425a7a310"
+    },
+    "verification.md": {
+      "bytes": 777,
+      "sha256": "6261cf7cf58a4cc46fa1783504e4b0868f5b9ab5ed3345a6e68ee7ec39e81392"
+    }
+  },
+  "files_preserved_byte_identical": true,
+  "outcome": "failed",
+  "failure_stage": "annotation acquisition before numerical verification",
+  "failure_observed": "ConnectionRefusedError for frozen GENCODE URL",
+  "source_pins_relaxed": false,
+  "scientific_records_modified": false
+}

@@ -1,0 +1,28 @@
+{
+  "actual_url": "https://g-a8b222.dd271.03c0.data.globus.org/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+  "bytes": 26367716,
+  "declared_frozen_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+  "elapsed_seconds": 8.978,
+  "http_status": 200,
+  "matches_frozen_size_and_sha256": true,
+  "notes": [
+    "Observed timestamp records preservation of the completed probe observation, not the transfer start time.",
+    "Success on this local environment does not establish reachability from GitHub-hosted runners."
+  ],
+  "observation_scope": "local full-byte probe of official alternate HTTPS transport; not GitHub-hosted reproduction",
+  "observed_at_utc": "2026-12-12T13:20:47.011319Z",
+  "official_commit_api": "https://api.github.com/repos/ebi-pf-team/interproscan6/commits/3dc108640d0bd21a1d661cd9c4ceec9d9dae7e02",
+  "official_endpoint_implementation": "https://github.com/ebi-pf-team/interproscan6/blob/3dc108640d0bd21a1d661cd9c4ceec9d9dae7e02/lib/uk/ac/ebi/interpro/InterProScan.groovy",
+  "official_endpoint_implementation_lines": [
+    144,
+    145
+  ],
+  "official_hierarchy_documentation": "https://embl.service-now.com/kb?id=kb_article_view&sysparm_article=KB0011060",
+  "official_recommendation": "https://github.com/ebi-pf-team/interproscan6/issues/354",
+  "official_source_commit": "3dc108640d0bd21a1d661cd9c4ceec9d9dae7e02",
+  "official_source_tree": "602f3f4be0a5a6f051cd87152d10620f9ad4af19",
+  "probe_method": "Python urllib.request.urlopen(timeout=30), default TLS certificate validation, streamed SHA-256; no credentials, custom DNS or proxy configuration; no raw file saved",
+  "requested_url": "https://g-a8b222.dd271.03c0.data.globus.org/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+  "schema_version": 1,
+  "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1"
+}
