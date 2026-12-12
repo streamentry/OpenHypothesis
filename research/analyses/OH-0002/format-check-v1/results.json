@@ -1,0 +1,355 @@
+{
+  "classification": "analysis_infeasible",
+  "classification_reason": "Eligible sample columns missing from matrix: ['A12_384Bulk_Plate2_S12', 'A21_384Bulk_Plate2_S21', 'A7_384Bulk_Plate3_S7', 'B6_384Bulk_Plate3_S30', 'B8_384Bulk_Plate2_S32', 'C11_384Bulk_Plate2_S59', 'C14_384Bulk_Plate1_S62', 'C5_384Bulk_Plate2_S53', 'D12_384Bulk_Plate1_S84', 'D6_384Bulk_Plate3_S78', 'F17_384Bulk_Plate1_S137', 'F19_384Bulk_Plate2_S139', 'F3_384Bulk_Plate1_S123', 'G4_384Bulk_Plate3_S148', 'G8_384Bulk_Plate1_S152', 'G9_384Bulk_Plate2_S153', 'H17_384Bulk_Plate2_S185', 'H18_384Bulk_Plate1_S186', 'H1_384Bulk_Plate3_S169', 'H21_384Bulk_Plate2_S189', 'H6_384Bulk_Plate1_S174', 'I14_384Bulk_Plate2_S206', 'I4_384Bulk_Plate3_S196', 'J18_384Bulk_Plate1_S234', 'J1_384Bulk_Plate3_S217', 'L11_384Bulk_Plate1_S275', 'L1_384Bulk_Plate1_S265', 'M9_384Bulk_Plate1_S297', 'N12_384Bulk_Plate3_S324', 'N15_384Bulk_Plate2_S327', 'N16_384Bulk_Plate1_S328', 'N8_384Bulk_Plate1_S320', 'O21_384Bulk_Plate1_S357', 'O7_384Bulk_Plate2_S343', 'P18_384Bulk_Plate1_S378']",
+  "failure_code": "missing_samples",
+  "hypothesis": "OH-0002",
+  "primary_models": [],
+  "protocol_version": "1.0",
+  "provenance": {
+    "candidate_samples_sha256": "ab933f4bfe0ce995b1ad374481d4e92fdd5b576ca9274ba646f343b709f427d7",
+    "counts": {
+      "bytes": 40106215,
+      "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz"
+    },
+    "engine_sha256": "1468919c568b68bf6255f8e3cf4e29a263761b8acb32d15e277b6f3df1270943",
+    "metadata": {
+      "bytes": 17294,
+      "filename": "GSE132040_MACA_Bulk_metadata.csv.gz",
+      "sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430"
+    },
+    "numerical_versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "plan_sha256": "2bd19f075549af0b2e1b138e7f15307b2cdacc3d722ea6661f25bb321867eb45",
+    "protocol_sha256": "a4e0ad93a8ec5e5544417218d7a095e4117e54661fa6db73a0e971bd2eda49cf",
+    "public_freeze_commit": "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "verification_tolerances": {
+      "absolute": 1e-10,
+      "relative": 1e-09
+    }
+  },
+  "sample_count": 35,
+  "sample_derived": [
+    {
+      "age_months": 6,
+      "biosample": "SAMN11854575",
+      "sample_name": "A12_384Bulk_Plate2_S12",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_56",
+      "sra_run": "SRR9126831"
+    },
+    {
+      "age_months": 6,
+      "biosample": "SAMN11854599",
+      "sample_name": "A21_384Bulk_Plate2_S21",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_46",
+      "sra_run": "SRR9127503"
+    },
+    {
+      "age_months": 3,
+      "biosample": "SAMN11854618",
+      "sample_name": "A7_384Bulk_Plate3_S7",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_14",
+      "sra_run": "SRR9127050"
+    },
+    {
+      "age_months": 12,
+      "biosample": "SAMN11854674",
+      "sample_name": "B6_384Bulk_Plate3_S30",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_39",
+      "sra_run": "SRR9127212"
+    },
+    {
+      "age_months": 21,
+      "biosample": "SAMN11854679",
+      "sample_name": "B8_384Bulk_Plate2_S32",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_32",
+      "sra_run": "SRR9126712"
+    },
+    {
+      "age_months": 18,
+      "biosample": "SAMN11854691",
+      "sample_name": "C11_384Bulk_Plate2_S59",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_25",
+      "sra_run": "SRR9126770"
+    },
+    {
+      "age_months": 18,
+      "biosample": "SAMN11854699",
+      "sample_name": "C14_384Bulk_Plate1_S62",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_26",
+      "sra_run": "SRR9126918"
+    },
+    {
+      "age_months": 27,
+      "biosample": "SAMN11854730",
+      "sample_name": "C5_384Bulk_Plate2_S53",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_13",
+      "sra_run": "SRR9127492"
+    },
+    {
+      "age_months": 27,
+      "biosample": "SAMN11854753",
+      "sample_name": "D12_384Bulk_Plate1_S84",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_45",
+      "sra_run": "SRR9126682"
+    },
+    {
+      "age_months": 15,
+      "biosample": "SAMN11854793",
+      "sample_name": "D6_384Bulk_Plate3_S78",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_11",
+      "sra_run": "SRR9127297"
+    },
+    {
+      "age_months": 3,
+      "biosample": "SAMN11854885",
+      "sample_name": "F17_384Bulk_Plate1_S137",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_28",
+      "sra_run": "SRR9127436"
+    },
+    {
+      "age_months": 12,
+      "biosample": "SAMN11854890",
+      "sample_name": "F19_384Bulk_Plate2_S139",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_43",
+      "sra_run": "SRR9127340"
+    },
+    {
+      "age_months": 18,
+      "biosample": "SAMN11854902",
+      "sample_name": "F3_384Bulk_Plate1_S123",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_44",
+      "sra_run": "SRR9127159"
+    },
+    {
+      "age_months": 9,
+      "biosample": "SAMN11854961",
+      "sample_name": "G4_384Bulk_Plate3_S148",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_36",
+      "sra_run": "SRR9126727"
+    },
+    {
+      "age_months": 24,
+      "biosample": "SAMN11854970",
+      "sample_name": "G8_384Bulk_Plate1_S152",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_53",
+      "sra_run": "SRR9127318"
+    },
+    {
+      "age_months": 21,
+      "biosample": "SAMN11854974",
+      "sample_name": "G9_384Bulk_Plate2_S153",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_34",
+      "sra_run": "SRR9127306"
+    },
+    {
+      "age_months": 12,
+      "biosample": "SAMN11854978",
+      "sample_name": "H1_384Bulk_Plate3_S169",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_52",
+      "sra_run": "SRR9127280"
+    },
+    {
+      "age_months": 21,
+      "biosample": "SAMN11854999",
+      "sample_name": "H17_384Bulk_Plate2_S185",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_10",
+      "sra_run": "SRR9127113"
+    },
+    {
+      "age_months": 6,
+      "biosample": "SAMN11855000",
+      "sample_name": "H18_384Bulk_Plate1_S186",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_49",
+      "sra_run": "SRR9127116"
+    },
+    {
+      "age_months": 27,
+      "biosample": "SAMN11855010",
+      "sample_name": "H21_384Bulk_Plate2_S189",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_18",
+      "sra_run": "SRR9126806"
+    },
+    {
+      "age_months": 15,
+      "biosample": "SAMN11855024",
+      "sample_name": "H6_384Bulk_Plate1_S174",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_40",
+      "sra_run": "SRR9127346"
+    },
+    {
+      "age_months": 24,
+      "biosample": "SAMN11855052",
+      "sample_name": "I14_384Bulk_Plate2_S206",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_12",
+      "sra_run": "SRR9126881"
+    },
+    {
+      "age_months": 18,
+      "biosample": "SAMN11855080",
+      "sample_name": "I4_384Bulk_Plate3_S196",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_22",
+      "sra_run": "SRR9127356"
+    },
+    {
+      "age_months": 9,
+      "biosample": "SAMN11855098",
+      "sample_name": "J1_384Bulk_Plate3_S217",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_23",
+      "sra_run": "SRR9127121"
+    },
+    {
+      "age_months": 21,
+      "biosample": "SAMN11855120",
+      "sample_name": "J18_384Bulk_Plate1_S234",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_17",
+      "sra_run": "SRR9127285"
+    },
+    {
+      "age_months": 6,
+      "biosample": "SAMN11855215",
+      "sample_name": "L1_384Bulk_Plate1_S265",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_50",
+      "sra_run": "SRR9127110"
+    },
+    {
+      "age_months": 9,
+      "biosample": "SAMN11855221",
+      "sample_name": "L11_384Bulk_Plate1_S275",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_19",
+      "sra_run": "SRR9126914"
+    },
+    {
+      "age_months": 15,
+      "biosample": "SAMN11855332",
+      "sample_name": "M9_384Bulk_Plate1_S297",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_38",
+      "sra_run": "SRR9127313"
+    },
+    {
+      "age_months": 12,
+      "biosample": "SAMN11855346",
+      "sample_name": "N12_384Bulk_Plate3_S324",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_42",
+      "sra_run": "SRR9127536"
+    },
+    {
+      "age_months": 15,
+      "biosample": "SAMN11855354",
+      "sample_name": "N15_384Bulk_Plate2_S327",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_3",
+      "sra_run": "SRR9126677"
+    },
+    {
+      "age_months": 3,
+      "biosample": "SAMN11855355",
+      "sample_name": "N16_384Bulk_Plate1_S328",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_20",
+      "sra_run": "SRR9126676"
+    },
+    {
+      "age_months": 27,
+      "biosample": "SAMN11855389",
+      "sample_name": "N8_384Bulk_Plate1_S320",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_16",
+      "sra_run": "SRR9127018"
+    },
+    {
+      "age_months": 24,
+      "biosample": "SAMN11855427",
+      "sample_name": "O21_384Bulk_Plate1_S357",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_7",
+      "sra_run": "SRR9127087"
+    },
+    {
+      "age_months": 3,
+      "biosample": "SAMN11855446",
+      "sample_name": "O7_384Bulk_Plate2_S343",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_35",
+      "sra_run": "SRR9127512"
+    },
+    {
+      "age_months": 9,
+      "biosample": "SAMN11855477",
+      "sample_name": "P18_384Bulk_Plate1_S378",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_5",
+      "sra_run": "SRR9127273"
+    }
+  ],
+  "schema_version": 1,
+  "sensitivity_models": []
+}

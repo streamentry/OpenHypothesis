@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "hypothesis": "OH-0002",
+  "protocol_version": "1.1",
+  "date": "2026-12-12",
+  "dataset": "GSE132040",
+  "metadata_sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+  "counts_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+  "cohort": {
+    "tissue": "Liver",
+    "sex": "m",
+    "ages_months": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27
+    ],
+    "expected_samples": 35,
+    "expected_age_counts": {
+      "3": 4,
+      "6": 4,
+      "9": 4,
+      "12": 4,
+      "15": 4,
+      "18": 4,
+      "21": 4,
+      "24": 3,
+      "27": 4
+    }
+  },
+  "genes": {
+    "Cd38": "ENSMUSG00000029084",
+    "Adgre1": "ENSMUSG00000004730",
+    "Csf1r": "ENSMUSG00000024621"
+  },
+  "normalization": "median_ratio_all_positive_genes_geometric_mean_one",
+  "excluded_nongene_id_patterns": [
+    "^__",
+    "^ERCC-[0-9]{5}$"
+  ],
+  "minimum_reference_genes": 1000,
+  "log_base": 2,
+  "pseudocount": 1,
+  "minimum_gene_count": 10,
+  "minimum_gene_count_sample_fraction": 0.5,
+  "age_center_months": 3,
+  "age_scale_months": 12,
+  "primary_models": [
+    "age_plus_plate",
+    "age_plus_plate_plus_both_markers"
+  ],
+  "covariance": "HC3",
+  "interval_reference": "student_t_residual_df",
+  "marginal_confidence": 0.975,
+  "nominal_family_confidence": 0.95,
+  "minimum_samples_per_fit": 20,
+  "minimum_distinct_ages_per_fit": 4,
+  "minimum_residual_df": 10,
+  "maximum_scaled_condition_number": 100000000,
+  "leverage_one_tolerance": 1e-10,
+  "high_depth_sensitivity_assigned_counts": 4000000,
+  "early_age_sensitivity_max_months": 18,
+  "housing_indicator_age_greater_than_months": 18,
+  "subset_size_factors": "reestimate",
+  "sensitivities": [
+    "S1_cpm",
+    "S2_single_markers",
+    "S3_no_plate",
+    "S4_housing_indicator",
+    "S5_high_assigned_depth",
+    "S6_age_3_to_18",
+    "S7_leave_one_animal_out"
+  ],
+  "support_requires_all_sensitivities_estimable": true,
+  "support_requires_all_sensitivity_age_slopes_positive": true,
+  "randomness": "none",
+  "missing_or_failed_sensitivity": "inconclusive",
+  "parent_protocol": "protocol.json",
+  "original_public_freeze_commit": "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+  "format_amendment": "format-amendment-v1.1.md",
+  "sample_column_literal_suffix": ".gencode.vM19",
+  "gene_identifier_format": "GENCODE_M19_gene_name_exact",
+  "annotation_source": {
+    "bytes": 26367716,
+    "filename": "gencode.vM19.annotation.gtf.gz",
+    "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+    "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz"
+  },
+  "fixed_gene_symbol_mapping": {
+    "Adgre1": "ENSMUSG00000004730",
+    "Cd38": "ENSMUSG00000029084",
+    "Csf1r": "ENSMUSG00000024621"
+  },
+  "all_source_metadata_samples_must_join": 947,
+  "allowed_mouse_gene_symbols": "all exact gene_name values in pinned GENCODE M19 annotation; no symbol synonym inference",
+  "counts_source": {
+    "bytes": 40106215,
+    "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+    "sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz"
+  }
+}

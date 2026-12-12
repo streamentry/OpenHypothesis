@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "screen_id": "2026-12-12-morsy-cohort-screen",
+  "publication": "https://doi.org/10.1111/acel.70357",
+  "dataset": "GSE291420",
+  "decision": "eligible candidate for separately frozen directional analysis of supplied expression; measurement provisional and raw-count replication gate unresolved",
+  "date": "2026-12-12",
+  "sources": [
+    {
+      "filename": "GSE291420-brief-metadata.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291420&targ=all&form=text&view=brief",
+      "bytes": 33094249,
+      "sha256": "f2fa298ea907c91bf0f23837308dd7a2b751acb40d3d154bdb6078321118e6ac",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "morsy-article.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12783705/fullTextXML",
+      "bytes": 288865,
+      "sha256": "3c67dfdcd5b5598aa2bece8c59cf5db2ae8cc0aed6be25f033418a9ffc862f62",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "github-public-repositories.json",
+      "url": "https://api.github.com/users/ehningerd/repos?per_page=100",
+      "bytes": 32283,
+      "sha256": "83368178276fb1e1f2ba11eda1812797622bce8f23db9a0bb8f72a0192b0cd56",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "github-corrected-contents.json",
+      "url": "https://api.github.com/repos/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/contents",
+      "bytes": 7532,
+      "sha256": "81f6cea12b1a4f1af841b5e5b785c2a3629e527e1c7d98184a0bb2249aafdceb",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "README.md",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/main/README.md",
+      "bytes": 312,
+      "sha256": "9eea4dfaa877eec58352ee9b20443e0cdf2f05be35a2f4e39e5c09c4e0d36e8c",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "Cross_Organ_Correlations.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/main/Cross_Organ_Correlations.Rmd",
+      "bytes": 8030,
+      "sha256": "6f41d5cc0fe3189318711b89d401dc748c12924e0aace4d609f741a63b35505e",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "HeatMaps_MfuzzClusters.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/main/HeatMaps_MfuzzClusters.Rmd",
+      "bytes": 4373,
+      "sha256": "a6aab0c74a488a101268a04c970093e2f058caac0820b5808917f3f0f251adc7",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    },
+    {
+      "filename": "LMM_Organ_Specific_Signal.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/main/LMM_Organ_Specific_Signal.Rmd",
+      "bytes": 4077,
+      "sha256": "209ddce629f7be634814844edda20e3b77b9383f371a35aee708782bd0afff9b",
+      "accessed": "2026-12-12",
+      "access_depth": "metadata, source methods or unexecuted analysis code; no expression-value output"
+    }
+  ],
+  "sample_counts": {
+    "total": 45,
+    "by_age_months": {
+      "3": 7,
+      "5": 9,
+      "8": 8,
+      "14": 9,
+      "20": 7,
+      "26": 5
+    },
+    "sex": "male",
+    "genotype": "WT",
+    "strain_from_paper": "C57BL/6J"
+  },
+  "sample_independence": {
+    "paper_total_mice": 45,
+    "unique_liver_GEO_records": 45,
+    "unique_liver_BioSamples": 45,
+    "unique_liver_SRA_experiments": 45,
+    "interpretation": "One deposited liver record per animal is supported by primary study design, not merely unique sequencing identifiers.",
+    "cage_mapping_verified": false,
+    "uninterpreted_codes": [
+      "ET",
+      "c",
+      "trailing b"
+    ]
+  },
+  "matrix": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+    "head_status": 200,
+    "compressed_bytes": 6336587,
+    "header_bytes": 649,
+    "header_sha256": "19c82f1ccba79e0b150bd0bd42cec67d843a1c3bccb5dbfffd09f29122881a9c",
+    "header_columns": 45,
+    "header_access": "Range-limited HTTP206 request; only first decompressed line retained; no numeric rows inspected",
+    "full_matrix_downloaded": false,
+    "expression_values_inspected": false,
+    "exact_normalization_verified": false,
+    "semantics_conflict": "Normalized-Counts filename and DESeq2 methods versus GEO description of raw gene counts; public source scripts do not establish producer/export procedure.",
+    "planned_policy": "none_use_supplied_values_without_renormalizing"
+  },
+  "sampling": {
+    "dissection_days": 2,
+    "age_balanced_across_days_reported": true,
+    "sample_level_day_verified": false,
+    "sample_level_library_or_sequencing_batch_verified": false,
+    "animals_per_cage_from_paper": "2-5, age matched",
+    "humane_endpoint_exclusions_reported": true
+  },
+  "code_url_correction": {
+    "published_url": "https://github.com/ehningerd/Morsy-Scifo_et_al-mouse_aging_transcriptome",
+    "published_url_status": 404,
+    "verified_url": "https://github.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome",
+    "evidence": "Official user public repository index and matching README"
+  },
+  "sample_map_file": "research/analyses/OH-0002/replication/samples.csv",
+  "sample_map_sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+  "explicit_b_alias_columns": [
+    "Lv_14M_c2634b",
+    "Lv_20M_c3580b",
+    "Lv_5M_c2254b",
+    "Lv_5M_c2275b",
+    "Lv_8M_c1358b"
+  ],
+  "metadata_only": true,
+  "target_expression_accessed": false,
+  "limitations": [
+    "No exact raw-count/normalized-value semantics established",
+    "No sample-level cage or sequencing-batch mapping",
+    "Same-age caging and survivor selection constrain inference",
+    "Sample-name c/ET/b components are not verified biological or technical labels",
+    "Independent directional repeat is not independent confirmation, macrophage decomposition or causal validation"
+  ],
+  "licensing": {
+    "source_data_redistributed": false,
+    "source_file_license_asserted": false
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "classification": "analysis_infeasible",
+  "command": [
+    "python3",
+    "tools/bulk_analysis.py",
+    "--freeze-commit",
+    "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "--download"
+  ],
+  "executed_at_utc": "2026-12-12T10:00:41.624352+00:00",
+  "output_hashes": {
+    "model-results.csv": {
+      "bytes": 157,
+      "sha256": "44d448c41327e7931e8b3abc05e531a4ea254c71110886e434450b6d288f08ab"
+    },
+    "results.json": {
+      "bytes": 11082,
+      "sha256": "234618a1c3137f04202c059a76d15ec318c7f019140d30f2e00682824eac9914"
+    },
+    "sample-derived.csv": {
+      "bytes": 2453,
+      "sha256": "6cefc6282357b1675b27083bbf0034a7edaceeb0b5def250f09a124f581dd68e"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "provenance": {
+    "candidate_samples_sha256": "ab933f4bfe0ce995b1ad374481d4e92fdd5b576ca9274ba646f343b709f427d7",
+    "counts": {
+      "bytes": 40106215,
+      "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz"
+    },
+    "engine_sha256": "1468919c568b68bf6255f8e3cf4e29a263761b8acb32d15e277b6f3df1270943",
+    "metadata": {
+      "bytes": 17294,
+      "filename": "GSE132040_MACA_Bulk_metadata.csv.gz",
+      "sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430"
+    },
+    "numerical_versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "plan_sha256": "2bd19f075549af0b2e1b138e7f15307b2cdacc3d722ea6661f25bb321867eb45",
+    "protocol_sha256": "a4e0ad93a8ec5e5544417218d7a095e4117e54661fa6db73a0e971bd2eda49cf",
+    "public_freeze_commit": "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "verification_tolerances": {
+      "absolute": 1e-10,
+      "relative": 1e-09
+    }
+  },
+  "python": "3.12.16",
+  "raw_count_matrix_redistributed": false
+}

@@ -1,0 +1,1000 @@
+{
+  "schema_version": 1,
+  "hypothesis": "OH-0002",
+  "date": "2026-12-12",
+  "scope": "Metadata-only design diagnostics; no expression inputs or outcomes",
+  "input_files": {
+    "candidate-samples.csv": {
+      "sha256": "ab933f4bfe0ce995b1ad374481d4e92fdd5b576ca9274ba646f343b709f427d7",
+      "bytes": 2453
+    },
+    "plan.md": {
+      "sha256": "2bd19f075549af0b2e1b138e7f15307b2cdacc3d722ea6661f25bb321867eb45",
+      "bytes": 13895
+    },
+    "protocol.json": {
+      "sha256": "a4e0ad93a8ec5e5544417218d7a095e4117e54661fa6db73a0e971bd2eda49cf",
+      "bytes": 2009
+    }
+  },
+  "method": {
+    "numeric_library": "numpy",
+    "version": "2.3.5",
+    "age_transform": "(age_months - 3) / 12",
+    "categorical_reference": "lexicographically first observed plate",
+    "condition_number": "2-norm SVD condition number",
+    "scaling": "Divide each nonconstant design column by its population standard deviation (ddof=0); do not center; intercept unchanged",
+    "leverage": "diagonal of projection matrix computed from retained left-singular vectors",
+    "marker_models": "Not computed: marker expression was not accessed. If both markers add independent columns, full model rank is 6 and residual df is 29."
+  },
+  "within_plate_age_overlap": [
+    {
+      "plate": "Plate1",
+      "n": 15,
+      "age_min_months": 3,
+      "age_max_months": 27,
+      "age_range_months": 24,
+      "distinct_ages_months": [
+        3,
+        6,
+        9,
+        15,
+        18,
+        21,
+        24,
+        27
+      ],
+      "age_counts": {
+        "3": 2,
+        "6": 2,
+        "9": 2,
+        "15": 2,
+        "18": 2,
+        "21": 1,
+        "24": 2,
+        "27": 2
+      }
+    },
+    {
+      "plate": "Plate2",
+      "n": 12,
+      "age_min_months": 3,
+      "age_max_months": 27,
+      "age_range_months": 24,
+      "distinct_ages_months": [
+        3,
+        6,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27
+      ],
+      "age_counts": {
+        "3": 1,
+        "6": 2,
+        "12": 1,
+        "15": 1,
+        "18": 1,
+        "21": 3,
+        "24": 1,
+        "27": 2
+      }
+    },
+    {
+      "plate": "Plate3",
+      "n": 8,
+      "age_min_months": 3,
+      "age_max_months": 18,
+      "age_range_months": 15,
+      "distinct_ages_months": [
+        3,
+        9,
+        12,
+        15,
+        18
+      ],
+      "age_counts": {
+        "3": 1,
+        "9": 2,
+        "12": 3,
+        "15": 1,
+        "18": 1
+      }
+    }
+  ],
+  "age_plus_plate": {
+    "columns": [
+      "Intercept",
+      "age_per_12_months",
+      "plate[Plate2]",
+      "plate[Plate3]"
+    ],
+    "n": 35,
+    "distinct_ages": 9,
+    "rank": 4,
+    "full_column_rank": true,
+    "residual_df": 31,
+    "condition_number_raw": 5.135415789550967,
+    "condition_number_scaled": 5.467237501742083,
+    "max_leverage": 0.18130586863583367,
+    "min_leverage": 0.06666666666666665,
+    "sum_leverage": 4.0,
+    "leverage_by_sample": {
+      "A7_384Bulk_Plate3_S7": 0.16027011270890001,
+      "N16_384Bulk_Plate1_S328": 0.14128773157144714,
+      "F17_384Bulk_Plate1_S137": 0.14128773157144708,
+      "O7_384Bulk_Plate2_S343": 0.18130586863583367,
+      "A21_384Bulk_Plate2_S21": 0.14321803342401865,
+      "H18_384Bulk_Plate1_S186": 0.10864101567560572,
+      "L1_384Bulk_Plate1_S265": 0.10864101567560572,
+      "A12_384Bulk_Plate2_S12": 0.14321803342401865,
+      "L11_384Bulk_Plate1_S275": 0.08532193289286177,
+      "J1_384Bulk_Plate3_S217": 0.12762339681305868,
+      "G4_384Bulk_Plate3_S148": 0.12762339681305868,
+      "P18_384Bulk_Plate1_S378": 0.08532193289286177,
+      "B6_384Bulk_Plate3_S30": 0.12529148853478428,
+      "N12_384Bulk_Plate3_S324": 0.12529148853478428,
+      "F19_384Bulk_Plate2_S139": 0.09502526233968127,
+      "H1_384Bulk_Plate3_S169": 0.12529148853478428,
+      "D6_384Bulk_Plate3_S78": 0.13228721336960744,
+      "N15_384Bulk_Plate2_S327": 0.08492032646715894,
+      "M9_384Bulk_Plate1_S297": 0.06666666666666665,
+      "H6_384Bulk_Plate1_S174": 0.06666666666666665,
+      "I4_384Bulk_Plate3_S196": 0.14861057131752814,
+      "C11_384Bulk_Plate2_S59": 0.08414302370773415,
+      "C14_384Bulk_Plate1_S62": 0.07133048322321543,
+      "F3_384Bulk_Plate1_S123": 0.07133048322321543,
+      "H17_384Bulk_Plate2_S185": 0.0926933540614069,
+      "J18_384Bulk_Plate1_S234": 0.08532193289286177,
+      "B8_384Bulk_Plate2_S32": 0.0926933540614069,
+      "G9_384Bulk_Plate2_S153": 0.0926933540614069,
+      "I14_384Bulk_Plate2_S206": 0.11057131752817721,
+      "G8_384Bulk_Plate1_S152": 0.10864101567560565,
+      "O21_384Bulk_Plate1_S357": 0.10864101567560565,
+      "C5_384Bulk_Plate2_S53": 0.13777691410804505,
+      "N8_384Bulk_Plate1_S320": 0.14128773157144706,
+      "H21_384Bulk_Plate2_S189": 0.13777691410804505,
+      "D12_384Bulk_Plate1_S84": 0.14128773157144706
+    }
+  },
+  "age_only": {
+    "columns": [
+      "Intercept",
+      "age_per_12_months"
+    ],
+    "n": 35,
+    "distinct_ages": 9,
+    "rank": 2,
+    "full_column_rank": true,
+    "residual_df": 33,
+    "condition_number_raw": 3.3972264088753032,
+    "condition_number_scaled": 4.078881296100309,
+    "max_leverage": 0.1009162951956414,
+    "min_leverage": 0.02860326894502229,
+    "sum_leverage": 2.0000000000000004,
+    "leverage_by_sample": {
+      "A7_384Bulk_Plate3_S7": 0.094972758791481,
+      "N16_384Bulk_Plate1_S328": 0.09497275879148095,
+      "F17_384Bulk_Plate1_S137": 0.09497275879148095,
+      "O7_384Bulk_Plate2_S343": 0.09497275879148095,
+      "A21_384Bulk_Plate2_S21": 0.06537890044576522,
+      "H18_384Bulk_Plate1_S186": 0.06537890044576522,
+      "L1_384Bulk_Plate1_S265": 0.06537890044576522,
+      "A12_384Bulk_Plate2_S12": 0.06537890044576522,
+      "L11_384Bulk_Plate1_S275": 0.04445269935611689,
+      "J1_384Bulk_Plate3_S217": 0.04445269935611689,
+      "G4_384Bulk_Plate3_S148": 0.04445269935611689,
+      "P18_384Bulk_Plate1_S378": 0.04445269935611689,
+      "B6_384Bulk_Plate3_S30": 0.03219415552253591,
+      "N12_384Bulk_Plate3_S324": 0.03219415552253591,
+      "F19_384Bulk_Plate2_S139": 0.03219415552253591,
+      "H1_384Bulk_Plate3_S169": 0.03219415552253591,
+      "D6_384Bulk_Plate3_S78": 0.02860326894502229,
+      "N15_384Bulk_Plate2_S327": 0.02860326894502229,
+      "M9_384Bulk_Plate1_S297": 0.02860326894502229,
+      "H6_384Bulk_Plate1_S174": 0.02860326894502229,
+      "I4_384Bulk_Plate3_S196": 0.03368003962357603,
+      "C11_384Bulk_Plate2_S59": 0.03368003962357603,
+      "C14_384Bulk_Plate1_S62": 0.03368003962357603,
+      "F3_384Bulk_Plate1_S123": 0.03368003962357603,
+      "H17_384Bulk_Plate2_S185": 0.047424467558197125,
+      "J18_384Bulk_Plate1_S234": 0.047424467558197125,
+      "B8_384Bulk_Plate2_S32": 0.047424467558197125,
+      "G9_384Bulk_Plate2_S153": 0.047424467558197125,
+      "I14_384Bulk_Plate2_S206": 0.06983655274888559,
+      "G8_384Bulk_Plate1_S152": 0.06983655274888559,
+      "O21_384Bulk_Plate1_S357": 0.06983655274888559,
+      "C5_384Bulk_Plate2_S53": 0.1009162951956414,
+      "N8_384Bulk_Plate1_S320": 0.1009162951956414,
+      "H21_384Bulk_Plate2_S189": 0.1009162951956414,
+      "D12_384Bulk_Plate1_S84": 0.1009162951956414
+    }
+  },
+  "age_plate_plus_housing": {
+    "columns": [
+      "Intercept",
+      "age_per_12_months",
+      "plate[Plate2]",
+      "plate[Plate3]",
+      "age_above_18"
+    ],
+    "n": 35,
+    "distinct_ages": 9,
+    "rank": 5,
+    "full_column_rank": true,
+    "residual_df": 30,
+    "condition_number_raw": 7.582535441332424,
+    "condition_number_scaled": 7.2565802583304,
+    "max_leverage": 0.22320309830276797,
+    "min_leverage": 0.08680943159813187,
+    "sum_leverage": 4.999999999999996,
+    "leverage_by_sample": {
+      "A7_384Bulk_Plate3_S7": 0.22320309830276797,
+      "N16_384Bulk_Plate1_S328": 0.16198883699738004,
+      "F17_384Bulk_Plate1_S137": 0.16198883699738,
+      "O7_384Bulk_Plate2_S343": 0.18880282492311182,
+      "A21_384Bulk_Plate2_S21": 0.14323954892356752,
+      "H18_384Bulk_Plate1_S186": 0.11141360063788583,
+      "L1_384Bulk_Plate1_S265": 0.11141360063788583,
+      "A12_384Bulk_Plate2_S12": 0.14323954892356752,
+      "L11_384Bulk_Plate1_S275": 0.08680943159813187,
+      "J1_384Bulk_Plate3_S217": 0.1323043626836769,
+      "G4_384Bulk_Plate3_S148": 0.1323043626836769,
+      "P18_384Bulk_Plate1_S378": 0.08680943159813187,
+      "B6_384Bulk_Plate3_S30": 0.12581159585374183,
+      "N12_384Bulk_Plate3_S324": 0.12581159585374183,
+      "F19_384Bulk_Plate2_S139": 0.1300261988836997,
+      "H1_384Bulk_Plate3_S169": 0.12581159585374183,
+      "D6_384Bulk_Plate3_S78": 0.14528989634354697,
+      "N15_384Bulk_Plate2_S327": 0.1623761248433762,
+      "M9_384Bulk_Plate1_S297": 0.11551429547784481,
+      "H6_384Bulk_Plate1_S174": 0.11551429547784481,
+      "I4_384Bulk_Plate3_S196": 0.19073926415309247,
+      "C11_384Bulk_Plate2_S59": 0.220697118122793,
+      "C14_384Bulk_Plate1_S62": 0.16882332839731168,
+      "F3_384Bulk_Plate1_S123": 0.16882332839731168,
+      "H17_384Bulk_Plate2_S185": 0.13361430686866374,
+      "J18_384Bulk_Plate1_S234": 0.15270531951247285,
+      "B8_384Bulk_Plate2_S32": 0.13361430686866374,
+      "G9_384Bulk_Plate2_S153": 0.13361430686866374,
+      "I14_384Bulk_Plate2_S206": 0.12290693700877081,
+      "G8_384Bulk_Plate1_S152": 0.13698598929263006,
+      "O21_384Bulk_Plate1_S357": 0.13698598929263006,
+      "C5_384Bulk_Plate2_S53": 0.13817063446861816,
+      "N8_384Bulk_Plate1_S320": 0.14723772639252747,
+      "H21_384Bulk_Plate2_S189": 0.13817063446861816,
+      "D12_384Bulk_Plate1_S84": 0.14723772639252747
+    }
+  },
+  "age_3_to_18_plus_plate": {
+    "columns": [
+      "Intercept",
+      "age_per_12_months",
+      "plate[Plate2]",
+      "plate[Plate3]"
+    ],
+    "n": 24,
+    "distinct_ages": 6,
+    "rank": 4,
+    "full_column_rank": true,
+    "residual_df": 20,
+    "condition_number_raw": 4.175851673828882,
+    "condition_number_scaled": 5.052253208907579,
+    "max_leverage": 0.26937891189215235,
+    "min_leverage": 0.10231102551757348,
+    "sum_leverage": 4.000000000000003,
+    "leverage_by_sample": {
+      "A7_384Bulk_Plate3_S7": 0.2342320654790566,
+      "N16_384Bulk_Plate1_S328": 0.18319691863264337,
+      "F17_384Bulk_Plate1_S137": 0.18319691863264342,
+      "O7_384Bulk_Plate2_S343": 0.24530572941742917,
+      "A21_384Bulk_Plate2_S21": 0.1923447279730382,
+      "H18_384Bulk_Plate1_S186": 0.12831006259027455,
+      "L1_384Bulk_Plate1_S265": 0.12831006259027455,
+      "A12_384Bulk_Plate2_S12": 0.1923447279730382,
+      "L11_384Bulk_Plate1_S275": 0.10231102551757348,
+      "J1_384Bulk_Plate3_S217": 0.13312469908521912,
+      "G4_384Bulk_Plate3_S148": 0.13312469908521912,
+      "P18_384Bulk_Plate1_S378": 0.10231102551757348,
+      "B6_384Bulk_Plate3_S30": 0.1259027443428022,
+      "N12_384Bulk_Plate3_S324": 0.1259027443428022,
+      "F19_384Bulk_Plate2_S139": 0.1730861819932596,
+      "H1_384Bulk_Plate3_S169": 0.1259027443428022,
+      "D6_384Bulk_Plate3_S78": 0.14756860857005305,
+      "N15_384Bulk_Plate2_S327": 0.20678863745787204,
+      "M9_384Bulk_Plate1_S297": 0.1369764082811748,
+      "H6_384Bulk_Plate1_S174": 0.1369764082811748,
+      "I4_384Bulk_Plate3_S196": 0.19812229176697171,
+      "C11_384Bulk_Plate2_S59": 0.26937891189215235,
+      "C14_384Bulk_Plate1_S62": 0.19764082811747719,
+      "F3_384Bulk_Plate1_S123": 0.19764082811747719
+    }
+  },
+  "leave_one_out_age_plate": [
+    {
+      "omitted_sample": "A7_384Bulk_Plate3_S7",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.1330067491487,
+      "condition_number_scaled": 5.544181340346144,
+      "max_leverage": 0.1854208851605437,
+      "min_leverage": 0.06666666666666665,
+      "sum_leverage": 3.999999999999998
+    },
+    {
+      "omitted_sample": "N16_384Bulk_Plate1_S328",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.422843945117879,
+      "condition_number_scaled": 5.957802373439343,
+      "max_leverage": 0.18981956429907676,
+      "min_leverage": 0.07184237523384226,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "F17_384Bulk_Plate1_S137",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.422843945117879,
+      "condition_number_scaled": 5.957802373439343,
+      "max_leverage": 0.18981956429907676,
+      "min_leverage": 0.07184237523384226,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "O7_384Bulk_Plate2_S343",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.134152565511832,
+      "condition_number_scaled": 5.670643637961281,
+      "max_leverage": 0.17446000474721107,
+      "min_leverage": 0.06666666666666667,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "A21_384Bulk_Plate2_S21",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.108582849930308,
+      "condition_number_scaled": 5.539120650651194,
+      "max_leverage": 0.21115899296892723,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000003
+    },
+    {
+      "omitted_sample": "H18_384Bulk_Plate1_S186",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.349483546929775,
+      "condition_number_scaled": 5.783981229830136,
+      "max_leverage": 0.1859194232893437,
+      "min_leverage": 0.07165281088308822,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "L1_384Bulk_Plate1_S265",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.349483546929775,
+      "condition_number_scaled": 5.783981229830136,
+      "max_leverage": 0.1859194232893437,
+      "min_leverage": 0.07165281088308822,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "A12_384Bulk_Plate2_S12",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.108582849930308,
+      "condition_number_scaled": 5.539120650651194,
+      "max_leverage": 0.21115899296892726,
+      "min_leverage": 0.0666666666666667,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "L11_384Bulk_Plate1_S275",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.286683779886645,
+      "condition_number_scaled": 5.648114745823994,
+      "max_leverage": 0.18330406209279923,
+      "min_leverage": 0.07152569259532039,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "J1_384Bulk_Plate3_S217",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.1465600505114875,
+      "condition_number_scaled": 5.401617654525453,
+      "max_leverage": 0.18160049005958678,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "G4_384Bulk_Plate3_S148",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.1465600505114875,
+      "condition_number_scaled": 5.401617654525453,
+      "max_leverage": 0.18160049005958678,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "P18_384Bulk_Plate1_S378",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.286683779886645,
+      "condition_number_scaled": 5.648114745823994,
+      "max_leverage": 0.18330406209279923,
+      "min_leverage": 0.07152569259532039,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "B6_384Bulk_Plate3_S30",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.157902869163721,
+      "condition_number_scaled": 5.372800713037974,
+      "max_leverage": 0.18133851707858933,
+      "min_leverage": 0.06666666666666665,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "N12_384Bulk_Plate3_S324",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.157902869163721,
+      "condition_number_scaled": 5.372800713037974,
+      "max_leverage": 0.18133851707858933,
+      "min_leverage": 0.06666666666666665,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "F19_384Bulk_Plate2_S139",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.073222221972068,
+      "condition_number_scaled": 5.376961670029523,
+      "max_leverage": 0.19647841958342277,
+      "min_leverage": 0.06666666666666667,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "H1_384Bulk_Plate3_S169",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.157902869163723,
+      "condition_number_scaled": 5.372800713037974,
+      "max_leverage": 0.18133851707858917,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "D6_384Bulk_Plate3_S78",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.173296911132268,
+      "condition_number_scaled": 5.369898675224752,
+      "max_leverage": 0.1821286602093948,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.0
+    },
+    {
+      "omitted_sample": "N15_384Bulk_Plate2_S327",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.060753703626487,
+      "condition_number_scaled": 5.337172346233088,
+      "max_leverage": 0.19133574007220233,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000003
+    },
+    {
+      "omitted_sample": "M9_384Bulk_Plate1_S297",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.1817263641512215,
+      "condition_number_scaled": 5.466591834120511,
+      "max_leverage": 0.18130586863583364,
+      "min_leverage": 0.07142857142857144,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "H6_384Bulk_Plate1_S174",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.1817263641512215,
+      "condition_number_scaled": 5.466591834120511,
+      "max_leverage": 0.18130586863583364,
+      "min_leverage": 0.07142857142857144,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "I4_384Bulk_Plate3_S196",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.194139335280416,
+      "condition_number_scaled": 5.393136337729413,
+      "max_leverage": 0.18402282453637664,
+      "min_leverage": 0.06666666666666667,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "C11_384Bulk_Plate2_S59",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.051185475774557,
+      "condition_number_scaled": 5.322007816237911,
+      "max_leverage": 0.1873541268830894,
+      "min_leverage": 0.06666666666666665,
+      "sum_leverage": 4.0
+    },
+    {
+      "omitted_sample": "C14_384Bulk_Plate1_S62",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.136060136771627,
+      "condition_number_scaled": 5.414165408045463,
+      "max_leverage": 0.18179789074270403,
+      "min_leverage": 0.07145248591038444,
+      "sum_leverage": 3.9999999999999982
+    },
+    {
+      "omitted_sample": "F3_384Bulk_Plate1_S123",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.136060136771627,
+      "condition_number_scaled": 5.414165408045463,
+      "max_leverage": 0.18179789074270403,
+      "min_leverage": 0.07145248591038444,
+      "sum_leverage": 3.9999999999999982
+    },
+    {
+      "omitted_sample": "H17_384Bulk_Plate2_S185",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.044720065346562,
+      "condition_number_scaled": 5.3311747671944145,
+      "max_leverage": 0.18440779610194902,
+      "min_leverage": 0.06666666666666665,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "J18_384Bulk_Plate1_S234",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.093478541391613,
+      "condition_number_scaled": 5.385316038110014,
+      "max_leverage": 0.1833040620927993,
+      "min_leverage": 0.07152569259532038,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "B8_384Bulk_Plate2_S32",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.044720065346562,
+      "condition_number_scaled": 5.331174767194415,
+      "max_leverage": 0.18440779610194916,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "G9_384Bulk_Plate2_S153",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.044720065346562,
+      "condition_number_scaled": 5.331174767194415,
+      "max_leverage": 0.18440779610194916,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "I14_384Bulk_Plate2_S206",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.042034734668009,
+      "condition_number_scaled": 5.365814555447713,
+      "max_leverage": 0.1824339086738037,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 4.0
+    },
+    {
+      "omitted_sample": "G8_384Bulk_Plate1_S152",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.053370604514062,
+      "condition_number_scaled": 5.3802470979967865,
+      "max_leverage": 0.18591942328934366,
+      "min_leverage": 0.07165281088308822,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "O21_384Bulk_Plate1_S357",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.053370604514062,
+      "condition_number_scaled": 5.3802470979967865,
+      "max_leverage": 0.18591942328934366,
+      "min_leverage": 0.07165281088308822,
+      "sum_leverage": 4.000000000000002
+    },
+    {
+      "omitted_sample": "C5_384Bulk_Plate2_S53",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.044375208230785,
+      "condition_number_scaled": 5.428701448659881,
+      "max_leverage": 0.18142889339643894,
+      "min_leverage": 0.06666666666666668,
+      "sum_leverage": 3.999999999999998
+    },
+    {
+      "omitted_sample": "N8_384Bulk_Plate1_S320",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.0154625635987005,
+      "condition_number_scaled": 5.400628645732153,
+      "max_leverage": 0.18981956429907682,
+      "min_leverage": 0.07184237523384229,
+      "sum_leverage": 4.000000000000001
+    },
+    {
+      "omitted_sample": "H21_384Bulk_Plate2_S189",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.044375208230785,
+      "condition_number_scaled": 5.428701448659881,
+      "max_leverage": 0.18142889339643894,
+      "min_leverage": 0.06666666666666667,
+      "sum_leverage": 3.999999999999998
+    },
+    {
+      "omitted_sample": "D12_384Bulk_Plate1_S84",
+      "columns": [
+        "Intercept",
+        "age_per_12_months",
+        "plate[Plate2]",
+        "plate[Plate3]"
+      ],
+      "n": 34,
+      "distinct_ages": 9,
+      "rank": 4,
+      "full_column_rank": true,
+      "residual_df": 30,
+      "condition_number_raw": 5.0154625635987005,
+      "condition_number_scaled": 5.400628645732153,
+      "max_leverage": 0.18981956429907673,
+      "min_leverage": 0.07184237523384229,
+      "sum_leverage": 3.9999999999999996
+    }
+  ],
+  "checks": {
+    "expected_n": true,
+    "age_counts_match_protocol": true,
+    "unique_sample_names": true,
+    "unique_source_names": true,
+    "unique_sra_runs": true,
+    "unique_biosamples": true,
+    "primary_full_rank": true,
+    "primary_minimum_residual_df": true,
+    "primary_condition_number": true,
+    "primary_max_leverage": true
+  },
+  "limitations": [
+    "No adjusted-model marker rank, condition number or leverage is knowable from sample metadata alone.",
+    "Literal plate labels are not verified complete technical batches.",
+    "Age/housing dependence and unknown cage/litter structure remain.",
+    "Metadata rank does not establish causal identification or sufficient inferential precision."
+  ]
+}
