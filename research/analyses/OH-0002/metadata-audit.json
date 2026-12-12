@@ -1,0 +1,1122 @@
+{
+  "adult_male_3_to_27_months": {
+    "age_counts": {
+      "3": 4,
+      "6": 4,
+      "9": 4,
+      "12": 4,
+      "15": 4,
+      "18": 4,
+      "21": 4,
+      "24": 3,
+      "27": 4
+    },
+    "old_24_to_27_months_source_records": 7,
+    "sample_name_plate_counts": {
+      "Plate1": 15,
+      "Plate2": 12,
+      "Plate3": 8
+    },
+    "source_records_before_expression_qc": 35,
+    "young_3_to_6_months_source_records": 8
+  },
+  "audit_type": "metadata-only feasibility",
+  "batch_audit": {
+    "explicit_batch_columns": [],
+    "plate_label_origin": "Parsed literally from the Sample name field; not a complete verified batch identifier."
+  },
+  "expression_accessed_by_this_audit": false,
+  "hypothesis": "OH-0002",
+  "identity_audit": {
+    "cross_organ_suffix_is_mouse_id": false,
+    "duplicate_identifiers_detected": false,
+    "first_conflicting_suffix_example": [
+      {
+        "age_months": 27,
+        "sex": "m",
+        "source_name": "Marrow_1"
+      },
+      {
+        "age_months": 3,
+        "sex": "m",
+        "source_name": "WBC_1"
+      },
+      {
+        "age_months": 6,
+        "sex": "f",
+        "source_name": "Kidney_1"
+      },
+      {
+        "age_months": 12,
+        "sex": "f",
+        "source_name": "Heart_1"
+      },
+      {
+        "age_months": 15,
+        "sex": "f",
+        "source_name": "Pancreas_1"
+      },
+      {
+        "age_months": 18,
+        "sex": "m",
+        "source_name": "Small_Intestine_1"
+      },
+      {
+        "age_months": 21,
+        "sex": "m",
+        "source_name": "Brain_1"
+      },
+      {
+        "age_months": 24,
+        "sex": "m",
+        "source_name": "SCAT_1"
+      },
+      {
+        "age_months": 3,
+        "sex": "m",
+        "source_name": "Spleen_1"
+      },
+      {
+        "age_months": 24,
+        "sex": "m",
+        "source_name": "BAT_1"
+      },
+      {
+        "age_months": 9,
+        "sex": "f",
+        "source_name": "Bone_1"
+      },
+      {
+        "age_months": 18,
+        "sex": "f",
+        "source_name": "Liver_1"
+      },
+      {
+        "age_months": 15,
+        "sex": "f",
+        "source_name": "Limb_Muscle_1"
+      },
+      {
+        "age_months": 9,
+        "sex": "f",
+        "source_name": "Lung_1"
+      },
+      {
+        "age_months": 21,
+        "sex": "f",
+        "source_name": "GAT_1"
+      },
+      {
+        "age_months": 3,
+        "sex": "m",
+        "source_name": "MAT_1"
+      },
+      {
+        "age_months": 6,
+        "sex": "f",
+        "source_name": "Skin_1"
+      }
+    ],
+    "global_mouse_id_column": null,
+    "independence_note": "Unique source records alone do not prove independence. See feasibility.md for the primary paper's independent-animal design and its limitations. No cross-organ matching is allowed from numeric suffixes.",
+    "suffixes_with_conflicting_age_or_sex_across_organs": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56"
+    ]
+  },
+  "input_rows": 947,
+  "liver_age_sex_counts": [
+    {
+      "age_months": 1,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 1,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 3,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 3,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 6,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 6,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 9,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 9,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 12,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 12,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 15,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 15,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 18,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 18,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 21,
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 21,
+      "sex": "m",
+      "source_records": 4
+    },
+    {
+      "age_months": 24,
+      "sex": "m",
+      "source_records": 3
+    },
+    {
+      "age_months": 27,
+      "sex": "m",
+      "source_records": 4
+    }
+  ],
+  "liver_age_sex_plate_counts": [
+    {
+      "age_months": 1,
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 1,
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 1,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 1,
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 3,
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 3,
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 3,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 3,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 3,
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 6,
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 6,
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 6,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 6,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 9,
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 9,
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 9,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 9,
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 12,
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 12,
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 12,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 12,
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_records": 3
+    },
+    {
+      "age_months": 15,
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_records": 2
+    },
+    {
+      "age_months": 15,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 15,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 15,
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 18,
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 18,
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 18,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 18,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 18,
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 21,
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 21,
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_records": 1
+    },
+    {
+      "age_months": 21,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 21,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 3
+    },
+    {
+      "age_months": 24,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 24,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 1
+    },
+    {
+      "age_months": 27,
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_records": 2
+    },
+    {
+      "age_months": 27,
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_records": 2
+    }
+  ],
+  "liver_records": [
+    {
+      "adult_male_candidate": false,
+      "age_months": 1,
+      "biosample": "SAMN11854734",
+      "sample_name": "C6_384Bulk_Plate3_S54",
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_name": "Liver_54",
+      "sra_run": "SRR9127488"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 1,
+      "biosample": "SAMN11855042",
+      "sample_name": "I11_384Bulk_Plate1_S203",
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_name": "Liver_55",
+      "sra_run": "SRR9126899"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 1,
+      "biosample": "SAMN11855063",
+      "sample_name": "I19_384Bulk_Plate2_S211",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_15",
+      "sra_run": "SRR9126772"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 1,
+      "biosample": "SAMN11854601",
+      "sample_name": "A22_384Bulk_Plate2_S22",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_37",
+      "sra_run": "SRR9127505"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 1,
+      "biosample": "SAMN11855462",
+      "sample_name": "P11_384Bulk_Plate3_S371",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_41",
+      "sra_run": "SRR9127099"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 1,
+      "biosample": "SAMN11855020",
+      "sample_name": "H4_384Bulk_Plate3_S172",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_51",
+      "sra_run": "SRR9127017"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 3,
+      "biosample": "SAMN11854703",
+      "sample_name": "C15_384Bulk_Plate2_S63",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_6",
+      "sra_run": "SRR9126758"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 3,
+      "biosample": "SAMN11854613",
+      "sample_name": "A6_384Bulk_Plate1_S6",
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_name": "Liver_8",
+      "sra_run": "SRR9127256"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 3,
+      "biosample": "SAMN11854618",
+      "sample_name": "A7_384Bulk_Plate3_S7",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_14",
+      "sra_run": "SRR9127050"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 3,
+      "biosample": "SAMN11855355",
+      "sample_name": "N16_384Bulk_Plate1_S328",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_20",
+      "sra_run": "SRR9126676"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 3,
+      "biosample": "SAMN11854885",
+      "sample_name": "F17_384Bulk_Plate1_S137",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_28",
+      "sra_run": "SRR9127436"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 3,
+      "biosample": "SAMN11855446",
+      "sample_name": "O7_384Bulk_Plate2_S343",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_35",
+      "sra_run": "SRR9127512"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 6,
+      "biosample": "SAMN11855327",
+      "sample_name": "M7_384Bulk_Plate2_S295",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_21",
+      "sra_run": "SRR9127012"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 6,
+      "biosample": "SAMN11855096",
+      "sample_name": "J1_384Bulk_Plate1_S217",
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_name": "Liver_29",
+      "sra_run": "SRR9127585"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 6,
+      "biosample": "SAMN11854599",
+      "sample_name": "A21_384Bulk_Plate2_S21",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_46",
+      "sra_run": "SRR9127503"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 6,
+      "biosample": "SAMN11855000",
+      "sample_name": "H18_384Bulk_Plate1_S186",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_49",
+      "sra_run": "SRR9127116"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 6,
+      "biosample": "SAMN11855215",
+      "sample_name": "L1_384Bulk_Plate1_S265",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_50",
+      "sra_run": "SRR9127110"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 6,
+      "biosample": "SAMN11854575",
+      "sample_name": "A12_384Bulk_Plate2_S12",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_56",
+      "sra_run": "SRR9126831"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 9,
+      "biosample": "SAMN11855466",
+      "sample_name": "P13_384Bulk_Plate2_S373",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_2",
+      "sra_run": "SRR9127417"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 9,
+      "biosample": "SAMN11855497",
+      "sample_name": "P4_384Bulk_Plate3_S364",
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_name": "Liver_31",
+      "sra_run": "SRR9127081"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 9,
+      "biosample": "SAMN11855221",
+      "sample_name": "L11_384Bulk_Plate1_S275",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_19",
+      "sra_run": "SRR9126914"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 9,
+      "biosample": "SAMN11855098",
+      "sample_name": "J1_384Bulk_Plate3_S217",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_23",
+      "sra_run": "SRR9127121"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 9,
+      "biosample": "SAMN11854961",
+      "sample_name": "G4_384Bulk_Plate3_S148",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_36",
+      "sra_run": "SRR9126727"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 9,
+      "biosample": "SAMN11855477",
+      "sample_name": "P18_384Bulk_Plate1_S378",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_5",
+      "sra_run": "SRR9127273"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 12,
+      "biosample": "SAMN11855167",
+      "sample_name": "K13_384Bulk_Plate1_S253",
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_name": "Liver_24",
+      "sra_run": "SRR9126838"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 12,
+      "biosample": "SAMN11854743",
+      "sample_name": "C9_384Bulk_Plate3_S57",
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_name": "Liver_27",
+      "sra_run": "SRR9126667"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 12,
+      "biosample": "SAMN11854674",
+      "sample_name": "B6_384Bulk_Plate3_S30",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_39",
+      "sra_run": "SRR9127212"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 12,
+      "biosample": "SAMN11855346",
+      "sample_name": "N12_384Bulk_Plate3_S324",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_42",
+      "sra_run": "SRR9127536"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 12,
+      "biosample": "SAMN11854890",
+      "sample_name": "F19_384Bulk_Plate2_S139",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_43",
+      "sra_run": "SRR9127340"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 12,
+      "biosample": "SAMN11854978",
+      "sample_name": "H1_384Bulk_Plate3_S169",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_52",
+      "sra_run": "SRR9127280"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 15,
+      "biosample": "SAMN11854938",
+      "sample_name": "G14_384Bulk_Plate2_S158",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_33",
+      "sra_run": "SRR9126980"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 15,
+      "biosample": "SAMN11854620",
+      "sample_name": "A8_384Bulk_Plate2_S8",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_9",
+      "sra_run": "SRR9127056"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 15,
+      "biosample": "SAMN11854793",
+      "sample_name": "D6_384Bulk_Plate3_S78",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_11",
+      "sra_run": "SRR9127297"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 15,
+      "biosample": "SAMN11855354",
+      "sample_name": "N15_384Bulk_Plate2_S327",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_3",
+      "sra_run": "SRR9126677"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 15,
+      "biosample": "SAMN11855332",
+      "sample_name": "M9_384Bulk_Plate1_S297",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_38",
+      "sra_run": "SRR9127313"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 15,
+      "biosample": "SAMN11855024",
+      "sample_name": "H6_384Bulk_Plate1_S174",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_40",
+      "sra_run": "SRR9127346"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 18,
+      "biosample": "SAMN11855182",
+      "sample_name": "K19_384Bulk_Plate2_S259",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_1",
+      "sra_run": "SRR9127299"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 18,
+      "biosample": "SAMN11855071",
+      "sample_name": "I22_384Bulk_Plate1_S214",
+      "sample_name_plate_label": "Plate1",
+      "sex": "f",
+      "source_name": "Liver_47",
+      "sra_run": "SRR9126867"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 18,
+      "biosample": "SAMN11855080",
+      "sample_name": "I4_384Bulk_Plate3_S196",
+      "sample_name_plate_label": "Plate3",
+      "sex": "m",
+      "source_name": "Liver_22",
+      "sra_run": "SRR9127356"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 18,
+      "biosample": "SAMN11854691",
+      "sample_name": "C11_384Bulk_Plate2_S59",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_25",
+      "sra_run": "SRR9126770"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 18,
+      "biosample": "SAMN11854699",
+      "sample_name": "C14_384Bulk_Plate1_S62",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_26",
+      "sra_run": "SRR9126918"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 18,
+      "biosample": "SAMN11854902",
+      "sample_name": "F3_384Bulk_Plate1_S123",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_44",
+      "sra_run": "SRR9127159"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 21,
+      "biosample": "SAMN11855163",
+      "sample_name": "K11_384Bulk_Plate3_S251",
+      "sample_name_plate_label": "Plate3",
+      "sex": "f",
+      "source_name": "Liver_4",
+      "sra_run": "SRR9127348"
+    },
+    {
+      "adult_male_candidate": false,
+      "age_months": 21,
+      "biosample": "SAMN11855097",
+      "sample_name": "J1_384Bulk_Plate2_S217",
+      "sample_name_plate_label": "Plate2",
+      "sex": "f",
+      "source_name": "Liver_48",
+      "sra_run": "SRR9126652"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 21,
+      "biosample": "SAMN11854999",
+      "sample_name": "H17_384Bulk_Plate2_S185",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_10",
+      "sra_run": "SRR9127113"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 21,
+      "biosample": "SAMN11855120",
+      "sample_name": "J18_384Bulk_Plate1_S234",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_17",
+      "sra_run": "SRR9127285"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 21,
+      "biosample": "SAMN11854679",
+      "sample_name": "B8_384Bulk_Plate2_S32",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_32",
+      "sra_run": "SRR9126712"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 21,
+      "biosample": "SAMN11854974",
+      "sample_name": "G9_384Bulk_Plate2_S153",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_34",
+      "sra_run": "SRR9127306"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 24,
+      "biosample": "SAMN11855052",
+      "sample_name": "I14_384Bulk_Plate2_S206",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_12",
+      "sra_run": "SRR9126881"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 24,
+      "biosample": "SAMN11854970",
+      "sample_name": "G8_384Bulk_Plate1_S152",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_53",
+      "sra_run": "SRR9127318"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 24,
+      "biosample": "SAMN11855427",
+      "sample_name": "O21_384Bulk_Plate1_S357",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_7",
+      "sra_run": "SRR9127087"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 27,
+      "biosample": "SAMN11854730",
+      "sample_name": "C5_384Bulk_Plate2_S53",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_13",
+      "sra_run": "SRR9127492"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 27,
+      "biosample": "SAMN11855389",
+      "sample_name": "N8_384Bulk_Plate1_S320",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_16",
+      "sra_run": "SRR9127018"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 27,
+      "biosample": "SAMN11855010",
+      "sample_name": "H21_384Bulk_Plate2_S189",
+      "sample_name_plate_label": "Plate2",
+      "sex": "m",
+      "source_name": "Liver_18",
+      "sra_run": "SRR9126806"
+    },
+    {
+      "adult_male_candidate": true,
+      "age_months": 27,
+      "biosample": "SAMN11854753",
+      "sample_name": "D12_384Bulk_Plate1_S84",
+      "sample_name_plate_label": "Plate1",
+      "sex": "m",
+      "source_name": "Liver_45",
+      "sra_run": "SRR9126682"
+    }
+  ],
+  "liver_source_records": 55,
+  "metadata_columns": [
+    "Sample name",
+    "title",
+    "source name",
+    "organism",
+    "characteristics: age",
+    "characteristics: developmental stage",
+    "characteristics: sex",
+    "molecule",
+    "description",
+    "processed data file ",
+    "raw file",
+    "BioSample",
+    "Instrument Model"
+  ],
+  "schema_version": 1,
+  "source": {
+    "bytes": 17294,
+    "series": "GSE132040",
+    "sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_MACA_Bulk_metadata.csv.gz"
+  },
+  "status": "metadata_supports_conditional_bulk_analysis",
+  "tissue_counts": {
+    "BAT": 54,
+    "Bone": 55,
+    "Brain": 56,
+    "GAT": 56,
+    "Heart": 54,
+    "Kidney": 55,
+    "Limb_Muscle": 54,
+    "Liver": 55,
+    "Lung": 55,
+    "MAT": 56,
+    "Marrow": 54,
+    "Pancreas": 56,
+    "SCAT": 56,
+    "Skin": 51,
+    "Small_Intestine": 55,
+    "Spleen": 56,
+    "WBC": 55
+  },
+  "unassigned_note": "NA source labels are not assumed to identify a tissue or a known experimental control.",
+  "unassigned_source_names": [
+    "NA1",
+    "NA2",
+    "NA3",
+    "NA4",
+    "NA5",
+    "NA6",
+    "NA7",
+    "NA8",
+    "NA9",
+    "NA10",
+    "NA11",
+    "NA12",
+    "NA13",
+    "NA14"
+  ],
+  "unique_identifier_counts": {
+    "BioSample": 947,
+    "Sample name": 947,
+    "raw file": 947,
+    "source name": 947
+  }
+}

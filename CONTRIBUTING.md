@@ -12,4 +12,10 @@ OpenHypothesis welcomes corrections, competing explanations, replication attempt
 
 Please disclose material AI assistance, conflicts of interest and data/license restrictions. Report errors through a GitHub issue with the affected claim and a primary source if available. Do not include confidential, identifying or improperly licensed data.
 
-The README proposes MIT for software and CC BY 4.0 for original research text; license adoption is a maintainer decision. Third-party materials retain their own terms.
+## Licensing contributions
+
+Original software, configuration, code comments and executable examples are licensed under MIT. Original research and documentation prose, including the templates and website prose, are licensed under CC BY 4.0. See [licensing and attribution](docs/licensing.md) and the complete terms in [LICENSE](LICENSE).
+
+By submitting an original contribution for inclusion, you offer it under the corresponding license. You retain your copyright; this does not transfer ownership. Submit only material you have the right to license, preserve existing attribution and notices, and identify copied or adapted third-party material with its source and applicable terms. Dataset access does not itself grant redistribution rights: record dataset terms in the manifest and do not relicense third-party inputs under the project's licenses.
+
+When copying a research template, retain the project/license attribution and add the actual contributors and source provenance for the new record. Do not invent author identities, affiliations, release dates or DOIs. A citation or license notice does not establish editorial review or biological validation.
