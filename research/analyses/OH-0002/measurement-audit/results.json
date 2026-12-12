@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "analysis_id": "OH-0002-GSE291420-measurement-audit",
+  "protocol_version": 1,
+  "post_outcome_source_audit": true,
+  "independent_biological_replication": false,
+  "age_models_fitted": 0,
+  "ratio_outcomes_computed": false,
+  "numeric_policy": {
+    "arithmetic": "IEEE-754 binary64",
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-12,
+    "criterion": "abs(S1 - expected) <= absolute_tolerance + relative_tolerance * abs(expected)",
+    "every_cell_must_pass": true,
+    "fitted_transformation_parameters_allowed": false,
+    "additional_transformations_allowed": false,
+    "tolerance_relaxation_allowed": false
+  },
+  "decision": "equivalent_identity_caption_conflict",
+  "all_input_gates_passed": true,
+  "gene_rows": 51810,
+  "sample_columns": 45,
+  "cell_count": 2331450,
+  "identifier_sequence_sha256": "a70c46c2af0768a87a08f151227e57195ab88d6a33a13d3236fad2f60dfb8cd1",
+  "comparisons": [
+    {
+      "mapping": "log2p1",
+      "every_cell_passes": false,
+      "cells_tested": 2331450,
+      "cells_outside_tolerance": 879141,
+      "max_absolute_error": 688553.2249107626,
+      "max_error_over_tolerance": 5767103391057701.0
+    },
+    {
+      "mapping": "identity",
+      "every_cell_passes": true,
+      "cells_tested": 2331450,
+      "cells_outside_tolerance": 0,
+      "max_absolute_error": 3.637978807091713e-12,
+      "max_error_over_tolerance": 0.00021494360215252987
+    }
+  ],
+  "provenance": {
+    "public_freeze_commit": "3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4",
+    "public_visibility_attested_by_caller": true,
+    "plan_sha256": "17d6dc4a35e719014a623baafcfbe06b8c949066009823cbf480edd0c4ec3ebd",
+    "protocol_sha256": "d60bb13147137ee2e316e569d67ce2e31e4a114ce48f0a7f7c03b7d02bd3e8b0",
+    "sample_map_sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+    "engine_sha256": "aca65eb7719236a1dfe664faa4bf7be29f81d99de72e48f7e49ed7d016ff07cc",
+    "python": "3.12.16",
+    "arithmetic": "IEEE-754 binary64",
+    "sources": {
+      "geo": {
+        "filename": "GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+        "bytes": 6336587,
+        "sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909"
+      },
+      "table_s1": {
+        "filename": "ACEL-25-e70357-s002.xlsx",
+        "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/705/S-EPMC12783705/Files/ACEL-25-e70357-s002.xlsx",
+        "bytes": 143297541,
+        "sha256": "972f28d197282fb21f32090686433f808019dcb372139fae4752331d9ff4f507"
+      }
+    }
+  }
+}

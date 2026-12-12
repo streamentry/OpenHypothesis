@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { absoluteUrl, repositoryUrl } from '../../lib/site.mjs';
+import { absoluteUrl, repositoryUrl, siteConfig } from '../../lib/site.mjs';
 import { recordPath, sourcePath } from '../lib/content';
 import { resolveRepositoryLink } from '../../lib/markdown.mjs';
 
@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
       url: absoluteUrl(recordPath(record)),
       source: repositoryUrl(sourcePath(record)),
       analysis: resolveRepositoryLink(record.data.analysis, sourcePath(record)),
-      ...(record.data.analysisResult ? { analysisResult: resolveRepositoryLink(record.data.analysisResult, sourcePath(record)) } : {}),
+      ...(record.data.analysisResult ? { analysisResult: new URL(resolveRepositoryLink(record.data.analysisResult, sourcePath(record)), siteConfig.site).href } : {}),
     })),
   };
   return new Response(JSON.stringify(output, null, 2) + '\n', { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

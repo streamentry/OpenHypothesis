@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { analysisReports, readAnalysisMetadata } from '../lib/analysis-reports.mjs';
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
   const parsed = new Date(`${value}T00:00:00Z`);
@@ -59,4 +60,45 @@ const methodology = defineCollection({
   }).strict(),
 });
 
-export const collections = { hypotheses, literature, methodology };
+const reportGlob = glob({
+  base: '../research/analyses',
+  pattern: analysisReports.map(report => report.sourcePath.replace('research/analyses/', '')),
+  generateId: ({ entry }) => {
+    const report = analysisReports.find(report => report.sourcePath === `research/analyses/${entry}`);
+    if (!report) throw new Error(`Unregistered analysis report: ${entry}`);
+    return report.slug;
+  },
+});
+
+const reportLoader: Loader = {
+  name: 'canonical-analysis-reports',
+  async load(context) {
+    const metadata = Object.fromEntries(analysisReports.map(report => [report.slug, readAnalysisMetadata(report.slug)]));
+    // Use Astro's Markdown loader and source paths without modifying or copying
+    // the canonical bodies. Include external metadata in cache invalidation.
+    await reportGlob.load({
+      ...context,
+      generateDigest: data => context.generateDigest({ data, metadata }),
+      parseData: props => {
+        if (Object.keys(props.data).length) throw new Error(`Canonical report unexpectedly has frontmatter: ${props.filePath}`);
+        return context.parseData({ ...props, data: { ...props.data, ...metadata[props.id] } });
+      },
+    });
+  },
+};
+
+const analyses = defineCollection({
+  loader: reportLoader,
+  schema: z.object({
+    ...common,
+    id: z.string().regex(/^OH-\d{4}-[a-z-]+$/),
+    status: z.literal('draft'),
+    analysisOutcome: z.enum(['inconclusive', 'analysis_infeasible', 'negative_relative_association', 'positive_relative_association',
+      'equivalent_log2p1', 'equivalent_identity_caption_conflict', 'ambiguous_both_mappings', 'no_equivalence', 'input_gate_failed']),
+    evidenceRole: z.enum(['association_assessment', 'post_outcome_exploratory_diagnostic', 'post_outcome_source_audit']),
+    roleLabel: z.string().min(1),
+    scopeNote: z.string().min(1),
+  }).strict().refine(data => data.updated >= data.date, 'Update date precedes initial date'),
+});
+
+export const collections = { hypotheses, literature, methodology, analyses };

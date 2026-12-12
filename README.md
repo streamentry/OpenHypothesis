@@ -4,7 +4,7 @@
 
 ## Current work — 12 December 2026
 
-The project now has executed public-data analyses, preserved failure decisions, reproducible numerical outputs and a versioned-release workflow. The research records remain **editorial drafts**. The [OH-0002 report](research/analyses/OH-0002/report.md) brings together three distinct analyses; none establishes the proposed positive conditional association as a confirmed biological finding.
+The project has executed public-data analyses, preserved failure decisions, reproducible numerical outputs and a versioned-release workflow. The research records remain **editorial drafts**. The [original OH-0002 report](research/analyses/OH-0002/report.md) preserves three distinct analyses. Two separately frozen follow-ups now test a fixed relative-expression contrast and the full deposited matrix's relationship to the author's supplement. None establishes the proposed positive conditional association as a confirmed biological finding.
 
 | Analysis | Executed outcome | Interpretation |
 | --- | --- | --- |
@@ -12,8 +12,12 @@ The project now has executed public-data analyses, preserved failure decisions, 
 | [OH-0002 original bulk cohort, 35 samples](research/analyses/OH-0002/results.json) | **Infeasible** at normalization | Only 10 reference genes were positive in every library; the frozen minimum was 1,000. No primary regression was fitted. |
 | [OH-0002 post-QC follow-up, 33 samples](research/analyses/OH-0002/qc-followup/results.json) | **Inconclusive** | Separately frozen, explicitly exploratory after the original QC failure. Both primary age intervals cross zero; it does not replace the original result. |
 | [Separate GSE291420 repeat, 45 samples](research/analyses/OH-0002/replication/results.json) | **Contradiction of the narrow positive prediction on supplied values** | Only the marker-adjusted primary interval excludes zero, in the negative direction. The unadjusted interval crosses zero. Exact normalization provenance remains unresolved. |
+| [Fixed relative-expression diagnostic, same 45 samples](research/analyses/OH-0002/normalization-robustness/report.md) | **Negative relative association; exploratory after prior outcomes** | Primary age coefficient −0.385238, HC3 95% interval [−0.705998, −0.064478]. All 48 sensitivity slopes are negative, but the Csf1r-only and age-3–20 intervals include zero. This is a different estimand, not another cohort. |
+| [Complete GEO / Table S1 representation audit](research/analyses/OH-0002/measurement-audit/report.md) | **Direct equivalence with unresolved caption conflict** | All 2,331,450 cells pass direct identity at the fixed tolerance; 879,141 fail the proposed `log2(1 + GEO)` mapping. This connects the files but does not verify upstream processing or raw counts. |
 
 OH-0002 asks whether an age association in bulk liver Cd38 RNA persists after adjustment for Adgre1 and Csf1r. These transcripts are imperfect markers, not cell counts; the models do not identify macrophage abundance, cell-intrinsic induction or causality. The independent cohort supplies a **measurement-provisional directional repeat**, not independent raw-count confirmation. See the [report](research/analyses/OH-0002/report.md), [original plan](research/analyses/OH-0002/plan.md), [exploratory follow-up plan](research/analyses/OH-0002/qc-followup/plan.md) and [separate repeat plan](research/analyses/OH-0002/replication/plan.md) for the different evidence roles and stopping rules.
+
+The later [ratio diagnostic](research/analyses/OH-0002/normalization-robustness/report.md) cancels a common multiplier of the three supplied values within an animal; unknown nonlinear processing need not cancel. The [source audit](research/analyses/OH-0002/measurement-audit/report.md) preserves the conflict between direct file equivalence and the supplement's log-transformation description. The original reports and numerical records remain unchanged.
 
 | Record | What it provides |
 | --- | --- |
@@ -23,6 +27,8 @@ OH-0002 asks whether an age association in bulk liver Cd38 RNA persists after ad
 | [Evidence map](research/literature/2026-12-12-cd38-evidence-map.md) | Primary-source claims with boundaries and competing observations |
 | [Analysis plan](research/analyses/OH-0001/plan.md) | Original stop rules, version history and prospective inference constraints |
 | [Executed bulk-analysis report](research/analyses/OH-0002/report.md) | Original failure, exploratory follow-up, provisional repeat and their separate provenance |
+| [Relative-expression report](research/analyses/OH-0002/normalization-robustness/report.md) | One fixed post-outcome diagnostic, all 49 fits, and a separate arithmetic review |
+| [Representation-audit report](research/analyses/OH-0002/measurement-audit/report.md) | A complete two-mapping source comparison, preserved failure and traceable caption conflict |
 | [Tools](tools/README.md) | Metadata audit, numerical analysis, verification and prospective decomposition commands |
 | [Roadmap](docs/roadmap.md) | Completed work and remaining scientific milestones |
 
@@ -39,6 +45,8 @@ npm run reproduce:bulk
 
 `npm run reproduce:bulk` downloads missing checksum-pinned public inputs and then verifies **all three OH-0002 analyses without overwriting their recorded execution provenance**. With cached inputs, `npm run verify:bulk` runs offline. Use a full Git clone containing all three public freeze commits; a source ZIP or incomplete shallow checkout cannot satisfy the historical freeze checks. The [tool guide](tools/README.md) lists the commits and acquisition details.
 
+`npm run verify:ratio` verifies the fourth, explicitly post-outcome diagnostic using its archived Git-backed inputs. The [fresh-input reproduction workflow](docs/reproduction.md) combines the original three verifications and this diagnostic in a clean checkout, verifies all four downloaded sources, and records tracked-file integrity. Its actual hosted run must be inspected before claiming fresh-runner reproduction. The larger supplementary-workbook audit has its own [acquisition and verification instructions](research/analyses/OH-0002/measurement-audit/report.md).
+
 The test commands check software and research-record structure. They do not establish a biological conclusion, and CI's synthetic numerical tests do not replace real-data reproduction.
 
 ### Versioned research releases
@@ -49,7 +57,7 @@ The [release workflow](.github/workflows/release.yml) can publish an experimenta
 
 ### Research website
 
-The static Astro site reads the canonical research and methodology Markdown directly. It includes hypothesis and literature pages, explicit research/analysis statuses, primary-source links, feeds, structured metadata and a machine-readable hypothesis index.
+The static Astro site reads the canonical research and methodology Markdown directly. It includes hypothesis, literature and full analysis-report pages, the original analysis figures, explicit evidence roles and statuses, primary-source links, feeds, structured metadata, and machine-readable hypothesis and analysis indexes. The original report and the two later diagnostic/audit reports are separate draft pages.
 
 ```sh
 npm ci --prefix website
@@ -279,9 +287,9 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 
 ## 4. Next Evidence-Producing Steps
 
-1. Reproduce the three OH-0002 outcomes from a fresh full clone and review the [report](research/analyses/OH-0002/report.md), including the original failure and exploratory status.
+1. Inspect a completed [fresh-input reproduction run](docs/reproduction.md), including its source hashes and unchanged tracked artifacts; review the three original outcomes and the separate post-outcome diagnostic.
 2. Obtain human domain review of the estimands, source handling and interpretation before promoting any scientific record from draft.
-3. Resolve GSE291420's supplied-value normalization provenance, or obtain a compatible independent raw-count cohort under a new frozen plan.
+3. Resolve the documented [GEO / Table S1 processing conflict](research/analyses/OH-0002/measurement-audit/report.md) using producer code or a documented count representation, or obtain a compatible independent raw-count cohort under a new frozen plan. The full-matrix identity and additional same-cohort fits do not close that gate.
 4. Configure Pages and verify the public site. The versioned GitHub research prerelease is published; its successful build does not establish live website hosting.
 5. Record outside reproduction, corrections and demonstrated research use in the [monthly log](research/notes/2026-12-research-log.md). Those outcomes, rather than more documents or passing tests, determine longer-term usefulness.
 

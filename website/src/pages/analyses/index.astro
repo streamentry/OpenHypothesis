@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecordCard from '../../components/RecordCard.astro';
+const records = (await getCollection('analyses')).sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id));
+---
+<BaseLayout title="Executed analyses" description="Read computational results, figures and reproduction records, with protocol stops and exploratory evidence kept explicit." path="analyses/">
+  <section class="shell section index-header"><p class="eyebrow">What the data permitted</p><h1>Executed analyses</h1><p class="lede">Read the association assessment, same-cohort exploratory diagnostic and source representation audit. Their outcomes answer different questions; analysis completion and editorial review remain separate.</p></section>
+  <section class="shell collection-section" aria-label="Analysis reports"><div class="record-grid">{records.map(record => <RecordCard record={record} />)}</div>{records.length === 0 && <p>No analysis reports yet.</p>}</section>
+</BaseLayout>

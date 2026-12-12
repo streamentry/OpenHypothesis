@@ -11,7 +11,8 @@
     "infer": "node tools/inference.mjs",
     "test:numerical": "python3 -m unittest discover -s tools/tests -p 'test_*.py'",
     "verify:bulk": "python3 tools/bulk_analysis.py --protocol research/analyses/OH-0002/protocol-v1.1.json --freeze-commit d2a07ec2faa20723569a8ae203528f542f7f07ee --amendment-commit 88a4963790d38248f6a6a28fcc98f2a1833873ce --verify && python3 tools/bulk_replication.py --freeze-commit 88a4963790d38248f6a6a28fcc98f2a1833873ce --verify && python3 tools/bulk_qc_followup.py --freeze-commit f84049c17ef6e4d6b3365cc8f8346544575e7924 --verify",
-    "reproduce:bulk": "python3 tools/acquire_bulk_inputs.py --download && npm run verify:bulk"
+    "reproduce:bulk": "python3 tools/acquire_bulk_inputs.py --download && npm run verify:bulk",
+    "verify:ratio": "python3 tools/bulk_ratio_diagnostic.py --freeze-commit b9ccd7e403fb959ef98b46ecda00e93aa4750de0 --verify"
   },
   "engines": {
     "node": ">=20"

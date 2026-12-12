@@ -40,6 +40,31 @@ Clone without `--depth`. If an existing checkout is shallow, obtain its full his
 
 The Python tests use synthetic values and independent numerical calculations to exercise normalization, HC3 intervals, sample/identifier gates, complete sensitivity families, decision priority, source integrity and read-only verification. Real-data reproduction uses the separately recorded source inputs and outputs. CI's numerical tests do not download or validate a biological result by themselves.
 
+## Fixed relative-expression diagnostic
+
+The [ratio diagnostic](../research/analyses/OH-0002/normalization-robustness/report.md) uses the same 45 archived GSE291420 animals. It is explicitly exploratory after prior outcomes and answers a different question from the earlier learned-marker regression. Its main contrast is `log2(Cd38) - 0.5*log2(Adgre1) - 0.5*log2(Csf1r)`, with no pseudocount. The public freeze is [`b9ccd7e403fb959ef98b46ecda00e93aa4750de0`](https://github.com/streamentry/OpenHypothesis/commit/b9ccd7e403fb959ef98b46ecda00e93aa4750de0).
+
+```sh
+npm run verify:ratio
+```
+
+This offline command checks the freeze, the five archived parent inputs against release `eb0f91bf9b45605fee83a203913a65fc9c9589b5`, the unchanged shared code, all 49 fixed fits and the original execution sidecar. It does not download a new dataset or overwrite records. The [separate numerical review](../research/notes/2026-12-12-OH-0002-ratio-diagnostic-review.md) independently reconstructs every real coefficient, covariance and interval. The negative primary interval and negative sensitivity slopes do not mean every sensitivity interval excludes zero; read the report's Csf1r-only and younger-cohort results.
+
+The [fresh-input reproduction workflow and wrapper](../docs/reproduction.md) verify the three original analyses and this diagnostic together, record source/commit/tracked-file integrity, and publish only a compact verification artifact. A real workflow outcome must be inspected before declaring hosted reproduction; synthetic checks alone do not establish it.
+
+## Complete supplementary-representation audit
+
+The [Table S1 / GEO report](../research/analyses/OH-0002/measurement-audit/report.md) compares all 2,331,450 cells under exactly two publicly frozen mappings. Its source-acquisition and replay commands are documented there. Public freeze [`3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4`](https://github.com/streamentry/OpenHypothesis/commit/3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4) must be present in the full clone.
+
+The original [standard-library engine](gse291420_measurement_audit.py) checks exact hashes and identifiers, rejects missing/text/formula/date/error cells, streams the complete liver worksheet, and preserves both passing and failed mapping summaries. It refuses to overwrite saved outputs. A strict replay includes the original runtime identity. The separate [portable verifier](verify_gse291420_measurement_audit.py) ignores only Python-version equality while requiring exact scientific output and pinned source/code/freeze identity:
+
+```sh
+python3 tools/verify_gse291420_measurement_audit.py \
+  --freeze-commit 3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4
+```
+
+Only aggregate results and per-sample error counts are published, with the 143 MB workbook remaining in the ignored source cache. Direct identity passes at the fixed tolerance; the proposed logarithmic mapping fails. This establishes representation equivalence with an unresolved caption conflict, not the original processing pipeline or a new biological replication. The ordinary four-analysis reproduction wrapper does not include this larger source audit.
+
 ## Reproduce the executed metadata audit
 
 The OH-0001 metadata feasibility audit remains a separate standard-library-only task. Python 3.10+ is sufficient for its script; CI uses Python 3.12. It does not read expression matrices, and the later OH-0002 analyses do not change its original stop decision.

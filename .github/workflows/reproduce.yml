@@ -1,0 +1,89 @@
+name: Published-data reproduction
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reproduce.yml'
+      - 'tools/reproduce_release.py'
+      - 'tools/reproduce_release_test.py'
+      - 'tools/acquire_bulk_inputs.py'
+      - 'tools/bulk_*.py'
+      - 'tools/tms_metadata.py'
+      - 'requirements-analysis.txt'
+      - 'data/manifests/oh-0002-candidate.json'
+      - 'research/analyses/OH-0002/**'
+      - 'package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: published-data-reproduction-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reproduce:
+    if: github.repository == 'streamentry/OpenHypothesis' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the requested main revision and public history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the pinned numerical environment
+        run: python3 -m pip install -r requirements-analysis.txt
+      - name: Check research records and verification-record failure gates
+        run: npm run check
+      - name: Ensure every public protocol freeze is available
+        shell: bash
+        run: |
+          for sha in \
+            d2a07ec2faa20723569a8ae203528f542f7f07ee \
+            88a4963790d38248f6a6a28fcc98f2a1833873ce \
+            f84049c17ef6e4d6b3365cc8f8346544575e7924 \
+            b9ccd7e403fb959ef98b46ecda00e93aa4750de0
+          do
+            if ! git cat-file -e "${sha}^{commit}"; then
+              git fetch --no-tags origin "$sha"
+            fi
+            git cat-file -e "${sha}^{commit}"
+          done
+      - name: Acquire fresh inputs and verify analyses plus post-outcome diagnostic
+        run: >-
+          python3 tools/reproduce_release.py
+          --require-empty-cache
+          --output-dir "$RUNNER_TEMP/openhypothesis-reproduction"
+      - name: Add the verification record to the job summary
+        if: always()
+        shell: bash
+        run: |
+          record="$RUNNER_TEMP/openhypothesis-reproduction/verification.md"
+          if [ -f "$record" ]; then
+            cat "$record" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload only the compact verification record
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: published-data-reproduction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/openhypothesis-reproduction/verification.json
+            ${{ runner.temp }}/openhypothesis-reproduction/verification.md
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: false
+          include-hidden-files: false

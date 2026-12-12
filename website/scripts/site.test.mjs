@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readSiteConfig, absoluteUrl, withBase, xmlEscape } from '../lib/site.mjs';
 import { repositoryRoot, resolveSourceLink, resolveRepositoryLink } from '../lib/markdown.mjs';
+import { analysisReports } from '../lib/analysis-reports.mjs';
 
 test('unconfigured builds remain local and non-indexable', () => {
   assert.deepEqual(readSiteConfig({}), { site: 'http://localhost:4321', base: '/', preview: true });
@@ -35,6 +36,17 @@ test('source links route known records locally and supporting files to GitHub', 
   assert.throws(() => resolveSourceLink('../../../../escape.md', source, config), /escapes repository/);
   assert.throws(() => resolveSourceLink('../missing.md', source, config), /Broken Markdown/);
   assert.equal(resolveRepositoryLink('../analyses/OH-0002/feasibility.md', 'research/hypotheses/new-record.md', config), 'https://github.com/streamentry/OpenHypothesis/blob/main/research/analyses/OH-0002/feasibility.md');
+  assert.equal(resolveRepositoryLink('../analyses/OH-0002/report.md#findings', 'research/hypotheses/new-record.md', config), '/research/analyses/oh-0002/#findings');
+  const report = path.join(repositoryRoot, 'research/analyses/OH-0002/report.md');
+  assert.equal(resolveSourceLink('library-depth.png', report, config), '/research/figures/oh-0002/library-depth.png');
+  assert.equal(resolveSourceLink('replication/association.png', report, config), '/research/figures/oh-0002/replication/association.png');
+  assert.equal(resolveSourceLink('qc-followup/association.png', report, config), '/research/figures/oh-0002/qc-followup/association.png');
+  assert.equal(resolveSourceLink('replication/results.json', report, config), 'https://github.com/streamentry/OpenHypothesis/blob/main/research/analyses/OH-0002/replication/results.json');
+  for (const origin of analysisReports) for (const target of analysisReports) {
+    const relative = path.posix.relative(path.posix.dirname(origin.sourcePath), target.sourcePath);
+    assert.equal(resolveSourceLink(relative + '#result', path.join(repositoryRoot, origin.sourcePath), config), `/research/analyses/${target.slug}/#result`, 'Canonical report links retain their distinct route and base path');
+  }
+  assert.equal(resolveSourceLink('results.json', path.join(repositoryRoot, 'research/analyses/OH-0002/measurement-audit/report.md'), config), 'https://github.com/streamentry/OpenHypothesis/blob/main/research/analyses/OH-0002/measurement-audit/results.json');
   assert.throws(() => resolveRepositoryLink('../../../../escape.md', 'research/hypotheses/new-record.md', config), /escapes repository/);
 });
 
