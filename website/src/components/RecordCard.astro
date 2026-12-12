@@ -2,6 +2,7 @@
 import type { ResearchRecord } from '../lib/content';
 import { formatDate, recordPath } from '../lib/content';
 import { withBase } from '../../lib/site.mjs';
+import Icon from './Icon.astro';
 interface Props { record: ResearchRecord; headingLevel?: 2 | 3; }
 const { record, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
@@ -13,14 +14,14 @@ const outcome = hypothesis ? record.data.analysisOutcome?.replaceAll('-', ' ') :
   <div class="record-topline">
     <span class="record-id">{record.data.id}</span>
     <span class="badge">{record.data.status}</span>
-    {infeasible && <span class="badge badge-warning">Analysis infeasible</span>}
-    {outcome && <span class="badge">Result: {outcome}</span>}
+    {infeasible && <span class="badge badge-warning"><Icon name="alert" size={12} /> Infeasible</span>}
+    {outcome && <span class="badge"><Icon name="scale" size={12} /> {outcome}</span>}
   </div>
   <Heading><a href={withBase(recordPath(record))}>{record.data.title}</a></Heading>
   <p>{record.data.description}</p>
-  {infeasible && <p class="record-caveat">The proposed dataset failed its eligibility checks. No biological conclusion was drawn.</p>}
+  {infeasible && <p class="record-caveat"><Icon name="alert" size={14} /> Dataset failed eligibility checks — no biological conclusion.</p>}
   <div class="record-bottomline">
-    <span>{hypothesis ? 'Working hypothesis' : 'Literature map'}</span>
-    <time datetime={record.data.updated}>{formatDate(record.data.updated)}</time>
+    <span class="meta-chip"><Icon name={hypothesis ? 'flask' : 'book'} size={13} /> {hypothesis ? 'Hypothesis' : 'Literature map'}</span>
+    <span class="meta-chip"><Icon name="clock" size={13} /> <time datetime={record.data.updated}>{formatDate(record.data.updated)}</time></span>
   </div>
 </article>
