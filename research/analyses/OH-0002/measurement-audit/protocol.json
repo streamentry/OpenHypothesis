@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "analysis_id": "OH-0002-GSE291420-measurement-audit",
+  "protocol_version": 1,
+  "date": "2026-12-12",
+  "status_at_creation": "planned_not_executed",
+  "post_outcome_source_audit": true,
+  "prior_same_cohort_age_association_outcome_known": true,
+  "independent_biological_replication": false,
+  "public_freeze_required_before_numeric_comparison": true,
+  "plan_file": "research/analyses/OH-0002/measurement-audit/plan.md",
+  "protocol_file": "research/analyses/OH-0002/measurement-audit/protocol.json",
+  "sources": {
+    "geo": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "filename": "GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "bytes": 6336587,
+      "sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+      "format": "gzip_tsv",
+      "header_has_gene_identifier_label": false
+    },
+    "table_s1": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/705/S-EPMC12783705/Files/ACEL-25-e70357-s002.xlsx",
+      "filename": "ACEL-25-e70357-s002.xlsx",
+      "bytes": 143297541,
+      "sha256": "972f28d197282fb21f32090686433f808019dcb372139fae4752331d9ff4f507",
+      "format": "xlsx",
+      "sheet_name": "Liver",
+      "sheet_path": "xl/worksheets/sheet1.xml",
+      "declared_range": "A1:AT51811",
+      "gene_identifier_header": "Gene Symbol"
+    }
+  },
+  "sample_map": {
+    "file": "research/analyses/OH-0002/replication/samples.csv",
+    "sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+    "column": "matrix_column"
+  },
+  "matrix": {
+    "gene_rows": 51810,
+    "sample_columns": 45,
+    "cell_count": 2331450,
+    "identifier_sequence_sha256": "a70c46c2af0768a87a08f151227e57195ab88d6a33a13d3236fad2f60dfb8cd1",
+    "identifier_hash_format": "UTF-8 symbols joined by newline with a final newline",
+    "exact_sample_and_gene_sequence_required": true,
+    "unique_nonempty_identifiers_required": true,
+    "reordering_allowed": false,
+    "filtering_or_aggregation_allowed": false,
+    "every_numeric_cell_explicit_required": true,
+    "finite_nonnegative_values_required": true,
+    "formulas_allowed": false,
+    "text_numbers_booleans_dates_errors_allowed": false,
+    "missing_value_imputation_allowed": false
+  },
+  "comparisons": [
+    {
+      "id": "log2p1",
+      "role": "primary_mapping_hypothesis",
+      "formula": "S1 = log2(1 + GEO)",
+      "implementation": "math.log2(1.0 + geo_value)"
+    },
+    {
+      "id": "identity",
+      "role": "caption_error_diagnostic",
+      "formula": "S1 = GEO",
+      "implementation": "geo_value"
+    }
+  ],
+  "numeric_policy": {
+    "arithmetic": "IEEE-754 binary64",
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-12,
+    "criterion": "abs(S1 - expected) <= absolute_tolerance + relative_tolerance * abs(expected)",
+    "every_cell_must_pass": true,
+    "fitted_transformation_parameters_allowed": false,
+    "additional_transformations_allowed": false,
+    "tolerance_relaxation_allowed": false
+  },
+  "outputs": {
+    "results": "research/analyses/OH-0002/measurement-audit/results.json",
+    "execution": "research/analyses/OH-0002/measurement-audit/execution.json",
+    "per_column": "research/analyses/OH-0002/measurement-audit/per-column.csv",
+    "full_expression_export_allowed": false,
+    "target_expression_excerpt_export_allowed": false,
+    "overwrite_original_execution_allowed": false
+  },
+  "decision_labels": [
+    "equivalent_log2p1",
+    "equivalent_identity_caption_conflict",
+    "ambiguous_both_mappings",
+    "no_equivalence",
+    "input_gate_failed"
+  ],
+  "scope_exclusions": [
+    "new age models or ratio outcomes",
+    "raw-read processing or normalization estimation",
+    "modification of earlier frozen numerical records",
+    "other organs or selected subsets",
+    "independent confirmatory biological claims"
+  ]
+}
