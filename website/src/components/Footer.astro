@@ -1,0 +1,17 @@
+---
+import { REPOSITORY, withBase } from '../../lib/site.mjs';
+---
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <strong>OpenHypothesis</strong>
+      <p>Independent research. Open questions. Accountable evidence.</p>
+      <p class="small">Research records may be untested. This project does not provide medical advice.</p>
+    </div>
+    <nav aria-label="Resources">
+      <a href={REPOSITORY}>Repository</a>
+      <a href={withBase('rss.xml')}>RSS updates</a>
+      <a href={withBase('hypotheses.json')}>Research data (JSON)</a>
+    </nav>
+  </div>
+</footer>

@@ -18,10 +18,11 @@
 OH-0001 remains **draft / analysis infeasible**. A successful metadata audit and synthetic software tests do not make the biological prediction supported, contradicted or validated.
 
 ## Milestone 2 — public site
-- [ ] Minimal Astro website using canonical repository Markdown as the source of truth.
-- [ ] Hypothesis index, article pages, methodology, RSS, sitemap, canonical links and appropriate structured data.
-- [ ] Index reviewed work; make draft and tested states unambiguous; avoid duplicating research content.
-- [ ] Choose domain and deployment target; set up reproducible builds and link checks.
+- [x] Build a minimal Astro website using canonical repository Markdown as the source of truth.
+- [x] Add hypothesis/literature indexes and detail pages, methodology, about, RSS, sitemap, canonical links, structured metadata and a JSON index.
+- [x] Keep draft pages visibly labeled and excluded from search indexing; display the separate analysis outcome prominently.
+- [x] Add locked dependencies, automated builds and generated-page/link/configuration checks.
+- [ ] Choose and configure the production hostname and hosting; verify the deployed site. The built site is not a claim of deployment.
 
 ## Milestone 3 — scale only after feedback
 - [ ] Identify three neglected, testable questions with verified overlap searches.

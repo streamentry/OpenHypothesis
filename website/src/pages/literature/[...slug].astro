@@ -1,0 +1,11 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+export async function getStaticPaths() {
+  return (await getCollection('literature')).map(record => ({ params: { slug: record.id }, props: { record } }));
+}
+interface Props { record: CollectionEntry<'literature'>; }
+const { record } = Astro.props;
+const { Content } = await render(record);
+---
+<ArticleLayout record={record}><Content /></ArticleLayout>
