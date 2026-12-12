@@ -3,8 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tools/decompose.test.mjs",
-    "decompose": "node tools/decompose.mjs"
+    "test": "node --test tools/*.test.mjs",
+    "check": "npm test && npm run validate && npm run test:metadata",
+    "test:metadata": "python3 -m unittest discover -s tools -p '*_test.py'",
+    "validate": "node tools/validate-research.mjs",
+    "decompose": "node tools/decompose.mjs",
+    "infer": "node tools/inference.mjs"
   },
   "engines": {
     "node": ">=20"

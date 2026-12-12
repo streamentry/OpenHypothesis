@@ -7,10 +7,15 @@
 - [ ] Maintainer review; formal adoption of license and editorial policy.
 
 ## Milestone 1 — first auditable result
-- [ ] Confirm dataset license, mouse-level metadata, assay coverage and cell annotations; record sample counts without looking at the primary effect.
-- [ ] Freeze feasible protocol and publish version; implement raw-count extraction and uncertainty estimation.
-- [ ] Execute OH-0001, publish all outcomes and limitations, and solicit domain feedback.
+- [x] Execute a metadata-only audit; record source/checksum/license information, sample identities, assay coverage and cell annotations without looking at Cd38 values.
+- [x] Preserve the original protocol and publish the infeasibility decision: only two old liver mouse identifiers per assay and additional cell-count/identity limitations.
+- [x] Implement and test point decomposition and conservative mouse-level uncertainty tools with explicit design gates.
+- [x] Verify primary-source overlap and corrections; label OH-0001 as a refinement/audit candidate.
+- [ ] Identify an eligible independent cohort, or write a separately dated question with a justified estimand. Do not lower OH-0001's criteria to obtain a result.
+- [ ] Freeze a feasible protocol, implement raw-count extraction, execute and publish all outcomes and limitations, and solicit domain feedback.
 - [ ] Compare with an independent dataset where compatible.
+
+OH-0001 remains **draft / analysis infeasible**. A successful metadata audit and synthetic software tests do not make the biological prediction supported, contradicted or validated.
 
 ## Milestone 2 — public site
 - [ ] Minimal Astro website using canonical repository Markdown as the source of truth.
