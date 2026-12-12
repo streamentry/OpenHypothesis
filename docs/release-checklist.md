@@ -2,7 +2,7 @@
 
 The finite target for **v0.1** is a reusable, auditable research workflow demonstrated on public data. A release can contain null, contradictory or inconclusive results. A successful build, a plausible mechanism, or a favorable AI review does not establish a biological finding.
 
-This document defines acceptance criteria and records the verified v0.1.0 experimental prerelease below. It does not claim a DOI, live website, human editorial approval or completion of the long-term project mission.
+This document defines acceptance criteria and records the verified v0.1.0 experimental prerelease below. The public website was subsequently deployed and checked as recorded in its separate section. No DOI, human editorial approval or completion of the long-term project mission is claimed.
 
 ## Required evidence for v0.1
 
@@ -38,9 +38,11 @@ The root checks cover the research tools and record metadata. Website matrix ver
 
 Validate `CITATION.cff` against the [official CFF 1.2.0 schema](https://citation-file-format.github.io/1.2.0/schema.json) when citation metadata changes. Record schema validation separately from scientific review.
 
-## Website deployment readiness
+## Verified public website
 
-Read-only inspection on **12 December 2026** found that the [GitHub repository metadata](https://api.github.com/repos/streamentry/OpenHypothesis) reported `has_pages: false` and `homepage: null`. The repository now includes an opt-in [Pages workflow](../.github/workflows/pages.yml) and [deployment instructions](deployment.md). Adding this workflow does not enable the Pages setting or establish that a live deployment exists.
+An earlier inspection on **12 December 2026** found `has_pages: false` and `homepage: null`; that historical state is retained in the v0.1.0 record below. After Pages configuration and [PR #14](https://github.com/streamentry/OpenHypothesis/pull/14), [deployment run 48979324721](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721) successfully published commit `2927aa10a9147611e6428a064a93222e57dc35ee`.
+
+Direct HTTPS checks at **13:29:37–13:30:17 UTC** (20:29:37–20:30:17 Asia/Ho_Chi_Minh) verified [the public site](https://streamentry.github.io/OpenHypothesis/): 24 same-origin URLs in total, including all 13 HTML pages, returned HTTP 200; report bodies, canonical URLs, JSON/RSS, sitemap exclusion and draft `noindex` passed the rendered verifier; all three PNGs matched their source hashes. The [durable record](verification/2026-12-12-live-pages.json) links the successful build/deployment jobs and records the checks and limits. It is a point-in-time HTTP observation, not browser visual review or a guarantee of future availability.
 
 A minimal hosting path is a GitHub Pages project site. It reuses the repository's existing static build and requires no new application service. With the current owner and repository name, configure the build and verification consistently:
 
@@ -49,13 +51,13 @@ SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run build 
 SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run verify --prefix website
 ```
 
-To deploy this path, first enable **GitHub Actions** as the Pages publishing source in repository settings, then manually run the Pages workflow with `deploy=true`. The implemented workflow runs research, numerical and website checks on the intended main revision, uploads only `website/dist`, verifies the configured destination and deploys that artifact. Only the dependent deployment job receives `pages: write` and `id-token: write`. Actions are pinned, credentials are not persisted, and pull requests cannot trigger publishing. The official [GitHub custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) describe the supported integration.
+Pages now uses **GitHub Actions** as its publishing source, with automatic publication after successful main-push builds and optional manual runs. The implemented workflow runs research, numerical and website checks on the intended main revision, uploads only `website/dist`, verifies the configured destination and deploys that artifact. Only the dependent deployment job receives `pages: write` and `id-token: write`. Actions are pinned, credentials are not persisted, and pull requests cannot trigger publishing. The official [GitHub custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) describe the supported integration.
 
 The source records must already exist on `main`, because supporting-document links point there. Use the same `SITE_URL` and `BASE_PATH` for build, verification and preview; the website reads process environment variables directly. A custom domain would require updating these settings and rebuilding, then verifying canonical URLs and source links.
 
-After a deployment, verify the actual HTTPS page, a research record, the subpath assets, RSS, JSON index, sitemap, `robots.txt` and draft `noindex` behavior. Record the successful deployment/run URL and resulting public URL. Until then, describe the site as built and deployment-ready. A versioned GitHub research release can exist before a hosted site; do not advertise an unverified website as live.
+After changes that affect published content or hosting, verify the actual HTTPS pages, subpath assets, RSS, JSON indexes, sitemap, `robots.txt` and draft `noindex` behavior. Record the successful deployment/run URL and resulting public URL. Versioned research distribution and website deployment remain separate checks; neither supplies scientific validation.
 
-## Release validation record
+## Historical v0.1.0 release validation record
 
 Updated after observed distribution on 12 December 2026. The release tag, published prerelease object, successful main CI and publisher completion were checked directly. The [prerelease workflow](../.github/workflows/release.yml) also appends the exact successful main SHA and CI URL to the actual release notes.
 
@@ -69,7 +71,25 @@ Updated after observed distribution on 12 December 2026. The release tag, publis
 | CFF schema validation | CFF 1.2.0 validated against the official schema after adding the observed release version `0.1.0`, date `2026-12-12`, exact released commit and release URL. No DOI is claimed. |
 | Human editorial review, if any | None recorded. The reasoned AI computational-package assessment is 19/20; unresolved measurement semantics reduce Evidence to 1/2. The human editorial hard gate remains unmet, and both hypotheses remain draft. |
 | Tag/release URL | [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0), published 12 December 2026 at 10:50:57 UTC (17:50:57 Asia/Ho_Chi_Minh). Verified `prerelease: true`, `draft: false`; tag target equals the successful release-commit CI SHA. |
-| Live site/deployment, if any | [Pages build](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287690) and artifact upload succeeded; deployment was skipped as configured. Repository metadata still reported `has_pages: false`, `homepage: null`. Enable Pages with GitHub Actions, then explicitly deploy and verify the public URL. |
+| Live site/deployment at this release | [Pages build](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287690) and artifact upload succeeded; deployment was skipped as configured. Repository metadata then reported `has_pages: false`, `homepage: null`. The later successful deployment and live checks are recorded separately above. |
+
+## v0.2.0 candidate evidence
+
+The bounded follow-ups add information without changing the original analyses or their evidence roles. The ratio diagnostic was publicly frozen after its parent outcome was known, uses the same 45 animals, and is explicitly exploratory. The complete comparison of the GEO liver matrix with Table S1's liver sheet was separately frozen with two specified mappings; it did not examine the other organ sheets, search additional transforms or fit another age model. Separate AI implementations reproduced all 49 ratio fits and all 2,331,450 gene-by-sample entries; these are computational reviews, not human editorial approval or new biological evidence.
+
+| Gate | Observed evidence |
+| --- | --- |
+| New scientific records | [Ratio diagnostic](../research/analyses/OH-0002/normalization-robustness/report.md), [measurement audit](../research/analyses/OH-0002/measurement-audit/report.md), their public freezes, outputs and separate review notes. The original report and three original numerical analyses remain unchanged. |
+| Hosted fresh-input reproduction | [Run 48980446026](https://github.com/streamentry/OpenHypothesis/actions/runs/48980446026), attempt 1, source `c421ee8a9cd37527e41c92ce9954f3fdb1325697`, tree `f6883ffbc04943480ae9b6b93bb6302385f74401`. All four source files began absent and matched their frozen bytes/hashes after download. All four analysis/diagnostic verifiers passed. All 195 tracked files and 16 recorded result/execution/CSV artifacts remained unchanged. |
+| Actual annotation transport | Original `https://ftp.ebi.ac.uk/…/gencode.vM19.annotation.gtf.gz`, first attempt, HTTP 200, 26,367,716 bytes, frozen SHA-256. The hosted success did not use the official mirror. Two earlier connection-refused failures remain preserved. |
+| Durable hosted-run record | [JSON](verification/2026-12-12-fresh-inputs-success/verification.json), [summary](verification/2026-12-12-fresh-inputs-success/verification.md), [artifact provenance](verification/2026-12-12-fresh-inputs-success/artifact-provenance.json). Artifact `16619526841`, 4,418 bytes, archive SHA-256 `9066c28b6eea7dfe1912bfe9016f3b38b7424dd9dfb75208f816e3aa1ef00612`; exact extracted bytes retained. |
+| Runtime and scope | Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0. The ratio verifier uses archived derived values. The separate 143 MB supplementary-workbook audit is not included in this hosted run. The run is project automation, not independent researcher reproduction. |
+| Historical freeze retention | The candidate retains the five original public freeze objects in Git ancestry, using four minimal additional parents and a normal PR merge. The reviewed file tree stays unchanged by this history join. Verify all five objects from a fresh single-branch clone before merging; this does not alter their dates or the post-outcome evidence labels. |
+| Current engineering suite | 47 Node tests and 53 standard-library Python tests pass without NumPy/SciPy; the separate pinned-dependency suite passes 61 tests. The corrected PR #15 [CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48980344522) and merged source [CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48980446054) passed. The new release candidate still requires its own exact main CI and publisher verification. |
+| Website | Successful deployment and direct HTTP checks are recorded above; canonical reports remain draft/noindex. |
+| Publication decision | [v0.2.0 notes](../release-notes-v0.2.0.md) describe the bounded findings, provenance conflict and observed operational evidence. The manifest requests an experimental prerelease only after successful current-main CI. Its actual tag/release and citation metadata must be recorded after publication. |
+
+Direct identity between the supplied matrix and Table S1 does not establish that either contains raw or unlogged values. They could already share an upstream transform. Therefore neither the additional log mapping's failure nor the ratio diagnostic resolves the deposited values' biological measurement scale. No scientific record is promoted from draft.
 
 ## Long-term mission: evidence that must come from outside the build
 

@@ -37,8 +37,9 @@ OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editoriall
 - [x] Add a [Pages deployment workflow](deployment.md) with separate build, permission and configuration gates.
 - [x] Publish and verify [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0) at `eb0f91b`, after [successful main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649) and [publisher completion](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672).
 - [x] Add a [main-only fresh-input reproduction workflow](reproduction.md), with checksum-pinned acquisition, all four analysis/diagnostic verifications, and compact integrity records.
-- [ ] Inspect an actual successful hosted fresh-input run and preserve its source/commit/artifact evidence beyond the temporary Actions artifact lifetime.
-- [ ] Configure Pages in repository settings and verify the actual public site, assets and research links. A build or GitHub release does not establish live hosting.
+- [x] Inspect [successful hosted fresh-input run 48980446026](https://github.com/streamentry/OpenHypothesis/actions/runs/48980446026) at `c421ee8` and preserve its [source/commit/artifact evidence](verification/2026-12-12-fresh-inputs-success/artifact-provenance.json) beyond the temporary Actions artifact lifetime. All four downloaded sources matched their pins, all four verifiers passed, and 195 tracked files/16 analysis artifacts were unchanged. The supplementary-workbook audit remains a separate verification path.
+- [ ] Publish and verify the v0.2.0 experimental research prerelease after its exact main-commit CI succeeds; preserve the v0.1.0 tag and notes.
+- [x] Verify the actual [public Pages site](https://streamentry.github.io/OpenHypothesis/): [deployment run 48979324721](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721) succeeded for `2927aa1`; all 13 live pages, discovery files and three original figures passed direct HTTPS checks. Preserve the [point-in-time verification record](verification/2026-12-12-live-pages.json), including draft/noindex and feedback-link checks.
 
 ## Milestone 3 — scale only after feedback
 

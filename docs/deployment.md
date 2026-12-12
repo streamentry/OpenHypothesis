@@ -1,24 +1,19 @@
 # GitHub Pages deployment
 
-The repository includes an opt-in [GitHub Pages workflow](../.github/workflows/pages.yml) for the project URL **https://streamentry.github.io/OpenHypothesis/**. Adding the workflow does not enable Pages or establish that the site is live. A successful deployment and an HTTP check are required before making that claim.
+The project is published at **[https://streamentry.github.io/OpenHypothesis/](https://streamentry.github.io/OpenHypothesis/)**. The [GitHub Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`. Manual runs remain available; their `deploy` input defaults to `false` for a build without publication. No repository-variable deployment gate is used.
 
-## First deployment
+## Verified deployment snapshot
 
-1. Merge the verified site, its canonical research sources and `pages.yml` into `main`. The workflow is restricted to this repository and branch.
-2. In repository **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. This is the required initial Pages setting; the workflow deliberately does not create a site or change publishing settings.
-3. Open **Actions → GitHub Pages → Run workflow**, select `main`, and set **Publish this main-branch build** (`deploy`) to `true`.
-4. Review the build and deployment jobs. Open the resulting environment URL and verify the live checks below. Keep the workflow-run URL and deployed commit with the release record.
-5. For automatic updates after later merges, add the repository Actions variable **`PAGES_ENABLED` = `true`** under **Settings → Secrets and variables → Actions → Variables**. Do this after the initial site configuration. Leave it absent or set it to `false` for manual publishing only.
+On **12 December 2026, 13:29:37–13:30:17 UTC**, public HTTPS checks verified the deployment associated with commit [`2927aa10`](https://github.com/streamentry/OpenHypothesis/commit/2927aa10a9147611e6428a064a93222e57dc35ee). [Pages run 48979324721](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721), its deployment job and publication step, and [Research checks run 48979324568](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324568) all succeeded for that revision.
 
-GitHub requires suitable repository permissions to configure the Pages source. The official [`configure-pages` action definition](https://github.com/actions/configure-pages/blob/983d7736d9b0ae728b81ab479565c72886d7745b/action.yml) states that automatic `enablement` needs a token other than `GITHUB_TOKEN`; this workflow uses `enablement: false` and needs no additional token or secret. If an automation connector cannot change Pages settings, step 2 is the exact remaining repository setting to change through GitHub.
+The check fetched **24 resources in total, including 13 HTML pages**, from the same origin, validated the live HTML and discovery files, and matched all three original PNGs byte-for-byte to the canonical files at that commit. Both feedback links reached GitHub login with the intended issue-template return URLs. The [verification record](verification/2026-12-12-live-pages.json) preserves timestamps, workflow/job evidence, page statuses, canonicals and hashes. It is a point-in-time observation, not an availability guarantee or browser visual review. Research drafts remain `noindex` and outside the sitemap; publication does not confer human scientific review or biological validation.
 
 ## Trigger behavior
 
 | Event | Build/check/upload | Publish |
 | --- | --- | --- |
-| Push to `main`, `PAGES_ENABLED` absent or not `true` | Yes | No; no Pages API call is attempted |
-| Push to `main`, `PAGES_ENABLED=true` | Yes | After a successful build |
-| Manual run on `main`, `deploy=false` | Yes | No, even if the repository variable is `true` |
+| Push to `main` | Yes | Automatically after a successful build |
+| Manual run on `main`, `deploy=false` | Yes | No |
 | Manual run on `main`, `deploy=true` | Yes | After a successful build |
 | Manual run on another branch | Skipped | Skipped |
 | Pull request | Existing [research CI](../.github/workflows/ci.yml) checks it | No Pages trigger |
@@ -26,6 +21,17 @@ GitHub requires suitable repository permissions to configure the Pages source. T
 The workflow's build job uses a read-only repository token. It installs the pinned numerical analysis requirements, runs the root standard-library research checks and separate numerical-engine tests, installs the locked website dependencies, checks content/types, runs site tests, builds the production destination and verifies the generated HTML/discovery files. Only `website/dist` is uploaded. A separate deployment job depends on that successful build and receives `pages: write` and `id-token: write`, using the `github-pages` environment. The `pages` concurrency group prevents simultaneous runs without cancelling a deployment already in progress.
 
 The deployment job reads the existing Pages configuration and checks that its URL matches the built origin/base path before publishing. A custom domain or renamed repository therefore requires an explicit configuration update and rebuild. The workflow does not change environment protection rules; any existing `github-pages` rules continue to apply.
+
+## First-time setup for a fork or another repository
+
+The project repository is already configured. A fork must configure its own destination before publication:
+
+1. Update both workflow jobs' `github.repository` guards for the new owner/repository, and set `SITE_URL` and `BASE_PATH` to its Pages destination. The copied workflow otherwise skips jobs outside `streamentry/OpenHypothesis`. Keep the intended branch restriction explicit.
+2. With suitable repository permissions, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**, and ensure Actions is enabled for the repository. This workflow uses `enablement: false`; it reads an existing Pages configuration rather than creating or changing one.
+3. Push the configured workflow and canonical sources to `main`, which triggers publication after checks pass. Alternatively, open **Actions → GitHub Pages → Run workflow**, select `main`, and set **Publish this main-branch build** (`deploy`) to `true`. Leave it `false` for a build-only manual run.
+4. Inspect both jobs and perform the live checks below. Record the deployment/run URL, deployed commit and destination. No custom domain, additional secret or separate deployment branch is required for a standard project Pages URL.
+
+See GitHub's [publishing-source configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and the pinned [`configure-pages` action definition](https://github.com/actions/configure-pages/blob/983d7736d9b0ae728b81ab479565c72886d7745b/action.yml).
 
 ## Reproduce the build locally
 
@@ -46,13 +52,17 @@ SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run verify
 
 ## Check the live deployment
 
-Confirm the root page and one hypothesis page return successful HTTPS responses; verify the stylesheet, favicon and social image load under `/OpenHypothesis/`. Check `/OpenHypothesis/rss.xml`, `/OpenHypothesis/hypotheses.json`, `/OpenHypothesis/sitemap.xml` and `/OpenHypothesis/robots.txt`. Canonical and feed URLs must use the Pages origin and repository prefix. Draft records must retain `noindex` and remain absent from the sitemap, while their explicit draft labels remain visible in the feed and JSON index.
+Confirm the root, index, hypothesis, literature, methodology, About and all three analysis-report routes return successful HTTPS responses. Verify the stylesheet, favicon, social image and original report figures load under `/OpenHypothesis/`; compare the figure hashes with the canonical files at the deployed commit. Check `/OpenHypothesis/rss.xml`, `/OpenHypothesis/hypotheses.json`, `/OpenHypothesis/analyses.json`, `/OpenHypothesis/sitemap.xml` and `/OpenHypothesis/robots.txt`. Canonical, local report and feed URLs must use the Pages origin and repository prefix. Draft records must retain `noindex` and remain absent from the sitemap, while their draft labels and evidence limits remain visible in the feed and JSON indexes. Check the critique and reproduction links without submitting a report.
 
 Keep the deployment/run URL, deployed commit and public URL as evidence. Local build verification covers generated output; it does not prove that GitHub served that output correctly.
 
 ## Stop automatic publishing or recover from a failed change
 
-Set `PAGES_ENABLED=false` to stop future push deployments. This leaves the current site available and still permits an explicit manual deployment. A failed build or failed destination check never reaches the deployment action. Correct the source or revert the faulty change through a normal commit on `main`, then rerun the workflow on that revision. Preserve the failed run as provenance.
+To pause new publications, [disable the GitHub Pages workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) in Actions. This prevents new workflow triggers; it does not cancel existing runs. Cancel a pending or running publication separately if it must be stopped. Re-enable the workflow before requesting another manual deployment. Changing a repository variable does not pause the current workflow. For manual-only publishing, change the workflow's push trigger or deployment condition through a reviewed commit.
+
+Pausing the workflow does not remove the published site. If removal is required, [unpublish the site in Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site); a later successful deployment can publish it again.
+
+A failed build or failed destination check never reaches the deployment action. Correct the source or revert a faulty change through a normal commit on `main`; while the workflow is enabled, that push automatically builds and deploys the correction. If publication was paused, re-enable the workflow and run the corrected `main` revision with `deploy=true`. Verify the resulting run and public URLs, and preserve the failed run as provenance.
 
 ## Verified action revisions and primary references
 

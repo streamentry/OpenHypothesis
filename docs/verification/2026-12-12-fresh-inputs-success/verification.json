@@ -1,0 +1,344 @@
+{
+  "analyses": [
+    {
+      "classification": "analysis_infeasible",
+      "completed_sensitivity_fits": 0,
+      "confirmatory_evidence": null,
+      "evidence_role": null,
+      "id": "original",
+      "independent_raw_count_replication_gate": null,
+      "measurement_provisional": false,
+      "new_independent_dataset": null,
+      "normalization_provenance_resolved": null,
+      "path": "research/analyses/OH-0002/results.json",
+      "prior_outcomes_known": null,
+      "raw_source_reextracted": null,
+      "samples": 35
+    },
+    {
+      "classification": "contradiction",
+      "completed_sensitivity_fits": 94,
+      "confirmatory_evidence": null,
+      "evidence_role": null,
+      "id": "supplied-value-repeat",
+      "independent_raw_count_replication_gate": "unresolved",
+      "measurement_provisional": true,
+      "new_independent_dataset": null,
+      "normalization_provenance_resolved": null,
+      "path": "research/analyses/OH-0002/replication/results.json",
+      "prior_outcomes_known": null,
+      "raw_source_reextracted": null,
+      "samples": 45
+    },
+    {
+      "classification": "inconclusive",
+      "completed_sensitivity_fits": 78,
+      "confirmatory_evidence": false,
+      "evidence_role": null,
+      "id": "post-QC-exploratory",
+      "independent_raw_count_replication_gate": null,
+      "measurement_provisional": false,
+      "new_independent_dataset": null,
+      "normalization_provenance_resolved": null,
+      "path": "research/analyses/OH-0002/qc-followup/results.json",
+      "prior_outcomes_known": null,
+      "raw_source_reextracted": null,
+      "samples": 33
+    },
+    {
+      "classification": "negative_relative_association",
+      "completed_sensitivity_fits": 48,
+      "confirmatory_evidence": false,
+      "evidence_role": "post_outcome_exploratory_diagnostic",
+      "id": "post-outcome-ratio-diagnostic",
+      "independent_raw_count_replication_gate": "unresolved",
+      "measurement_provisional": true,
+      "new_independent_dataset": false,
+      "normalization_provenance_resolved": false,
+      "path": "research/analyses/OH-0002/normalization-robustness/results.json",
+      "prior_outcomes_known": true,
+      "raw_source_reextracted": false,
+      "samples": 45
+    }
+  ],
+  "annotation_acquisition": {
+    "annotation": {
+      "actual_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+      "attempts": [
+        {
+          "actual_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+          "elapsed_seconds": 24.042,
+          "http_status": 200,
+          "number": 1,
+          "observed": {
+            "bytes": 26367716,
+            "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1"
+          },
+          "received_bytes": 26367716,
+          "requested_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+          "started_at_utc": "2026-12-12T13:34:54.240536Z",
+          "status": "verified"
+        }
+      ],
+      "cached_at_start": false,
+      "declared_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+      "expected_bytes": 26367716,
+      "expected_sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "filename": "gencode.vM19.annotation.gtf.gz",
+      "mode": "downloaded",
+      "observed": {
+        "bytes": 26367716,
+        "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1"
+      },
+      "verified": true
+    },
+    "completed_at_utc": "2026-12-12T13:35:22.070283Z",
+    "schema_version": 1,
+    "started_at_utc": "2026-12-12T13:34:52.098375Z",
+    "status": "verified"
+  },
+  "annotation_acquisition_validated": true,
+  "commands": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/acquire_bulk_inputs.py",
+        "--download",
+        "--record",
+        "/home/runner/work/_temp/openhypothesis-reproduction/annotation-acquisition.json"
+      ],
+      "elapsed_seconds": 30.828,
+      "exit_code": 0,
+      "output_tail": "Verified GSE132040_MACA_Bulk_metadata.csv.gz: d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430\nVerified GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz: f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65\nAnnotation acquired from https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz (declared source: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz)\nVerified gencode.vM19.annotation.gtf.gz: 020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1\nVerified GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz: ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909\nAll four inputs verified; published outputs and execution records were not rewritten.\n",
+      "output_truncated": false,
+      "phase": "acquire-pinned-inputs"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/bulk_analysis.py",
+        "--protocol",
+        "research/analyses/OH-0002/protocol-v1.1.json",
+        "--freeze-commit",
+        "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+        "--amendment-commit",
+        "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+        "--verify"
+      ],
+      "elapsed_seconds": 6.17,
+      "exit_code": 0,
+      "output_tail": "OH-0002 verification passed: analysis_infeasible (atol=1e-10, rtol=1e-09)\n",
+      "output_truncated": false,
+      "phase": "verify-original"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/bulk_replication.py",
+        "--freeze-commit",
+        "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+        "--verify"
+      ],
+      "elapsed_seconds": 1.727,
+      "exit_code": 0,
+      "output_tail": "OH-0002 provisional repeat verified: contradiction\n",
+      "output_truncated": false,
+      "phase": "verify-supplied-value-repeat"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/bulk_qc_followup.py",
+        "--freeze-commit",
+        "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+        "--verify"
+      ],
+      "elapsed_seconds": 6.765,
+      "exit_code": 0,
+      "output_tail": "OH-0002 post-QC exploratory verification passed: inconclusive\n",
+      "output_truncated": false,
+      "phase": "verify-post-QC-exploratory"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/bulk_ratio_diagnostic.py",
+        "--freeze-commit",
+        "b9ccd7e403fb959ef98b46ecda00e93aa4750de0",
+        "--verify"
+      ],
+      "elapsed_seconds": 0.786,
+      "exit_code": 0,
+      "output_tail": "OH-0002 post-outcome ratio diagnostic verified: negative_relative_association\n",
+      "output_truncated": false,
+      "phase": "verify-post-outcome-ratio-diagnostic"
+    }
+  ],
+  "commit": "c421ee8a9cd37527e41c92ce9954f3fdb1325697",
+  "completed_at_utc": "2026-12-12T13:35:37.667282Z",
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "scipy": "1.17.0"
+  },
+  "freeze_commits": [
+    "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+    "b9ccd7e403fb959ef98b46ecda00e93aa4750de0"
+  ],
+  "git_tree": "f6883ffbc04943480ae9b6b93bb6302385f74401",
+  "human_editorial_review": false,
+  "independent_biological_replication": false,
+  "preserved_artifacts": [
+    {
+      "after_sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d",
+      "before_sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d",
+      "path": "research/analyses/OH-0002/results.json"
+    },
+    {
+      "after_sha256": "0f95b3380414e37cff865da01ba8bc1d0207f6e7a0b99e1561191d1a7b2276db",
+      "before_sha256": "0f95b3380414e37cff865da01ba8bc1d0207f6e7a0b99e1561191d1a7b2276db",
+      "path": "research/analyses/OH-0002/execution.json"
+    },
+    {
+      "after_sha256": "9d19065f0996b38afe8822152c697981587209de1b8cb3a2d32466002eddaeae",
+      "before_sha256": "9d19065f0996b38afe8822152c697981587209de1b8cb3a2d32466002eddaeae",
+      "path": "research/analyses/OH-0002/model-results.csv"
+    },
+    {
+      "after_sha256": "0f5e48339db227b6d80a3ae7df32fc30a2386f255abbb404cad67b4199072100",
+      "before_sha256": "0f5e48339db227b6d80a3ae7df32fc30a2386f255abbb404cad67b4199072100",
+      "path": "research/analyses/OH-0002/sample-derived.csv"
+    },
+    {
+      "after_sha256": "8039c699ed5fd68aa8f52d9eb3395764fb2e52e9c8c82ca744647092e042c80e",
+      "before_sha256": "8039c699ed5fd68aa8f52d9eb3395764fb2e52e9c8c82ca744647092e042c80e",
+      "path": "research/analyses/OH-0002/replication/results.json"
+    },
+    {
+      "after_sha256": "9fd212ac7783b9c3044c6b922281a992d3ea9d69f5787e37b3b2bdd1b405add8",
+      "before_sha256": "9fd212ac7783b9c3044c6b922281a992d3ea9d69f5787e37b3b2bdd1b405add8",
+      "path": "research/analyses/OH-0002/replication/execution.json"
+    },
+    {
+      "after_sha256": "c9ca915af57aadad7d9ec40c80b054ae1237291c7baea47694230b7c493c2398",
+      "before_sha256": "c9ca915af57aadad7d9ec40c80b054ae1237291c7baea47694230b7c493c2398",
+      "path": "research/analyses/OH-0002/replication/model-results.csv"
+    },
+    {
+      "after_sha256": "5a1e0090d6a04e63cd4303bc3dbccfc2c72587aea6601addbc13c096293eb8e3",
+      "before_sha256": "5a1e0090d6a04e63cd4303bc3dbccfc2c72587aea6601addbc13c096293eb8e3",
+      "path": "research/analyses/OH-0002/replication/sample-derived.csv"
+    },
+    {
+      "after_sha256": "c2e41fb05fd9b05d64a05275d499267c1dd27b3e7d40049cbcdd271edb5e7a06",
+      "before_sha256": "c2e41fb05fd9b05d64a05275d499267c1dd27b3e7d40049cbcdd271edb5e7a06",
+      "path": "research/analyses/OH-0002/qc-followup/results.json"
+    },
+    {
+      "after_sha256": "40f962f7d589e7c6d77b3d9d53de3ab57c2e9c9ef84b5dbbb1a8eee748d31d26",
+      "before_sha256": "40f962f7d589e7c6d77b3d9d53de3ab57c2e9c9ef84b5dbbb1a8eee748d31d26",
+      "path": "research/analyses/OH-0002/qc-followup/execution.json"
+    },
+    {
+      "after_sha256": "66af51f48d7a6f877630243c81b05ae17bf2c1c0abc0dd3bb0643c8a24cabf4e",
+      "before_sha256": "66af51f48d7a6f877630243c81b05ae17bf2c1c0abc0dd3bb0643c8a24cabf4e",
+      "path": "research/analyses/OH-0002/qc-followup/model-results.csv"
+    },
+    {
+      "after_sha256": "31e0b5acbb7d58a76ce0def39069b4e7c047ecdda2ffba7c7a349c16c93a2e15",
+      "before_sha256": "31e0b5acbb7d58a76ce0def39069b4e7c047ecdda2ffba7c7a349c16c93a2e15",
+      "path": "research/analyses/OH-0002/qc-followup/sample-derived.csv"
+    },
+    {
+      "after_sha256": "61271a1be8fc9bcdbcff685a91a45727ec0d1743b5f353aa00a60c14b7ee4af7",
+      "before_sha256": "61271a1be8fc9bcdbcff685a91a45727ec0d1743b5f353aa00a60c14b7ee4af7",
+      "path": "research/analyses/OH-0002/normalization-robustness/results.json"
+    },
+    {
+      "after_sha256": "535d442234e1a5a4da036c40ec5365c4e85acbc3dcb1929b0154af2579274647",
+      "before_sha256": "535d442234e1a5a4da036c40ec5365c4e85acbc3dcb1929b0154af2579274647",
+      "path": "research/analyses/OH-0002/normalization-robustness/execution.json"
+    },
+    {
+      "after_sha256": "cd3263af83d9a364072d0f66b7e9517ea03206b2eb1b6115cc397cdbc72700df",
+      "before_sha256": "cd3263af83d9a364072d0f66b7e9517ea03206b2eb1b6115cc397cdbc72700df",
+      "path": "research/analyses/OH-0002/normalization-robustness/model-results.csv"
+    },
+    {
+      "after_sha256": "4bde5e788ffd925add755c1a98bbdbaf4b7d9ab7bdfd7aed13b53d72115b8a98",
+      "before_sha256": "4bde5e788ffd925add755c1a98bbdbaf4b7d9ab7bdfd7aed13b53d72115b8a98",
+      "path": "research/analyses/OH-0002/normalization-robustness/sample-derived.csv"
+    }
+  ],
+  "require_empty_cache": true,
+  "schema_version": 1,
+  "source_cache_empty_at_start": true,
+  "sources": [
+    {
+      "actual_bytes": 17294,
+      "actual_sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+      "cached_at_start": false,
+      "expected_bytes": 17294,
+      "expected_sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+      "id": "metadata",
+      "path": "data/raw/OH-0002/GSE132040_MACA_Bulk_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_MACA_Bulk_metadata.csv.gz",
+      "verified": true
+    },
+    {
+      "actual_bytes": 40106215,
+      "actual_sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "cached_at_start": false,
+      "expected_bytes": 40106215,
+      "expected_sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "id": "original-counts",
+      "path": "data/raw/OH-0002/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "verified": true
+    },
+    {
+      "actual_bytes": 26367716,
+      "actual_sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "cached_at_start": false,
+      "expected_bytes": 26367716,
+      "expected_sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "id": "annotation",
+      "path": "data/raw/OH-0002/gencode.vM19.annotation.gtf.gz",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+      "verified": true
+    },
+    {
+      "actual_bytes": 6336587,
+      "actual_sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+      "cached_at_start": false,
+      "expected_bytes": 6336587,
+      "expected_sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+      "id": "repeat-supplied-values",
+      "path": "data/raw/OH-0002-replication/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "verified": true
+    }
+  ],
+  "started_at_utc": "2026-12-12T13:34:51.256016Z",
+  "status": "verified",
+  "tracked_files": {
+    "after_snapshot_sha256": "338dc160cfe49c3bcbd314cdf093f7ea355aba7e216632e3c7311b1f043c7423",
+    "before_snapshot_sha256": "338dc160cfe49c3bcbd314cdf093f7ea355aba7e216632e3c7311b1f043c7423",
+    "changed_paths": [],
+    "count": 195,
+    "unchanged": true
+  },
+  "verification_scope": "project_automation_computational_reproduction",
+  "workflow": {
+    "attempt": "1",
+    "event": "push",
+    "ref": "refs/heads/main",
+    "repository": "streamentry/OpenHypothesis",
+    "run_id": "48980446026",
+    "run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48980446026",
+    "sha": "c421ee8a9cd37527e41c92ce9954f3fdb1325697"
+  }
+}

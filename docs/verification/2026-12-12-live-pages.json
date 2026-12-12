@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.0.0",
+  "verification": "live GitHub Pages HTTP and deployment-job verification",
+  "startedAtUtc": "2026-12-12T13:29:37.220098+00:00",
+  "completedAtUtc": "2026-12-12T13:30:17.585345+00:00",
+  "siteUrl": "https://streamentry.github.io/OpenHypothesis/",
+  "sourceCommit": "2927aa10a9147611e6428a064a93222e57dc35ee",
+  "workflowEvidence": {
+    "pages": {
+      "id": 48979324721,
+      "name": "GitHub Pages",
+      "head_sha": "2927aa10a9147611e6428a064a93222e57dc35ee",
+      "head_branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721",
+      "run_attempt": 1,
+      "created_at": "2026-12-12T13:22:44Z",
+      "updated_at": "2026-12-12T13:23:49Z"
+    },
+    "researchChecks": {
+      "id": 48979324568,
+      "name": "Research checks",
+      "head_sha": "2927aa10a9147611e6428a064a93222e57dc35ee",
+      "head_branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48979324568",
+      "run_attempt": 1,
+      "created_at": "2026-12-12T13:22:44Z",
+      "updated_at": "2026-12-12T13:23:13Z"
+    },
+    "jobs": [
+      {
+        "id": 150648067127,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Build for GitHub Pages",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify the generated Pages artifact",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Upload the verified static site",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 150648337854,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Read the configured Pages destination",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check the destination matches the verified build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Publish the verified artifact",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "comparisonSource": "Canonical repository files and website verifier matched to the deployed source revision; no local build output used.",
+  "sourcePathsCompared": [
+    "website",
+    "research/analyses/OH-0002",
+    "research/hypotheses",
+    "research/literature",
+    "docs/methodology.md"
+  ],
+  "htmlPageCount": 13,
+  "sameOriginResourcesFetched": 24,
+  "renderedVerification": {
+    "passed": true,
+    "output": "Verified 13 pages, source links, metadata, draft status, JSON, RSS, sitemap and public base path (/OpenHypothesis/).",
+    "checks": [
+      "HTTP 200 for all 13 HTML routes and every referenced same-origin resource",
+      "Canonical and social URLs use the exact HTTPS origin and /OpenHypothesis/ base",
+      "Unique titles, headings, landmarks, fragment targets, and zero client-side JavaScript",
+      "All three canonical report sections, distinct outcomes and evidence scopes remain present",
+      "All draft reports remain noindex and excluded from sitemap",
+      "Diagnostic coefficients, intervals crossing zero and audit comparison summaries match saved outputs",
+      "JSON and RSS entries link locally and retain draft/evidence roles",
+      "All three referenced canonical PNGs are byte-identical to the deployed revision"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/",
+      "robots": "index, follow",
+      "sha256": "77ae6fbb76951753f18a903353ee9365e89c1e36454dd5b652d3543c898aec65"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/404.html",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/404.html",
+      "robots": "noindex, follow",
+      "sha256": "f5836bee1b616cc8b958fcf8bd58eadb594f619492d76efeb5cc9337bfd682f3"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/about/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/about/",
+      "robots": "index, follow",
+      "sha256": "b22f9739e802e1970c790393abe9ee3c0226fc1838fa388d2172e3b7990334b3"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/",
+      "robots": "index, follow",
+      "sha256": "0b43010c8fd1e86615c138d7bffd21dcb2f63f591528fe0710f0e131976553d8"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/",
+      "robots": "noindex, follow",
+      "sha256": "2550e8d654b5aa1ab4ee0a9153d2414f4594dffa292fda64f8b702605be7e585"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/measurement-audit/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/measurement-audit/",
+      "robots": "noindex, follow",
+      "sha256": "dc7375d71ed652ae7b80c0fdaa205e9fa98b39c387c9d014b965a1bdd91e4042"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/",
+      "robots": "noindex, follow",
+      "sha256": "bd920b4da988078e4069596d6e8e885fbd5ce387d007c930beb7cb6e49b60272"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/hypotheses/",
+      "robots": "index, follow",
+      "sha256": "7293b032966bac1748f23d30c47165fd4c29e6628b2318e262a5f4a518c2469c"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-bulk-marker-adjustment/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-bulk-marker-adjustment/",
+      "robots": "noindex, follow",
+      "sha256": "bc778b1c77caf5c1e1cb346501ef8a3b8d74a03647fac01f1a0505ed4678a06f"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-macrophage-composition/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-macrophage-composition/",
+      "robots": "noindex, follow",
+      "sha256": "323b2ba14080ac37e31c4cfe616db15d6f07b6589479c0dcfe01c3abcd73514e"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/literature/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/literature/",
+      "robots": "index, follow",
+      "sha256": "1abe18d31ce0f660890df96588032ffb5f1f68195a6397e6450455c415dec3af"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/literature/2026-12-12-cd38-evidence-map/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/literature/2026-12-12-cd38-evidence-map/",
+      "robots": "noindex, follow",
+      "sha256": "7c275afe60e5a14075c98b3ccea92d4be4f11ca8259e0c078558dfa673a20cc4"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/methodology/",
+      "status": 200,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/methodology/",
+      "robots": "index, follow",
+      "sha256": "7930b20e8fe42b2daf0b268396630e573539dbe9c707dec8d5f19849efe40adb"
+    }
+  ],
+  "figures": [
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/library-depth.png",
+      "status": 200,
+      "sha256": "724d11c9fcd714de40c674909b1649817a7b03cea212c722f3fa3b7decfeab7e",
+      "canonicalSource": "research/analyses/OH-0002/library-depth.png",
+      "sourceCommit": "2927aa10a9147611e6428a064a93222e57dc35ee",
+      "byteIdentical": true
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/qc-followup/association.png",
+      "status": 200,
+      "sha256": "ee25c3a6bf7dc9e127fbab81d533c51435f9922446e171b8a47b3415bf8f7d2e",
+      "canonicalSource": "research/analyses/OH-0002/qc-followup/association.png",
+      "sourceCommit": "2927aa10a9147611e6428a064a93222e57dc35ee",
+      "byteIdentical": true
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/replication/association.png",
+      "status": 200,
+      "sha256": "9d5f7d9a38fc195367dd0e338d9c328466dbc3d16f4ffc3cb915fa085a68d4a1",
+      "canonicalSource": "research/analyses/OH-0002/replication/association.png",
+      "sourceCommit": "2927aa10a9147611e6428a064a93222e57dc35ee",
+      "byteIdentical": true
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/rss.xml",
+      "status": 200,
+      "sha256": "1cedda9908793f14d81912db93d59811ac34d6586fc47605d542e2e1294bbeb2"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses.json",
+      "status": 200,
+      "sha256": "2b8eda5534dd6a166220b1279d3230fb4ad65d46b004da9f5b6dc442f179a83b"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses.json",
+      "status": 200,
+      "sha256": "81d59816e6174c1ba5f474c6e26006c2de9aab2bd405ea69ece5e41870340b48"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/sitemap.xml",
+      "status": 200,
+      "sha256": "272ed0da55f5759e99f94c9444c8827ce0107251e6493e81834d46c8ee3b50fe"
+    },
+    {
+      "url": "https://streamentry.github.io/OpenHypothesis/robots.txt",
+      "status": 200,
+      "sha256": "7e3dabae41732362f787928025ee003c063b27ef2615a3503dd17bbcac1f35e3"
+    }
+  ],
+  "feedbackLinks": [
+    {
+      "url": "https://github.com/streamentry/OpenHypothesis/issues/new?template=scientific-critique.yml",
+      "status": 200,
+      "finalUrl": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fstreamentry%2FOpenHypothesis%2Fissues%2Fnew%3Ftemplate%3Dscientific-critique.yml",
+      "visibleOnAboutPage": true,
+      "authenticationRequired": true,
+      "submitted": false
+    },
+    {
+      "url": "https://github.com/streamentry/OpenHypothesis/issues/new?template=reproduction-report.yml",
+      "status": 200,
+      "finalUrl": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fstreamentry%2FOpenHypothesis%2Fissues%2Fnew%3Ftemplate%3Dreproduction-report.yml",
+      "visibleOnAboutPage": true,
+      "authenticationRequired": true,
+      "submitted": false
+    }
+  ],
+  "limitations": [
+    "This is a point-in-time deployment observation, not an availability guarantee.",
+    "GitHub identifies the deployed source commit; report data and figure bytes were checked against that revision. HTML does not embed a commit identifier.",
+    "Only known routes and their referenced same-origin assets were fetched; unlinked server paths were not enumerated.",
+    "No browser rendering, visual comparison, assistive-technology audit, or feedback submission was performed.",
+    "Live publication and computational checks do not confer human scientific review or biological validation."
+  ]
+}

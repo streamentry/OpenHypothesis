@@ -45,13 +45,15 @@ npm run reproduce:bulk
 
 `npm run reproduce:bulk` downloads missing checksum-pinned public inputs and then verifies **all three OH-0002 analyses without overwriting their recorded execution provenance**. With cached inputs, `npm run verify:bulk` runs offline. Use a full Git clone containing all three public freeze commits; a source ZIP or incomplete shallow checkout cannot satisfy the historical freeze checks. The [tool guide](tools/README.md) lists the commits and acquisition details.
 
-`npm run verify:ratio` verifies the fourth, explicitly post-outcome diagnostic using its archived Git-backed inputs. The [fresh-input reproduction workflow](docs/reproduction.md) combines the original three verifications and this diagnostic in a clean checkout, verifies all four downloaded sources, and records tracked-file integrity. Its actual hosted run must be inspected before claiming fresh-runner reproduction. The larger supplementary-workbook audit has its own [acquisition and verification instructions](research/analyses/OH-0002/measurement-audit/report.md).
+`npm run verify:ratio` verifies the fourth, explicitly post-outcome diagnostic using its archived Git-backed inputs. The [fresh-input reproduction workflow](docs/reproduction.md) passed in [run 48980446026](https://github.com/streamentry/OpenHypothesis/actions/runs/48980446026) at commit `c421ee8`: all four source files began absent, their downloaded bytes matched the frozen hashes, all four verifiers passed, and all 195 tracked files and 16 recorded analysis artifacts remained unchanged. The [downloaded verification record and artifact provenance](docs/verification/2026-12-12-fresh-inputs-success/artifact-provenance.json) are preserved. The annotation used its original URL on the first attempt; this run did not exercise the official mirror. This is reproduction by project automation, not by an outside researcher. The larger supplementary-workbook audit has its own [acquisition and verification instructions](research/analyses/OH-0002/measurement-audit/report.md) and is not part of that hosted run.
 
 The test commands check software and research-record structure. They do not establish a biological conclusion, and CI's synthetic numerical tests do not replace real-data reproduction.
 
 ### Versioned research releases
 
 **Published:** [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0), an experimental research prerelease at commit [`eb0f91b`](https://github.com/streamentry/OpenHypothesis/commit/eb0f91bf9b45605fee83a203913a65fc9c9589b5), after [successful main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649). The tag and [publisher run](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672) were verified; the scientific records remain drafts.
+
+The next candidate, **v0.2.0**, adds the two bounded follow-ups, full canonical report pages, preserved fresh-runner verification and verified live hosting. Its [release notes](release-notes-v0.2.0.md) retain the original negative/inconclusive results and unresolved source semantics. Publication is complete only after the actual new tag and publisher outcome are verified.
 
 The [release workflow](.github/workflows/release.yml) can publish an experimental GitHub prerelease after **Research checks** succeeds on the exact current `main` commit and a reviewed [release manifest](release-manifest.json) explicitly sets `ready: true`. It preserves existing tags/releases and appends source-SHA and CI provenance. Follow the [release guide](docs/releasing.md); workflow availability alone is not evidence that a release has been published.
 
@@ -64,7 +66,9 @@ npm ci --prefix website
 npm run dev --prefix website
 ```
 
-The website requires Node.js 22.23.4 or newer; CI uses Node.js 24. Preview builds default to `noindex`. A [Pages deployment workflow](.github/workflows/pages.yml) is available, but Pages still needs repository configuration and a verified deployment. See [website setup](website/README.md) and [deployment instructions](docs/deployment.md). A successful local build or GitHub prerelease does not establish that a public site is live.
+**Live:** [streamentry.github.io/OpenHypothesis](https://streamentry.github.io/OpenHypothesis/). On 12 December 2026, [Pages run 48979324721](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721) deployed commit `2927aa1`; direct HTTPS checks verified all 13 pages, discovery files and three byte-identical figures. The [durable verification record](docs/verification/2026-12-12-live-pages.json) records the source, responses and limits. Research drafts retain `noindex` and remain outside the sitemap.
+
+The website requires Node.js 22.23.4 or newer; CI uses Node.js 24. Preview builds default to `noindex`. The [Pages workflow](.github/workflows/pages.yml) publishes successful main-branch builds automatically. See [website setup](website/README.md) and [deployment instructions](docs/deployment.md). Public availability is distinct from human scientific review and biological validation.
 
 The original project brief below remains the long-term direction. Its proposed architecture and unchecked items are not claims of completed implementation.
 
@@ -287,10 +291,10 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 
 ## 4. Next Evidence-Producing Steps
 
-1. Inspect a completed [fresh-input reproduction run](docs/reproduction.md), including its source hashes and unchanged tracked artifacts; review the three original outcomes and the separate post-outcome diagnostic.
+1. Invite independent reproduction through the published [run instructions](docs/reproduction.md) and [reproduction-report form](https://github.com/streamentry/OpenHypothesis/issues/new?template=reproduction-report.yml). The project's own fresh-runner verification is complete; outside reproduction remains unobserved.
 2. Obtain human domain review of the estimands, source handling and interpretation before promoting any scientific record from draft.
 3. Resolve the documented [GEO / Table S1 processing conflict](research/analyses/OH-0002/measurement-audit/report.md) using producer code or a documented count representation, or obtain a compatible independent raw-count cohort under a new frozen plan. The full-matrix identity and additional same-cohort fits do not close that gate.
-4. Configure Pages and verify the public site. The versioned GitHub research prerelease is published; its successful build does not establish live website hosting.
+4. Keep the [verified public site](https://streamentry.github.io/OpenHypothesis/) and immutable releases aligned with the canonical research records; preserve draft labels and inspect actual deployment outcomes.
 5. Record outside reproduction, corrections and demonstrated research use in the [monthly log](research/notes/2026-12-research-log.md). Those outcomes, rather than more documents or passing tests, determine longer-term usefulness.
 
 ---

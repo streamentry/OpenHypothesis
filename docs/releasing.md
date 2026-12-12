@@ -43,7 +43,7 @@ Existing repository or organization policies may restrict release creation or ta
 
 ## GitHub release and website deployment are separate
 
-A GitHub prerelease provides a version tag, release notes and GitHub's source archives. It does not activate GitHub Pages, change repository settings or establish that a website is live. Pages still needs its publishing source configured in repository settings and a successful verified deployment. Follow the separate [deployment guide](deployment.md), then verify the actual public URL before advertising it.
+A GitHub prerelease provides a version tag, release notes and GitHub's source archives. It does not activate GitHub Pages, change repository settings or establish that a website is live. Pages requires its own configuration, successful deployment and direct public-URL checks. This repository completed those separate steps on 12 December 2026: [the site](https://streamentry.github.io/OpenHypothesis/) and [its deployment proof](verification/2026-12-12-live-pages.json) are verified. Follow the [deployment guide](deployment.md) for current trigger behavior, first-time setup and verification after changes.
 
 ## Validation before enabling readiness
 

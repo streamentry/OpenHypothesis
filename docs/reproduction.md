@@ -4,6 +4,14 @@ The [Published-data reproduction workflow](../.github/workflows/reproduce.yml) t
 
 This is **computational reproduction by project automation on a separate execution environment**. It is not reproduction by an independent researcher, an independent biological experiment, human editorial review, or evidence that a hypothesis is true. The original failure, exploratory status and provisional measurement remain part of a successful reproduction.
 
+## Observed hosted reproduction
+
+On 12 December 2026, [run 48980446026, attempt 1](https://github.com/streamentry/OpenHypothesis/actions/runs/48980446026/attempts/1) passed at commit `c421ee8a9cd37527e41c92ce9954f3fdb1325697`. The preserved [JSON record](verification/2026-12-12-fresh-inputs-success/verification.json) and [summary](verification/2026-12-12-fresh-inputs-success/verification.md) show that all **four source files were absent initially**, all four acquired files matched their pinned sizes and SHA-256 hashes, and all **four analysis/diagnostic verification commands exited successfully**. All **sixteen published artifacts** retained identical before/after hashes, and all **195 tracked files** remained unchanged. The [verification history](verification/README.md) retains this success alongside both earlier acquisition failures and the artifact provenance.
+
+The annotation transfer succeeded at the **original EBI HTTPS endpoint on its first attempt**, with HTTP 200 and the frozen hash. The official mirror was not used, so this run does not demonstrate that the fallback path works on a hosted runner or establish why the earlier connections were refused.
+
+The ratio verifier used the Git-backed three-gene derived values from the same 45-animal cohort; it did not perform a new raw-source re-extraction. The separate Table S1 workbook [measurement audit](../research/analyses/OH-0002/measurement-audit/report.md) was not rerun by this workflow. This observed success establishes the stated computational reproduction for the recorded commit and environment, with the scientific classifications and limitations below preserved. It is not outside human reproduction or biological validation.
+
 ## What runs
 
 The workflow runs on pushes to `main` that change its own definition, the numerical/acquisition tools, their pinned requirements, the relevant source manifest or OH-0002 analysis records. It can also be started from **Actions → Published-data reproduction → Run workflow** on `main`. There is no pull-request trigger. Manual requests on another branch and fork repositories are skipped.
@@ -59,10 +67,16 @@ The wrapper permits an existing, checksum-valid input cache for this local comma
 
 The dependency-free `npm run check` suite includes synthetic failure-gate tests for this record wrapper: child failure, changed source bytes, changed tracked results, reused source caches, missing or tampered acquisition records and unsafe output locations. The separate `npm run test:numerical` suite requires the pinned analysis dependencies and includes the acquisition tests, because the downloader imports the frozen numerical engine's annotation verifier. Those tests cover the bounded official fallback, errors that must never trigger fallback, partial-file cleanup and honest cache provenance. These tests check the integrity of the verification procedure rather than the biological hypothesis.
 
+## Retaining the original freeze history
+
+Squash merges preserved the frozen files but initially left their original commit objects outside `main` ancestry. The v0.2.0 candidate explicitly joins the existing public freeze commits into its Git ancestry while retaining the reviewed file tree. Its first parent is `c421ee8a9cd37527e41c92ce9954f3fdb1325697`; additional parents are `d2a07ec2faa20723569a8ae203528f542f7f07ee`, `88a4963790d38248f6a6a28fcc98f2a1833873ce`, `f84049c17ef6e4d6b3365cc8f8346544575e7924` and `3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4`. The ratio freeze `b9ccd7e403fb959ef98b46ecda00e93aa4750de0` is already the parent of the last commit.
+
+The candidate must be merged with a normal merge, preserving those parents. This archival connection occurs after the recorded analyses and hosted reproduction run. It keeps the five original objects reachable through release/main history even if research branches are later removed; it does not recreate a protocol freeze, change any original commit identity or date, or make the post-outcome analyses prospective. A fresh single-branch clone must contain all five objects without separate branch or SHA fetching. Source ZIP archives still do not contain Git history.
+
 ## Permissions and action pins
 
 The workflow requests only `contents: read`, does not persist checkout credentials, does not run on pull requests and has no `workflow_run` privilege escalation. It uses the repository's ordinary Actions runtime to upload its two generated record files. It cannot change repository settings, source files, tags, releases or deployment state. External data are treated as inputs to the existing parsers, not executable instructions.
 
 Checkout, Python and Node action pins match the repository's reviewed [CI workflow](../.github/workflows/ci.yml). The additional official `actions/upload-artifact` revision was resolved from [v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) on 12 December 2026 and verified against its [exact action definition](https://github.com/actions/upload-artifact/blob/cf430e030ddbb5b0abf93d22962f4752f3646cd9/action.yml): `cf430e030ddbb5b0abf93d22962f4752f3646cd9`, using Node 24. The action documents artifact access, retention, default no-overwrite behavior and explicit path selection. General workflow behavior follows GitHub's [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [artifact documentation](https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts).
 
-Implementation and synthetic checks alone do not show that this job has run. Record a successful actual main-branch run and inspect its artifact before describing clean-runner reproduction as achieved.
+The observed success above is tied to its exact commit and retained artifact. A later revision needs its own inspected run before claiming the same fresh-input reproduction result; implementation and synthetic checks alone do not establish it.
