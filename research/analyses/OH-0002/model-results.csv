@@ -1,0 +1,3 @@
+fit_id,family,status,sample_count,residual_df,term,estimate,standard_error_hc3,interval_lower,interval_upper,marginal_confidence,failure_code,failure_reason
+primary:age,primary,failed,35,,,,,,,,reference_genes,Only 10 all-positive reference genes; require 1000
+primary:marker_adjusted,primary,failed,35,,,,,,,,reference_genes,Only 10 all-positive reference genes; require 1000
