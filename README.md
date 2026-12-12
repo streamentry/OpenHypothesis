@@ -301,6 +301,11 @@ Original software is licensed under [MIT](LICENSES/MIT.txt). Original research a
 
 The [operational release checklist](docs/release-checklist.md) distinguishes an auditable computational release from the project's longer-term goals of outside use, citation and experimental testing.
 
+## Critique, reproduce, or govern
+- **Challenge a hypothesis or estimand:** Open a [Scientific Critique](https://github.com/streamentry/OpenHypothesis/issues/new?template=scientific-critique.yml).
+- **Report an independent run:** Open a [Reproduction Report](https://github.com/streamentry/OpenHypothesis/issues/new?template=reproduction-report.yml).
+- **Design & safety boundaries:** [DESIGN.md](DESIGN.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md).
+
 ---
 
 *This document is the living project brief for OpenHypothesis. Update it as the scope and methods evolve.*

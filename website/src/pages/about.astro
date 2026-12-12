@@ -1,17 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { REPOSITORY, repositoryUrl, withBase } from '../../lib/site.mjs';
+import Icon from '../components/Icon.astro';
+import { REPOSITORY, withBase } from '../../lib/site.mjs';
 ---
 <BaseLayout title="About the project" description="OpenHypothesis is an independent project developing open, AI-assisted mechanistic research in biology and aging." path="about/">
   <div class="shell article-shell narrow-shell">
-    <header class="article-header"><p class="eyebrow">Purpose & boundaries</p><h1>Better questions,<br />open to challenge.</h1><p class="lede">OpenHypothesis is an independent research project focused on mechanistic understanding in biology and aging.</p></header>
+    <header class="article-header">
+      <p class="eyebrow inline-icon"><Icon name="info" size={14} /> Purpose & boundaries</p>
+      <h1>Better questions,<br />open to challenge.</h1>
+      <p class="lede">Independent mechanistic research in biology and aging — built to be audited and challenged.</p>
+    </header>
     <div class="prose">
-      <h2>What we make</h2><p>We develop literature maps, falsifiable hypotheses, computational analyses of public datasets, and reusable research tools. Each output is designed to help someone else assess the evidence or decide what to test.</p>
-      <h2>How AI participates</h2><p>AI helps retrieve and organize sources, propose alternatives, critique assumptions and implement analyses. The evidence comes from sources and observations. Human editorial judgment, independent replication and biological validation retain distinct roles.</p>
-      <h2>What a research record means</h2><p>Working drafts are clearly labeled. An infeasible analysis records a limit of the available design; it does not refute the underlying biological hypothesis. Negative results, corrections and abandoned paths belong in the public record.</p>
-      <h2>Project boundaries</h2><p>This project is not a wet lab or a clinical development program. Computational results and literature arguments do not establish medical efficacy or support individualized medical decisions.</p>
-      <h2>Read, reproduce, challenge</h2><p>Start with the <a href={withBase('methodology/')}>methodology</a>, inspect the <a href={REPOSITORY}>source repository</a>, or read the <a href={repositoryUrl('CONTRIBUTING.md')}>contribution guidelines</a>. Specific corrections and competing explanations are welcome through <a href={`${REPOSITORY}/issues`}>GitHub issues</a>.</p>
-      <p class="small">The project brief and current roadmap are maintained in the repository. No institutional affiliation, peer-reviewed status or clinical validation is implied by this site.</p>
+      <h2 class="inline-icon"><Icon name="flask" size={20} /> What we make</h2><p>Literature maps, falsifiable hypotheses, public-dataset re-analyses, and reusable verification tools.</p>
+      <h2 class="inline-icon"><Icon name="compass" size={20} /> How AI participates</h2><p>AI helps retrieve sources, stress-test assumptions, and write analysis code. Human editorial judgment, independent reproduction, and wet-lab validation remain distinct.</p>
+      <h2 class="inline-icon"><Icon name="scale" size={20} /> What a record means</h2><p>Drafts stay visibly labeled. An infeasible analysis records a dataset limit, not a refutation. Negative, stopped, and contrary results stay public.</p>
+      <h2 class="inline-icon"><Icon name="alert" size={20} /> Project boundaries</h2><p>Not a wet lab or clinical program. Computational outputs do not establish medical efficacy or individualized medical advice.</p>
+      <h2 class="inline-icon"><Icon name="check" size={20} /> Read, reproduce, challenge</h2><p>Start with the <a href={withBase('methodology/')}>methodology</a>, inspect the <a href={REPOSITORY}>repository</a>, or submit a <a href={`${REPOSITORY}/issues/new?template=scientific-critique.yml`}>scientific critique</a> or <a href={`${REPOSITORY}/issues/new?template=reproduction-report.yml`}>reproduction report</a>.</p>
+      <p class="small">Maintained openly in Git. No institutional affiliation, peer-reviewed status, or clinical validation is implied.</p>
     </div>
   </div>
 </BaseLayout>
