@@ -1,0 +1,184 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/acquire_bulk_inputs.py",
+        "--download"
+      ],
+      "elapsed_seconds": 2.259,
+      "exit_code": 1,
+      "output_tail": "Verified GSE132040_MACA_Bulk_metadata.csv.gz: d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430\nVerified GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz: f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65\nTraceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 1357, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1386, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1432, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1381, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1141, in _send_output\n    self.send(msg)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1085, in send\n    self.connect()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1520, in connect\n    super().connect()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1051, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/OpenHypothesis/OpenHypothesis/tools/acquire_bulk_inputs.py\", line 39, in <module>\n    main()\n  File \"/home/runner/work/OpenHypothesis/OpenHypothesis/tools/acquire_bulk_inputs.py\", line 31, in main\n    path = acquire_annotation(protocol[\"annotation_source\"], cache, download=args.download)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/OpenHypothesis/OpenHypothesis/tools/bulk_analysis.py\", line 133, in acquire_annotation\n    with urlopen(source[\"url\"], timeout=30) as response, temporary.open(\"wb\") as output:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 1405, in https_open\n    return self.do_open(http.client.HTTPSConnection, req,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 1360, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 111] Connection refused>\n",
+      "output_truncated": false,
+      "phase": "acquire-pinned-inputs"
+    }
+  ],
+  "commit": "808bbe988e56d637470b036f07857d39d96f0a85",
+  "completed_at_utc": "2026-12-12T13:14:02.463987Z",
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "scipy": "1.17.0"
+  },
+  "error": "RuntimeError: acquire-pinned-inputs failed with exit code 1",
+  "freeze_commits": [
+    "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+    "b9ccd7e403fb959ef98b46ecda00e93aa4750de0"
+  ],
+  "git_tree": "9b79a2aa69409fa3c5de9d01b16a6847368bb7d9",
+  "human_editorial_review": false,
+  "independent_biological_replication": false,
+  "preserved_artifacts": [
+    {
+      "after_sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d",
+      "before_sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d",
+      "path": "research/analyses/OH-0002/results.json"
+    },
+    {
+      "after_sha256": "0f95b3380414e37cff865da01ba8bc1d0207f6e7a0b99e1561191d1a7b2276db",
+      "before_sha256": "0f95b3380414e37cff865da01ba8bc1d0207f6e7a0b99e1561191d1a7b2276db",
+      "path": "research/analyses/OH-0002/execution.json"
+    },
+    {
+      "after_sha256": "9d19065f0996b38afe8822152c697981587209de1b8cb3a2d32466002eddaeae",
+      "before_sha256": "9d19065f0996b38afe8822152c697981587209de1b8cb3a2d32466002eddaeae",
+      "path": "research/analyses/OH-0002/model-results.csv"
+    },
+    {
+      "after_sha256": "0f5e48339db227b6d80a3ae7df32fc30a2386f255abbb404cad67b4199072100",
+      "before_sha256": "0f5e48339db227b6d80a3ae7df32fc30a2386f255abbb404cad67b4199072100",
+      "path": "research/analyses/OH-0002/sample-derived.csv"
+    },
+    {
+      "after_sha256": "8039c699ed5fd68aa8f52d9eb3395764fb2e52e9c8c82ca744647092e042c80e",
+      "before_sha256": "8039c699ed5fd68aa8f52d9eb3395764fb2e52e9c8c82ca744647092e042c80e",
+      "path": "research/analyses/OH-0002/replication/results.json"
+    },
+    {
+      "after_sha256": "9fd212ac7783b9c3044c6b922281a992d3ea9d69f5787e37b3b2bdd1b405add8",
+      "before_sha256": "9fd212ac7783b9c3044c6b922281a992d3ea9d69f5787e37b3b2bdd1b405add8",
+      "path": "research/analyses/OH-0002/replication/execution.json"
+    },
+    {
+      "after_sha256": "c9ca915af57aadad7d9ec40c80b054ae1237291c7baea47694230b7c493c2398",
+      "before_sha256": "c9ca915af57aadad7d9ec40c80b054ae1237291c7baea47694230b7c493c2398",
+      "path": "research/analyses/OH-0002/replication/model-results.csv"
+    },
+    {
+      "after_sha256": "5a1e0090d6a04e63cd4303bc3dbccfc2c72587aea6601addbc13c096293eb8e3",
+      "before_sha256": "5a1e0090d6a04e63cd4303bc3dbccfc2c72587aea6601addbc13c096293eb8e3",
+      "path": "research/analyses/OH-0002/replication/sample-derived.csv"
+    },
+    {
+      "after_sha256": "c2e41fb05fd9b05d64a05275d499267c1dd27b3e7d40049cbcdd271edb5e7a06",
+      "before_sha256": "c2e41fb05fd9b05d64a05275d499267c1dd27b3e7d40049cbcdd271edb5e7a06",
+      "path": "research/analyses/OH-0002/qc-followup/results.json"
+    },
+    {
+      "after_sha256": "40f962f7d589e7c6d77b3d9d53de3ab57c2e9c9ef84b5dbbb1a8eee748d31d26",
+      "before_sha256": "40f962f7d589e7c6d77b3d9d53de3ab57c2e9c9ef84b5dbbb1a8eee748d31d26",
+      "path": "research/analyses/OH-0002/qc-followup/execution.json"
+    },
+    {
+      "after_sha256": "66af51f48d7a6f877630243c81b05ae17bf2c1c0abc0dd3bb0643c8a24cabf4e",
+      "before_sha256": "66af51f48d7a6f877630243c81b05ae17bf2c1c0abc0dd3bb0643c8a24cabf4e",
+      "path": "research/analyses/OH-0002/qc-followup/model-results.csv"
+    },
+    {
+      "after_sha256": "31e0b5acbb7d58a76ce0def39069b4e7c047ecdda2ffba7c7a349c16c93a2e15",
+      "before_sha256": "31e0b5acbb7d58a76ce0def39069b4e7c047ecdda2ffba7c7a349c16c93a2e15",
+      "path": "research/analyses/OH-0002/qc-followup/sample-derived.csv"
+    },
+    {
+      "after_sha256": "61271a1be8fc9bcdbcff685a91a45727ec0d1743b5f353aa00a60c14b7ee4af7",
+      "before_sha256": "61271a1be8fc9bcdbcff685a91a45727ec0d1743b5f353aa00a60c14b7ee4af7",
+      "path": "research/analyses/OH-0002/normalization-robustness/results.json"
+    },
+    {
+      "after_sha256": "535d442234e1a5a4da036c40ec5365c4e85acbc3dcb1929b0154af2579274647",
+      "before_sha256": "535d442234e1a5a4da036c40ec5365c4e85acbc3dcb1929b0154af2579274647",
+      "path": "research/analyses/OH-0002/normalization-robustness/execution.json"
+    },
+    {
+      "after_sha256": "cd3263af83d9a364072d0f66b7e9517ea03206b2eb1b6115cc397cdbc72700df",
+      "before_sha256": "cd3263af83d9a364072d0f66b7e9517ea03206b2eb1b6115cc397cdbc72700df",
+      "path": "research/analyses/OH-0002/normalization-robustness/model-results.csv"
+    },
+    {
+      "after_sha256": "4bde5e788ffd925add755c1a98bbdbaf4b7d9ab7bdfd7aed13b53d72115b8a98",
+      "before_sha256": "4bde5e788ffd925add755c1a98bbdbaf4b7d9ab7bdfd7aed13b53d72115b8a98",
+      "path": "research/analyses/OH-0002/normalization-robustness/sample-derived.csv"
+    }
+  ],
+  "require_empty_cache": true,
+  "schema_version": 1,
+  "source_cache_empty_at_start": true,
+  "sources": [
+    {
+      "actual_bytes": 17294,
+      "actual_sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+      "cached_at_start": false,
+      "expected_bytes": 17294,
+      "expected_sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+      "id": "metadata",
+      "path": "data/raw/OH-0002/GSE132040_MACA_Bulk_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_MACA_Bulk_metadata.csv.gz",
+      "verified": true
+    },
+    {
+      "actual_bytes": 40106215,
+      "actual_sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "cached_at_start": false,
+      "expected_bytes": 40106215,
+      "expected_sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "id": "original-counts",
+      "path": "data/raw/OH-0002/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "verified": true
+    },
+    {
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "cached_at_start": false,
+      "expected_bytes": 26367716,
+      "expected_sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "id": "annotation",
+      "path": "data/raw/OH-0002/gencode.vM19.annotation.gtf.gz",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+      "verified": false
+    },
+    {
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "cached_at_start": false,
+      "expected_bytes": 6336587,
+      "expected_sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+      "id": "repeat-supplied-values",
+      "path": "data/raw/OH-0002-replication/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "verified": false
+    }
+  ],
+  "started_at_utc": "2026-12-12T13:14:00.106891Z",
+  "status": "failed",
+  "tracked_files": {
+    "after_snapshot_sha256": "c6ff5efd9481bf7595e02442a462a31c4939ced18be516f62036e6d0bce54a1a",
+    "before_snapshot_sha256": "c6ff5efd9481bf7595e02442a462a31c4939ced18be516f62036e6d0bce54a1a",
+    "changed_paths": [],
+    "count": 186,
+    "unchanged": true
+  },
+  "verification_scope": "project_automation_computational_reproduction",
+  "workflow": {
+    "attempt": "1",
+    "event": "push",
+    "ref": "refs/heads/main",
+    "repository": "streamentry/OpenHypothesis",
+    "run_id": "48978460946",
+    "run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48978460946",
+    "sha": "808bbe988e56d637470b036f07857d39d96f0a85"
+  }
+}

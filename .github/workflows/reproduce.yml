@@ -8,6 +8,7 @@ on:
       - 'tools/reproduce_release.py'
       - 'tools/reproduce_release_test.py'
       - 'tools/acquire_bulk_inputs.py'
+      - 'tools/acquire_bulk_inputs_test.py'
       - 'tools/bulk_*.py'
       - 'tools/tms_metadata.py'
       - 'requirements-analysis.txt'
