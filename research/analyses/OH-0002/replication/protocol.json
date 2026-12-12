@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "hypothesis": "OH-0002",
+  "analysis_id": "provisional-directional-repeat-GSE291420",
+  "protocol_version": "1.0",
+  "date": "2026-12-12",
+  "status": "frozen_before_expression_values",
+  "dataset": "GSE291420",
+  "matrix_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+  "expected_compressed_bytes": 6336587,
+  "matrix_header_sha256": "19c82f1ccba79e0b150bd0bd42cec67d843a1c3bccb5dbfffd09f29122881a9c",
+  "sample_map_sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+  "cohort": {
+    "tissue": "liver",
+    "sex": "male",
+    "genotype": "WT",
+    "ages_months": [
+      3,
+      5,
+      8,
+      14,
+      20,
+      26
+    ],
+    "expected_samples": 45,
+    "expected_age_counts": {
+      "3": 7,
+      "5": 9,
+      "8": 8,
+      "14": 9,
+      "20": 7,
+      "26": 5
+    }
+  },
+  "measurement": "publisher_supplied_values_measurement_provisional",
+  "normalization_verified": false,
+  "independent_raw_count_replication_gate": "unresolved",
+  "normalization_policy": "none_use_supplied_values_without_renormalizing",
+  "integer_counts_required": false,
+  "schema": {
+    "header_fields": 45,
+    "data_row_fields": 46,
+    "gene_identifier_column": "first_field_without_header_label",
+    "delimiter": "tab",
+    "quote": "double_quote",
+    "allowed_target_identifier_schemes": [
+      "ensembl_optional_version",
+      "exact_official_gene_symbol"
+    ],
+    "require_consistent_target_identifier_scheme": true
+  },
+  "genes": {
+    "Cd38": "ENSMUSG00000029084",
+    "Adgre1": "ENSMUSG00000004730",
+    "Csf1r": "ENSMUSG00000024621"
+  },
+  "log_base": 2,
+  "pseudocount": 1,
+  "minimum_gene_positive_sample_fraction": 0.5,
+  "require_each_gene_nonconstant": true,
+  "age_center_months": 3,
+  "age_scale_months": 12,
+  "primary_models": [
+    "age_only",
+    "age_plus_both_markers"
+  ],
+  "technical_batch_adjustment": null,
+  "covariance": "HC3",
+  "interval_reference": "student_t_residual_df",
+  "marginal_confidence": 0.975,
+  "nominal_family_confidence": 0.95,
+  "minimum_samples_per_fit": 20,
+  "minimum_distinct_ages_per_fit": 4,
+  "minimum_residual_df": 10,
+  "maximum_scaled_condition_number": 100000000,
+  "condition_number_scaling": "divide_nonconstant_columns_by_population_sd_without_centering",
+  "leverage_one_tolerance": 1e-10,
+  "explicit_b_alias_columns": [
+    "Lv_14M_c2634b",
+    "Lv_20M_c3580b",
+    "Lv_5M_c2254b",
+    "Lv_5M_c2275b",
+    "Lv_8M_c1358b"
+  ],
+  "endpoint_sensitivity_max_months": 20,
+  "expected_endpoint_subset_samples": 40,
+  "sensitivities": [
+    "R1_single_markers",
+    "R2_age_3_to_20",
+    "R3_leave_one_animal_out"
+  ],
+  "expected_sensitivity_fits": 94,
+  "descriptive_diagnostics": [
+    "spearman_age_Cd38_average_tie_ranks"
+  ],
+  "spearman_is_classification_gate": false,
+  "partial_correlation_planned": false,
+  "support_requires_all_sensitivities_estimable": true,
+  "support_requires_all_sensitivity_age_slopes_positive": true,
+  "missing_or_failed_sensitivity": "inconclusive",
+  "randomness": "none",
+  "freeze_requires_public_commit_before_expression_values": true
+}

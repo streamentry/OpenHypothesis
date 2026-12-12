@@ -1,0 +1,453 @@
+{
+  "annotation_distinct_symbols": 54352,
+  "annotation_gene_ids": 54446,
+  "annotation_release": "GENCODE M19, GRCm38.p6",
+  "annotation_source": {
+    "bytes": 26367716,
+    "filename": "gencode.vM19.annotation.gtf.gz",
+    "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+    "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz"
+  },
+  "audit_type": "format metadata only; no numeric expression fields parsed",
+  "counts_source": {
+    "bytes": 40106215,
+    "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+    "sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz"
+  },
+  "duplicate_row_identifiers": {},
+  "excluded_identifiers": {
+    "ercc_spike_in": [],
+    "htseq_summary": [
+      "__no_feature",
+      "__ambiguous",
+      "__too_low_aQual",
+      "__not_aligned",
+      "__alignment_not_unique"
+    ]
+  },
+  "fixed_target_mapping": {
+    "Adgre1": {
+      "annotation_ids_for_symbol": [
+        "ENSMUSG00000004730"
+      ],
+      "annotation_symbols_for_id": [
+        "Adgre1"
+      ],
+      "exact_one_to_one": true,
+      "fixed_ensembl_id": "ENSMUSG00000004730",
+      "matrix_identifier_occurrences": 1
+    },
+    "Cd38": {
+      "annotation_ids_for_symbol": [
+        "ENSMUSG00000029084"
+      ],
+      "annotation_symbols_for_id": [
+        "Cd38"
+      ],
+      "exact_one_to_one": true,
+      "fixed_ensembl_id": "ENSMUSG00000029084",
+      "matrix_identifier_occurrences": 1
+    },
+    "Csf1r": {
+      "annotation_ids_for_symbol": [
+        "ENSMUSG00000024621"
+      ],
+      "annotation_symbols_for_id": [
+        "Csf1r"
+      ],
+      "exact_one_to_one": true,
+      "fixed_ensembl_id": "ENSMUSG00000024621",
+      "matrix_identifier_occurrences": 1
+    }
+  },
+  "format_is_supported_without_numeric_inspection": true,
+  "header": {
+    "all_947_metadata_names_match_exactly_once": true,
+    "example_metadata_key": "A10_384Bulk_Plate1_S10",
+    "example_original": "A10_384Bulk_Plate1_S10.gencode.vM19",
+    "identifier_field": "gene",
+    "literal_suffix_removed": ".gencode.vM19",
+    "sample_columns": 947
+  },
+  "hypothesis": "OH-0002",
+  "recognized_mouse_symbol_rows": 54352,
+  "recognized_symbols_with_multiple_annotation_gene_ids": {
+    "1600017P15Rik": [
+      "ENSMUSG00000065361",
+      "ENSMUSG00000102505"
+    ],
+    "1700030C10Rik": [
+      "ENSMUSG00000091071",
+      "ENSMUSG00000099759"
+    ],
+    "4930594M22Rik": [
+      "ENSMUSG00000075463",
+      "ENSMUSG00000085423"
+    ],
+    "A530058N18Rik": [
+      "ENSMUSG00000087694",
+      "ENSMUSG00000092201"
+    ],
+    "Aldoa": [
+      "ENSMUSG00000030695",
+      "ENSMUSG00000114515"
+    ],
+    "Atp5o": [
+      "ENSMUSG00000022956",
+      "ENSMUSG00000116933"
+    ],
+    "Ddit3": [
+      "ENSMUSG00000025408",
+      "ENSMUSG00000116429"
+    ],
+    "Dlx6os1": [
+      "ENSMUSG00000090063",
+      "ENSMUSG00000098326"
+    ],
+    "Dpep2": [
+      "ENSMUSG00000053687",
+      "ENSMUSG00000115067"
+    ],
+    "Gcat": [
+      "ENSMUSG00000006378",
+      "ENSMUSG00000116378"
+    ],
+    "Gm16499": [
+      "ENSMUSG00000108175",
+      "ENSMUSG00000108255"
+    ],
+    "Gm16701": [
+      "ENSMUSG00000097823",
+      "ENSMUSG00000102548"
+    ],
+    "Gm18433": [
+      "ENSMUSG00000104144",
+      "ENSMUSG00000104229"
+    ],
+    "Gm18645": [
+      "ENSMUSG00000110300",
+      "ENSMUSG00000110678"
+    ],
+    "Gm20690": [
+      "ENSMUSG00000093730",
+      "ENSMUSG00000103007"
+    ],
+    "Gm22149": [
+      "ENSMUSG00000077630",
+      "ENSMUSG00000104848"
+    ],
+    "Gm22711": [
+      "ENSMUSG00000080540",
+      "ENSMUSG00000105884"
+    ],
+    "Gm22813": [
+      "ENSMUSG00000105450",
+      "ENSMUSG00000105886"
+    ],
+    "Gm22897": [
+      "ENSMUSG00000105400",
+      "ENSMUSG00000106272"
+    ],
+    "Gm23128": [
+      "ENSMUSG00000077445",
+      "ENSMUSG00000106007"
+    ],
+    "Gm23370": [
+      "ENSMUSG00000106307",
+      "ENSMUSG00000106489"
+    ],
+    "Gm23377": [
+      "ENSMUSG00000064877",
+      "ENSMUSG00000105187"
+    ],
+    "Gm23604": [
+      "ENSMUSG00000077499",
+      "ENSMUSG00000105754"
+    ],
+    "Gm23786": [
+      "ENSMUSG00000080394",
+      "ENSMUSG00000104536"
+    ],
+    "Gm23925": [
+      "ENSMUSG00000064405",
+      "ENSMUSG00000100992"
+    ],
+    "Gm23927": [
+      "ENSMUSG00000064400",
+      "ENSMUSG00000104921"
+    ],
+    "Gm24022": [
+      "ENSMUSG00000092737",
+      "ENSMUSG00000104594"
+    ],
+    "Gm24105": [
+      "ENSMUSG00000092674",
+      "ENSMUSG00000105790"
+    ],
+    "Gm24350": [
+      "ENSMUSG00000077351",
+      "ENSMUSG00000105844"
+    ],
+    "Gm2464": [
+      "ENSMUSG00000097338",
+      "ENSMUSG00000102215"
+    ],
+    "Gm24826": [
+      "ENSMUSG00000065629",
+      "ENSMUSG00000104827"
+    ],
+    "Gm25053": [
+      "ENSMUSG00000099002",
+      "ENSMUSG00000106585"
+    ],
+    "Gm25203": [
+      "ENSMUSG00000064776",
+      "ENSMUSG00000105037"
+    ],
+    "Gm25617": [
+      "ENSMUSG00000095395",
+      "ENSMUSG00000105863"
+    ],
+    "Gm25820": [
+      "ENSMUSG00000105288",
+      "ENSMUSG00000105448"
+    ],
+    "Gm26047": [
+      "ENSMUSG00000087933",
+      "ENSMUSG00000106163"
+    ],
+    "Gm26265": [
+      "ENSMUSG00000065211",
+      "ENSMUSG00000105690"
+    ],
+    "Gm26379": [
+      "ENSMUSG00000099334",
+      "ENSMUSG00000104700"
+    ],
+    "Gm26413": [
+      "ENSMUSG00000104857",
+      "ENSMUSG00000105120"
+    ],
+    "Gm26457": [
+      "ENSMUSG00000064612",
+      "ENSMUSG00000105060"
+    ],
+    "Gm27013": [
+      "ENSMUSG00000098025",
+      "ENSMUSG00000107898"
+    ],
+    "Gm27528": [
+      "ENSMUSG00000098709",
+      "ENSMUSG00000113704"
+    ],
+    "Gm27680": [
+      "ENSMUSG00000099219",
+      "ENSMUSG00000106374"
+    ],
+    "Gm27825": [
+      "ENSMUSG00000098745",
+      "ENSMUSG00000115931"
+    ],
+    "Gm28023": [
+      "ENSMUSG00000098901",
+      "ENSMUSG00000116219"
+    ],
+    "Gm28040": [
+      "ENSMUSG00000098306",
+      "ENSMUSG00000115958"
+    ],
+    "Gm28710": [
+      "ENSMUSG00000099854",
+      "ENSMUSG00000109903"
+    ],
+    "Gm28724": [
+      "ENSMUSG00000101909",
+      "ENSMUSG00000103890"
+    ],
+    "Gm35558": [
+      "ENSMUSG00000113662",
+      "ENSMUSG00000113702",
+      "ENSMUSG00000113781"
+    ],
+    "Gm36638": [
+      "ENSMUSG00000102635",
+      "ENSMUSG00000104214"
+    ],
+    "Gm38619": [
+      "ENSMUSG00000115968",
+      "ENSMUSG00000116197"
+    ],
+    "Gm38642": [
+      "ENSMUSG00000111219",
+      "ENSMUSG00000111360"
+    ],
+    "Gm41392": [
+      "ENSMUSG00000116160",
+      "ENSMUSG00000116253"
+    ],
+    "Gm4430": [
+      "ENSMUSG00000103009",
+      "ENSMUSG00000103532"
+    ],
+    "Gm6729": [
+      "ENSMUSG00000090816",
+      "ENSMUSG00000112586"
+    ],
+    "Gm7270": [
+      "ENSMUSG00000102853",
+      "ENSMUSG00000103218"
+    ],
+    "Hgs": [
+      "ENSMUSG00000025793",
+      "ENSMUSG00000116045"
+    ],
+    "Hoxd4": [
+      "ENSMUSG00000101174",
+      "ENSMUSG00000115956"
+    ],
+    "Ighv1-13": [
+      "ENSMUSG00000090765",
+      "ENSMUSG00000102587"
+    ],
+    "Ighv5-8": [
+      "ENSMUSG00000090395",
+      "ENSMUSG00000103262"
+    ],
+    "Igsf5": [
+      "ENSMUSG00000000159",
+      "ENSMUSG00000117081"
+    ],
+    "Jakmip1": [
+      "ENSMUSG00000063646",
+      "ENSMUSG00000113373"
+    ],
+    "Mir1839": [
+      "ENSMUSG00000093107",
+      "ENSMUSG00000104618"
+    ],
+    "Mir1949": [
+      "ENSMUSG00000088059",
+      "ENSMUSG00000105743"
+    ],
+    "Mir3068": [
+      "ENSMUSG00000064938",
+      "ENSMUSG00000105428"
+    ],
+    "Mir677": [
+      "ENSMUSG00000093245",
+      "ENSMUSG00000104755"
+    ],
+    "Mirt2": [
+      "ENSMUSG00000092920",
+      "ENSMUSG00000115946"
+    ],
+    "Ndor1": [
+      "ENSMUSG00000006471",
+      "ENSMUSG00000115074"
+    ],
+    "Nkx2-2os": [
+      "ENSMUSG00000086509",
+      "ENSMUSG00000098763"
+    ],
+    "Nnt": [
+      "ENSMUSG00000025453",
+      "ENSMUSG00000116207"
+    ],
+    "Nron": [
+      "ENSMUSG00000086484",
+      "ENSMUSG00000089596"
+    ],
+    "Olfr1073-ps1": [
+      "ENSMUSG00000082547",
+      "ENSMUSG00000111518"
+    ],
+    "Olfr290": [
+      "ENSMUSG00000070459",
+      "ENSMUSG00000116179"
+    ],
+    "Pcdha11": [
+      "ENSMUSG00000007440",
+      "ENSMUSG00000102206"
+    ],
+    "Ptp4a1": [
+      "ENSMUSG00000026064",
+      "ENSMUSG00000117310"
+    ],
+    "Rnu3a": [
+      "ENSMUSG00000065870",
+      "ENSMUSG00000106147"
+    ],
+    "Rnu3b1": [
+      "ENSMUSG00000098943",
+      "ENSMUSG00000105025"
+    ],
+    "Rnu3b2": [
+      "ENSMUSG00000098925",
+      "ENSMUSG00000105115"
+    ],
+    "Rnu3b3": [
+      "ENSMUSG00000099291",
+      "ENSMUSG00000104856"
+    ],
+    "Rnu3b4": [
+      "ENSMUSG00000098641",
+      "ENSMUSG00000104896"
+    ],
+    "Rprl1": [
+      "ENSMUSG00000088675",
+      "ENSMUSG00000106222"
+    ],
+    "Sept2": [
+      "ENSMUSG00000026276",
+      "ENSMUSG00000116048"
+    ],
+    "Snora16a": [
+      "ENSMUSG00000065097",
+      "ENSMUSG00000105911"
+    ],
+    "Snora43": [
+      "ENSMUSG00000064858",
+      "ENSMUSG00000097052"
+    ],
+    "Snord80": [
+      "ENSMUSG00000065735",
+      "ENSMUSG00000105780"
+    ],
+    "St6galnac2": [
+      "ENSMUSG00000057286",
+      "ENSMUSG00000110170"
+    ],
+    "Tmem147os": [
+      "ENSMUSG00000097320",
+      "ENSMUSG00000109224"
+    ],
+    "Vmn1r216": [
+      "ENSMUSG00000115697",
+      "ENSMUSG00000116057"
+    ],
+    "Vmn2r-ps111": [
+      "ENSMUSG00000089761",
+      "ENSMUSG00000115374"
+    ],
+    "Vmn2r-ps34": [
+      "ENSMUSG00000094415",
+      "ENSMUSG00000107718"
+    ],
+    "Zc3h11a": [
+      "ENSMUSG00000102976",
+      "ENSMUSG00000116275"
+    ],
+    "Zfp813-ps": [
+      "ENSMUSG00000101373",
+      "ENSMUSG00000107979"
+    ],
+    "Zkscan7": [
+      "ENSMUSG00000063488",
+      "ENSMUSG00000111063"
+    ]
+  },
+  "row_count": 54357,
+  "target_expression_values_inspected": false,
+  "unknown_identifiers": []
+}
