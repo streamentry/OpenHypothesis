@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f6ef"/>
+  <rect x="0" y="0" width="16" height="630" fill="#183b35"/>
+  <text x="90" y="100" fill="#183b35" font-family="Arial, sans-serif" font-size="28" font-weight="bold">OpenHypothesis</text>
+  <text x="90" y="265" fill="#183b35" font-family="Georgia, serif" font-size="78">Open questions.</text>
+  <text x="90" y="355" fill="#255b45" font-family="Georgia, serif" font-style="italic" font-size="78">Visible evidence.</text>
+  <path d="M90 430H1110" stroke="#c6d1c5" stroke-width="2"/>
+  <text x="90" y="490" fill="#52625d" font-family="Arial, sans-serif" font-size="26">Independent, AI-assisted research in biology and aging.</text>
+  <text x="90" y="540" fill="#52625d" font-family="Arial, sans-serif" font-size="20">Traceable sources · Testable claims · Explicit uncertainty</text>
+  <g fill="none" stroke="#183b35" stroke-width="5"><circle cx="1000" cy="250" r="64"/><path d="M1050 186a64 64 0 1 1 0 128"/></g><circle cx="1050" cy="186" r="11" fill="#255b45"/>
+</svg>

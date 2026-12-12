@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/site.mjs';
+---
+<BaseLayout title="Page not found" description="The requested research page could not be found. Browse the current OpenHypothesis records." path="404.html" noindex>
+  <section class="shell section index-header"><p class="eyebrow">404</p><h1>This page is missing.</h1><p class="lede">The record may have moved. The research index is a good place to continue.</p><a class="button" href={withBase('hypotheses/')}>Browse hypotheses <span aria-hidden="true">→</span></a></section>
+</BaseLayout>

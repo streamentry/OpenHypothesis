@@ -1,0 +1,20 @@
+---
+import { withBase } from '../../lib/site.mjs';
+const navigation = [['Hypotheses', 'hypotheses/'], ['Literature', 'literature/'], ['Methodology', 'methodology/'], ['About', 'about/']];
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href={withBase('')} aria-label="OpenHypothesis home">
+      <svg width="31" height="31" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="15" cy="20" r="11" stroke="currentColor" stroke-width="2" />
+        <path d="M24 9a11 11 0 1 1 0 22" stroke="currentColor" stroke-width="2" />
+        <circle cx="24" cy="9" r="3" fill="currentColor" />
+      </svg>
+      <span>OpenHypothesis</span>
+    </a>
+    <nav aria-label="Main navigation">
+      {navigation.map(([label, path]) => <a href={withBase(path)} aria-current={currentPath.startsWith(withBase(path)) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </div>
+</header>

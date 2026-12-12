@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecordCard from '../../components/RecordCard.astro';
+const records = (await getCollection('literature')).sort((a, b) => b.data.updated.localeCompare(a.data.updated));
+---
+<BaseLayout title="Literature maps" description="Trace research claims to primary literature, including conflicting evidence, prior work, access limitations and open questions." path="literature/">
+  <section class="shell section index-header"><p class="eyebrow">Evidence before inference</p><h1>Literature maps</h1><p class="lede">Structured guides to what the original studies establish, where they disagree, and which questions remain open.</p></section>
+  <section class="shell collection-section" aria-label="Literature records"><div class="record-grid">{records.map(record => <RecordCard record={record} />)}</div>{records.length === 0 && <p>No literature maps yet.</p>}</section>
+</BaseLayout>

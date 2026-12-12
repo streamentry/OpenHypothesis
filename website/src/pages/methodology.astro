@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { repositoryUrl } from '../../lib/site.mjs';
+const record = await getEntry('methodology', 'methodology');
+if (!record) throw new Error('Canonical docs/methodology.md is missing.');
+const { Content } = await render(record);
+---
+<BaseLayout title={record.data.title} description={record.data.description} path="methodology/">
+  <div class="shell article-shell">
+    <header class="article-header"><p class="eyebrow">How the work is done</p><h1>{record.data.title}</h1><p class="lede">A transparent process for asking better questions, challenging explanations and recording what the evidence permits.</p><a href={repositoryUrl('docs/methodology.md')}>View the versioned policy <span aria-hidden="true">↗</span></a></header>
+    <div class="article-grid"><article class="prose"><Content /></article><aside class="article-aside" aria-label="Related policies"><h2>Research standards</h2><a href={repositoryUrl('docs/review-rubric.md')}>Review rubric</a><a href={repositoryUrl('docs/ai-collaboration-protocol.md')}>AI collaboration protocol</a><a href={repositoryUrl('CONTRIBUTING.md')}>Contributing</a><p class="small">Editorial review is not experimental validation. A rubric score is not a probability that a hypothesis is true.</p></aside></div>
+  </div>
+</BaseLayout>

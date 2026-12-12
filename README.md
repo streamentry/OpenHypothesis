@@ -26,6 +26,17 @@ npm run check
 
 This runs Node tests, validates hypothesis metadata, and tests the metadata audit. CI runs the same checks. Synthetic tests validate software behavior; they do not validate a biological hypothesis. Follow the [tool documentation](tools/README.md) to reproduce the real metadata audit.
 
+### Research website
+
+The static Astro site reads the canonical research and methodology Markdown directly. It includes hypothesis and literature pages, explicit research/analysis statuses, primary-source links, feeds, structured metadata and a machine-readable hypothesis index.
+
+```sh
+npm ci --prefix website
+npm run dev --prefix website
+```
+
+The website requires Node.js 22.23.4 or newer; CI uses Node.js 24. Preview builds default to `noindex`. Configure the real deployment origin and optional base path when building for a host; see [website setup](website/README.md). No custom domain or production deployment is claimed by the repository build.
+
 The original project brief below remains the long-term direction. Its proposed architecture and unchecked items are not claims of completed implementation.
 
 ---
@@ -235,13 +246,13 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 - Every public claim should be traceable back to notes or analysis in the repository.
 
 ### Technical SEO/GEO Checklist (Astro)
-- [ ] `BaseHead.astro` handles title, description, OG, Twitter, canonical, JSON-LD
-- [ ] Content Collections with strict schema (title, description, pubDate, updatedDate, status, tags)
-- [ ] Automatic sitemap generation
-- [ ] RSS feed of new hypotheses and major updates
-- [ ] Fast font loading and minimal JavaScript
-- [ ] Proper `lang` and heading hierarchy
-- [ ] Accessible markup
+- [x] `BaseHead.astro` handles title, description, OG, Twitter, canonical, JSON-LD
+- [x] Content Collections with strict schemas (the canonical records use `date` and `updated`)
+- [x] Automatic sitemap generation with draft-aware inclusion
+- [x] RSS feed with publication/update metadata and explicit draft status
+- [x] System fonts and minimal JavaScript
+- [x] Proper `lang` and heading hierarchy
+- [x] Semantic markup, keyboard navigation and responsive layouts; manual accessibility review remains valuable
 
 ---
 

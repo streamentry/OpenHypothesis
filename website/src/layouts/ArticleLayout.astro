@@ -1,0 +1,58 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { articleData, formatDate, recordPath, sourcePath, type ResearchRecord } from '../lib/content';
+import { isReviewed, repositoryUrl, withBase } from '../../lib/site.mjs';
+import { resolveRepositoryLink } from '../../lib/markdown.mjs';
+import path from 'node:path';
+interface Props { record: ResearchRecord; }
+const { record } = Astro.props;
+const hypothesis = record.collection === 'hypotheses';
+const label = hypothesis ? 'Hypotheses' : 'Literature maps';
+const infeasible = hypothesis && record.data.analysisStatus === 'infeasible';
+const analysis = hypothesis ? resolveRepositoryLink(record.data.analysis, sourcePath(record)) : null;
+const feasibility = record.collection === 'hypotheses' && record.data.analysisStatus === 'infeasible'
+  ? resolveRepositoryLink(path.posix.join(path.posix.dirname(record.data.analysis), 'feasibility.md'), sourcePath(record))
+  : null;
+---
+<BaseLayout title={record.data.title} description={record.data.description} path={recordPath(record)} type="article" noindex={!isReviewed(record.data.status)} structuredData={articleData(record)}>
+  <div class="shell article-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={withBase(record.collection + '/')}>{label}</a><span aria-hidden="true">/</span><span>{record.data.id}</span>
+    </nav>
+    <article>
+      <header class="article-header">
+        <div class="record-topline"><span class="eyebrow">{record.data.id}</span><span class="badge">{record.data.status}</span></div>
+        <h1>{record.data.title}</h1>
+        <p class="lede">{record.data.description}</p>
+        <dl class="article-metadata">
+          <div><dt>First recorded</dt><dd><time datetime={record.data.date}>{formatDate(record.data.date)}</time></dd></div>
+          <div><dt>Updated</dt><dd><time datetime={record.data.updated}>{formatDate(record.data.updated)}</time></dd></div>
+          {hypothesis && <div><dt>Confidence</dt><dd>{record.data.confidence}</dd></div>}
+          {hypothesis && <div><dt>Analysis status</dt><dd>{record.data.analysisStatus.replaceAll('-', ' ')}</dd></div>}
+        </dl>
+      </header>
+      {infeasible && <aside class="notice notice-warning" aria-label="Analysis eligibility">
+        <h2>Analysis stopped at the feasibility check</h2>
+        <p>The proposed dataset does not meet the declared eligibility criteria. This is an inconclusive research record, with no support or refutation of the biological prediction.</p>
+        <a href={feasibility}>Read the sample audit and stop decision <span aria-hidden="true">↗</span></a>
+      </aside>}
+      {record.data.status === 'draft' && <p class="draft-note"><strong>Working draft.</strong> This record has not received independent human domain review. Editorial status and biological validation are separate.</p>}
+      <div class="article-grid">
+        <div class="prose"><slot /></div>
+        <aside class="article-aside" aria-label="Record context">
+          <h2>Trace this record</h2>
+          <a href={repositoryUrl(sourcePath(record))}>Canonical source on GitHub <span aria-hidden="true">↗</span></a>
+          {analysis && <a href={analysis}>Versioned analysis plan <span aria-hidden="true">↗</span></a>}
+          <a href={withBase('methodology/')}>Evidence & review standards</a>
+          <h2>Topics</h2>
+          <ul class="tag-list">{record.data.tags.map(tag => <li>{tag}</li>)}</ul>
+          {hypothesis && <>
+            <h2>Ways this could be wrong</h2>
+            <ul class="small-list">{record.data.falsification.map(item => <li>{item}</li>)}</ul>
+            <p class="small">These criteria apply only when the design permits valid inference.</p>
+          </>}
+        </aside>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

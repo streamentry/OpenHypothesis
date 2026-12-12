@@ -6,6 +6,7 @@
   "date": "YYYY-MM-DD",
   "updated": "YYYY-MM-DD",
   "status": "draft",
+  "analysisStatus": "not-started",
   "confidence": "low",
   "kind": "novel-candidate",
   "tags": ["topic"],
