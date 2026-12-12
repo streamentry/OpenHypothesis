@@ -1,0 +1,85 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articleData, formatDate, recordPath, sourcePath } from '../../lib/content';
+import { absoluteUrl, isReviewed, repositoryUrl, withBase } from '../../../lib/site.mjs';
+import { analysisReports, getAnalysisReport, readAnalysisCases, reportFigures } from '../../../lib/analysis-reports.mjs';
+import { resolveRepositoryLink } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  return (await getCollection('analyses')).map(record => ({ params: { slug: record.id }, props: { record } }));
+}
+interface Props { record: CollectionEntry<'analyses'>; }
+const { record } = Astro.props;
+const { Content, headings } = await render(record);
+const report = getAnalysisReport(record.id);
+const cases = readAnalysisCases(record.id);
+const relatedReports = analysisReports.filter(item => item.slug !== record.id);
+const hypothesis = resolveRepositoryLink('/' + report.hypothesisPath, sourcePath(record));
+const number = new Intl.NumberFormat('en');
+---
+<BaseLayout title={record.data.title} description={record.data.description} path={recordPath(record)} type="article" noindex={!isReviewed(record.data.status)} structuredData={articleData(record)}>
+  <div class="shell article-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={withBase('analyses/')}>Executed analyses</a><span aria-hidden="true">/</span><span>{report.hypothesis}</span></nav>
+    <article data-analysis-report={record.id}>
+      <header class="article-header">
+        <div class="record-topline"><span class="eyebrow">{report.hypothesis} · {record.data.roleLabel}</span><span class="badge">{record.data.status}</span></div>
+        <h1>{record.data.title}</h1>
+        <p class="lede">{record.data.description}</p>
+        <dl class="article-metadata">
+          <div><dt>Recorded</dt><dd><time datetime={record.data.date}>{formatDate(record.data.date)}</time></dd></div>
+          <div><dt>Updated</dt><dd><time datetime={record.data.updated}>{formatDate(record.data.updated)}</time></dd></div>
+          <div><dt>{record.data.evidenceRole === 'association_assessment' ? 'Overall assessment' : 'Recorded outcome'}</dt><dd>{record.data.analysisOutcome.replaceAll('_', ' ')}</dd></div>
+          <div><dt>Question</dt><dd><a href={hypothesis}>{report.hypothesis}</a></dd></div>
+        </dl>
+      </header>
+      <p class="draft-note" data-evidence-boundary={record.data.evidenceRole}><strong>Working draft.</strong> No human domain review is recorded. {record.data.scopeNote}</p>
+      <section class="analysis-overview" aria-labelledby="individual-outcomes">
+        <h2 id="individual-outcomes">{cases.length > 1 ? 'Individual outcomes' : 'Recorded result'}</h2>
+        <div class="analysis-outcomes">
+          {cases.map(item => <article class="analysis-case" data-analysis-case={item.id} data-outcome={item.outcome} data-evidence-role={item.role}>
+            <p class="eyebrow">{item.dataset} · {'cellCount' in item ? `${number.format(item.cellCount)} matrix cells` : `${item.sampleCount} animals`}</p>
+            <h3>{item.label}</h3>
+            <p class="badge badge-warning">{item.outcomeLabel}</p>
+            {'confirmatoryEvidence' in item && item.confirmatoryEvidence === false && <p class="small" data-case-limit="exploratory">Exploratory after prior outcome access. The parent analysis is preserved.</p>}
+            {'measurementProvisional' in item && item.measurementProvisional && <p class="small" data-case-limit="measurement-provisional">Measurement provisional. Export normalization and independent raw-count replication remain unresolved.</p>}
+            {item.role === 'original-primary' && <p class="small">The normalization gate failed. No original primary age coefficient was estimated.</p>}
+            {'primaryAgeCoefficient' in item && <p class="small" data-primary-estimate={item.primaryAgeCoefficient.estimate} data-interval-lower={item.primaryAgeCoefficient.interval_lower} data-interval-upper={item.primaryAgeCoefficient.interval_upper}>
+              Age coefficient: {item.primaryAgeCoefficient.estimate.toFixed(6)} log2 units per 12 months; HC3 95% interval [{item.primaryAgeCoefficient.interval_lower.toFixed(6)}, {item.primaryAgeCoefficient.interval_upper.toFixed(6)}].
+              {' '}{item.sensitivityIntervalsIncludingZero.length} of {item.sensitivityFits} sensitivity intervals include zero.
+            </p>}
+            {'comparisons' in item && <>
+              <p class="small">{number.format(item.geneRows)} genes × {item.sampleColumns} sample columns. These comparisons are not biological effect estimates.</p>
+              <ul class="comparison-summary">{item.comparisons.map(comparison => <li data-comparison={comparison.mapping} data-every-cell-passes={String(comparison.everyCellPasses)} data-cells-outside-tolerance={comparison.cellsOutsideTolerance}>
+                <strong>{comparison.mapping === 'identity' ? 'Direct identity' : 'log2(1 + GEO)'}</strong>: {comparison.everyCellPasses ? 'every cell passes' : 'fails'}; {number.format(comparison.cellsOutsideTolerance)} cells outside tolerance.
+              </li>)}</ul>
+            </>}
+            <a href={repositoryUrl(item.source)}>Recorded output <span aria-hidden="true">↗</span></a>
+          </article>)}
+        </div>
+      </section>
+      <section class="related-reports" aria-labelledby="related-reports">
+        <h2 id="related-reports">Read the connected reports</h2>
+        <p class="small">Each report answers a different question. Later diagnostics do not replace the original assessment or add an independent cohort.</p>
+        <ul>{relatedReports.map(item => <li><a href={withBase(`analyses/${item.slug}/`)}>{item.title}</a><span class="small">{item.roleLabel}</span></li>)}</ul>
+      </section>
+      <details class="report-contents">
+        <summary>Jump to a report section</summary>
+        <nav aria-label="Report sections"><ul>{headings.filter(heading => heading.depth === 2).map(heading => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul></nav>
+      </details>
+      <div class="article-grid">
+        <div class="prose" data-canonical-report={report.sourcePath}><Content /></div>
+        <aside class="article-aside" aria-label="Report provenance">
+          <h2>Trace this analysis</h2>
+          <a href={repositoryUrl(sourcePath(record))}>Canonical report on GitHub <span aria-hidden="true">↗</span></a>
+          <a href={hypothesis}>Hypothesis and falsifiers</a>
+          {report.artifacts.map(item => <a href={repositoryUrl(item.path)}>{item.label} <span aria-hidden="true">↗</span></a>)}
+          <a href={repositoryUrl('tools/README.md')}>Reproduction commands <span aria-hidden="true">↗</span></a>
+          <a href={absoluteUrl('analyses.json')}>Analysis index (JSON)</a>
+          {reportFigures(record.id).length > 0 && <><h2>Reading the figures</h2>
+          <p class="small">Open each original figure at full size. Estimates, uncertainty and interpretation limits remain available as text and linked numerical tables.</p></>}
+          <h2>Topics</h2><ul class="tag-list">{record.data.tags.map(tag => <li>{tag}</li>)}</ul>
+        </aside>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

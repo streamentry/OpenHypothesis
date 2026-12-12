@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "audit_id": "2026-12-12-gse291420-measurement-provenance",
+  "related_hypothesis": "OH-0002",
+  "date": "2026-12-12",
+  "status": "draft_source_audit_before_numerical_equivalence_execution",
+  "post_outcome": true,
+  "decision": "Exact export semantics unresolved; complete sample/gene identifier match to documented Table S1 supports a separately public-frozen full-matrix equivalence audit.",
+  "publication": {
+    "doi": "10.1111/acel.70357",
+    "pmid": "41508419",
+    "pmcid": "PMC12783705",
+    "table_s1_caption_access": "Primary publisher full article and indexed PMC article; caption binds ACEL-25-e70357-s002.xlsx to Table S1 and describes DESeq2-normalized logarithmically transformed abundance; log base/pseudocount unspecified",
+    "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1111/acel.70357",
+    "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783705/"
+  },
+  "sources": [
+    {
+      "filename": "GSE291420-series.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291420&targ=self&form=text&view=brief",
+      "bytes": 12303,
+      "sha256": "1745790d30bb54d3e9f9118e2056c84f3c20ac83d2ca1cb529cba035a833b86c",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "GSM8835121.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8835121&targ=self&form=text&view=brief",
+      "bytes": 3054,
+      "sha256": "13ef70c8960ca4792fdda6e8ccec697f619d50619b8bd92670331c8fad05fa32",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "article.xml",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC12783705/unicode",
+      "bytes": 160498,
+      "sha256": "7e259a4adbdc183849197c3f135b8ab2bfe2b34ffc05f2b78a26f66b7691a174",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "ncbi-counts-download.html",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE291420&type=rnaseq_counts",
+      "bytes": 8347,
+      "sha256": "31d2b678a04641551d2b3a6fe70d670a83e2cb4354058c4ef65e9c4a8439660f",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "ncbi-counts-filter.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=GSE291420%5BACCN%5D+AND+%22rnaseq+counts%22%5BFilter%5D&retmode=json",
+      "bytes": 384,
+      "sha256": "93615b642c7c356d2c18461d1c0066b5dbabb117ec2023a03cd4efadd42fc2a7",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "ncbi-accession-filter.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=GSE291420%5BACCN%5D&retmode=json",
+      "bytes": 514,
+      "sha256": "463524351e314b87ceb93b2ff273a7a778269abaedd8b85fab48f90630779698",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "biostudies.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC12783705",
+      "bytes": 7818,
+      "sha256": "1f3ecf66d05c6ec748111410206d56ba27a380718c3554a1bfd1d8f41c876052",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "biostudies-info.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC12783705/info",
+      "bytes": 728,
+      "sha256": "cbd7b96f5e41d79f01d0124da804386242efdb728e0fb70ff5a90685542b672c",
+      "accessed": "2026-12-12",
+      "access_depth": "Primary metadata or article methods; no new expression values examined"
+    },
+    {
+      "filename": "ACEL-25-e70357-s002.xlsx",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/705/S-EPMC12783705/Files/ACEL-25-e70357-s002.xlsx",
+      "bytes": 143297541,
+      "sha256": "972f28d197282fb21f32090686433f808019dcb372139fae4752331d9ff4f507",
+      "accessed": "2026-12-12",
+      "access_depth": "Downloaded complete binary; ZIP/workbook metadata, shared text dictionary, first-row headers, and liver gene identifiers only; expression payloads not converted, extracted, displayed, or compared"
+    },
+    {
+      "filename": "GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "bytes": 6336587,
+      "sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+      "accessed": "2026-12-12",
+      "access_depth": "Re-downloaded existing frozen matrix; checksum, sample header and gene identifiers only in this audit; prior published target values separately inspected for fractionality"
+    },
+    {
+      "filename": "Cross_Organ_Correlations.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/Cross_Organ_Correlations.Rmd",
+      "bytes": 8030,
+      "sha256": "6f41d5cc0fe3189318711b89d401dc748c12924e0aace4d609f741a63b35505e",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    },
+    {
+      "filename": "HeatMaps_MfuzzClusters.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/HeatMaps_MfuzzClusters.Rmd",
+      "bytes": 4373,
+      "sha256": "a6aab0c74a488a101268a04c970093e2f058caac0820b5808917f3f0f251adc7",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    },
+    {
+      "filename": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    },
+    {
+      "filename": "LMM_Organ_Specific_Signal.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/LMM_Organ_Specific_Signal.Rmd",
+      "bytes": 4077,
+      "sha256": "209ddce629f7be634814844edda20e3b77b9383f371a35aee708782bd0afff9b",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    },
+    {
+      "filename": "README.md",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/README.md",
+      "bytes": 312,
+      "sha256": "9eea4dfaa877eec58352ee9b20443e0cdf2f05be35a2f4e39e5c09c4e0d36e8c",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    },
+    {
+      "filename": "Senescene_Markers_Accross_Organs.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/Senescene_Markers_Accross_Organs.Rmd",
+      "bytes": 2526,
+      "sha256": "20ee8a973e22dee36f93d4ea6c6026e61a10d19cb3d72f6bfdadbf71d0c2c9f0",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    },
+    {
+      "filename": "UpSetplot_Chordplot.Rmd",
+      "url": "https://raw.githubusercontent.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/2c8fb7af4122ace525f3b4749ebebc0292e3ecd0/UpSetplot_Chordplot.Rmd",
+      "bytes": 2363,
+      "sha256": "8f0e235f0fa4c7e8836b18edc36247ca9177e304c4d520594d9cd36a7804ca2f",
+      "accessed": "2026-12-12",
+      "access_depth": "Unexecuted source text, README or license; complete public repository history inspected"
+    }
+  ],
+  "author_code": {
+    "repository": "https://github.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome",
+    "head_commit": "2c8fb7af4122ace525f3b4749ebebc0292e3ecd0",
+    "public_branches_inspected": [
+      "main"
+    ],
+    "commits_inspected": [
+      "2c8fb7af4122ace525f3b4749ebebc0292e3ecd0",
+      "f906efda592d942c4afb1806c3cf3d7247b469f2",
+      "7ea86d7f6f34804d388e9d2d649cbb4c605bbab9"
+    ],
+    "tracked_files": 7,
+    "analysis_notebooks": 5,
+    "code_executed": false,
+    "count_or_normalization_export_producer_found": false,
+    "bounded_conclusion": "No producer found in this repository and its three public commits; not proof no author producer exists elsewhere",
+    "log2p1_evidence": "HeatMaps_MfuzzClusters.Rmd applies log2(input + 1) to an already processed DEG-expression table; not proof of Table S1/GEO export semantics"
+  },
+  "existing_values_inspection": {
+    "file": "research/analyses/OH-0002/replication/sample-derived.csv",
+    "sha256": "5a1e0090d6a04e63cd4303bc3dbccfc2c72587aea6601addbc13c096293eb8e3",
+    "purpose": "Fractionality check of already published values only",
+    "by_gene": {
+      "Cd38": {
+        "examined": 45,
+        "noninteger": 45
+      },
+      "Adgre1": {
+        "examined": 45,
+        "noninteger": 45
+      },
+      "Csf1r": {
+        "examined": 45,
+        "noninteger": 45
+      }
+    },
+    "interpretation": "Inconsistent with unchanged unweighted integer read assignments; insufficient to identify actual normalization"
+  },
+  "ncbi_generated_counts": {
+    "download_listing_has_generated_counts_section": false,
+    "filtered_index_count": 0,
+    "accession_only_positive_control_count": 272,
+    "raw_reads_processed": false,
+    "verdict": "No NCBI-generated count representation found by the accession-specific listing and filtered index at access; not global proof of absence"
+  },
+  "identifier_audit": {
+    "workbook_file": "ACEL-25-e70357-s002.xlsx",
+    "workbook_bytes": 143297541,
+    "workbook_sha256": "972f28d197282fb21f32090686433f808019dcb372139fae4752331d9ff4f507",
+    "workbook_sheets": [
+      "Liver",
+      "Kidney",
+      "Spleen",
+      "Lung",
+      "Skeletal_Muscle",
+      "Heart",
+      "Brain",
+      "Testis"
+    ],
+    "liver_sheet": "Liver",
+    "liver_sheet_path": "xl/worksheets/sheet1.xml",
+    "declared_range": "A1:AT51811",
+    "identifier_header": "Gene Symbol",
+    "sample_columns": 45,
+    "unique_sample_columns": 45,
+    "sample_names_and_order_match_frozen_map": true,
+    "gene_rows": 51810,
+    "unique_gene_symbols": 51810,
+    "empty_symbols": 0,
+    "duplicate_symbols_count": 0,
+    "target_symbol_occurrences": {
+      "Cd38": 1,
+      "Adgre1": 1,
+      "Csf1r": 1
+    },
+    "gene_names_and_order_match_geo": true,
+    "identifier_sequence_sha256": "a70c46c2af0768a87a08f151227e57195ab88d6a33a13d3236fad2f60dfb8cd1",
+    "identifier_hash_definition": "UTF-8 gene symbols joined by newline, one final newline",
+    "sample_map_file": "research/analyses/OH-0002/replication/samples.csv",
+    "sample_map_sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6"
+  },
+  "access_boundaries": {
+    "entire_workbook_downloaded": true,
+    "liver_sheet_xml_streamed_for_identifiers": true,
+    "table_s1_expression_values_converted": false,
+    "table_s1_expression_values_displayed": false,
+    "table_s1_expression_values_extracted_or_compared": false,
+    "new_age_models_fitted": false,
+    "ratio_outcomes_computed": false,
+    "existing_results_modified": false,
+    "authors_contacted": false
+  },
+  "next_audit": {
+    "plan": "research/analyses/OH-0002/measurement-audit/plan.md",
+    "protocol": "research/analyses/OH-0002/measurement-audit/protocol.json",
+    "requires_public_freeze_before_numeric_comparison": true,
+    "full_cell_count": 2331450,
+    "candidate_mappings": [
+      "S1 = log2(1 + GEO)",
+      "S1 = GEO"
+    ],
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-12,
+    "every_cell_must_pass": true,
+    "no_fitted_transformation_parameters": true,
+    "status": "not_executed"
+  },
+  "failed_or_limited_access": [
+    {
+      "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Facel.70357&file=acel70357-sup-0006-TableS1.xlsx",
+      "result": "HEAD and range GET returned HTTP403; file recovered from official BioStudies archive instead"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783705/",
+      "result": "Direct page open returned browser challenge; indexed primary article supplied Table S1 filename-caption binding"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291420",
+      "result": "HTML retrieval returned challenge content; valid SOFT and download-listing endpoints used instead"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12783705/fullTextXML",
+      "result": "Current retrieval HTTP503/timeout; prior audit had retrieved full JATS, this audit retrieved primary NCBI BioC instead"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC12783705",
+      "result": "HTTP404"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1233337&result=read_run&format=tsv",
+      "result": "Study run-metadata query with selected fields timed out; no absence inference made"
+    }
+  ],
+  "limitations": [
+    "No numerical Table S1/GEO equivalence result yet",
+    "Caption and downstream log2(x+1) code do not prove the exact export operation",
+    "No original integer count matrix, exact normalization parameters or producer code verified",
+    "No new biological independence from another representation of these same animals",
+    "No verified cage or sample-level batch mapping added"
+  ],
+  "licensing": {
+    "source_data_redistributed": false,
+    "source_file_license_asserted": false,
+    "raw_cache_ignored": true
+  },
+  "ai_assistance": {
+    "model_identity": "ChatGPT GPT-6 Astra Pro, as identified by this environment",
+    "human_domain_review_recorded": false,
+    "same_model_roles_are_independent_reviewers": false
+  }
+}

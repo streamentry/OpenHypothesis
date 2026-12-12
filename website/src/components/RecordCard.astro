@@ -8,20 +8,20 @@ const { record, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const hypothesis = record.collection === 'hypotheses';
 const infeasible = hypothesis && record.data.analysisStatus === 'infeasible';
-const outcome = hypothesis ? record.data.analysisOutcome?.replaceAll('-', ' ') : null;
+const outcome = record.collection !== 'literature' ? record.data.analysisOutcome?.replaceAll('-', ' ').replaceAll('_', ' ') : null;
 ---
 <article class="record-card">
   <div class="record-topline">
     <span class="record-id">{record.data.id}</span>
-    <span class="badge">{record.data.status}</span>
+    <span class:list={['badge', { 'badge-warning': record.data.status === 'draft' }]}>{record.data.status === 'draft' && <Icon name="alert" size={12} />} {record.data.status}</span>
     {infeasible && <span class="badge badge-warning"><Icon name="alert" size={12} /> Infeasible</span>}
-    {outcome && <span class="badge"><Icon name="scale" size={12} /> {outcome}</span>}
+    {outcome && <span class="badge"><Icon name="scale" size={12} /> {record.collection === 'analyses' ? 'Recorded outcome' : 'Result'}: {outcome}</span>}
   </div>
   <Heading><a href={withBase(recordPath(record))}>{record.data.title}</a></Heading>
   <p>{record.data.description}</p>
   {infeasible && <p class="record-caveat"><Icon name="alert" size={14} /> Dataset failed eligibility checks — no biological conclusion.</p>}
   <div class="record-bottomline">
-    <span class="meta-chip"><Icon name={hypothesis ? 'flask' : 'book'} size={13} /> {hypothesis ? 'Hypothesis' : 'Literature map'}</span>
+    <span class="meta-chip"><Icon name={hypothesis ? 'flask' : record.collection === 'analyses' ? 'scale' : 'book'} size={13} /> {hypothesis ? 'Hypothesis' : record.collection === 'analyses' ? record.data.roleLabel : 'Literature map'}</span>
     <span class="meta-chip"><Icon name="clock" size={13} /> <time datetime={record.data.updated}>{formatDate(record.data.updated)}</time></span>
   </div>
 </article>

@@ -1,15 +1,18 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { absoluteUrl, repositoryUrl } from '../../lib/site.mjs';
+import { getAnalysisReport } from '../../lib/analysis-reports.mjs';
 
 export type Hypothesis = CollectionEntry<'hypotheses'>;
 export type Literature = CollectionEntry<'literature'>;
-export type ResearchRecord = Hypothesis | Literature;
+export type Analysis = CollectionEntry<'analyses'>;
+export type ResearchRecord = Hypothesis | Literature | Analysis;
 
 export function recordPath(record: ResearchRecord): string {
   return `${record.collection}/${record.id}/`;
 }
 
 export function sourcePath(record: ResearchRecord): string {
+  if (record.collection === 'analyses') return getAnalysisReport(record.id).sourcePath;
   return `research/${record.collection}/${record.id}.md`;
 }
 
@@ -18,8 +21,8 @@ export function formatDate(value: string): string {
 }
 
 export async function allResearch(): Promise<ResearchRecord[]> {
-  const [hypotheses, literature] = await Promise.all([getCollection('hypotheses'), getCollection('literature')]);
-  return [...hypotheses, ...literature].sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.data.id.localeCompare(b.data.id));
+  const [hypotheses, literature, analyses] = await Promise.all([getCollection('hypotheses'), getCollection('literature'), getCollection('analyses')]);
+  return [...hypotheses, ...literature, ...analyses].sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.data.id.localeCompare(b.data.id));
 }
 
 export function articleData(record: ResearchRecord) {

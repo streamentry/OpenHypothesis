@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repositoryUrl, siteConfig, withBase } from './site.mjs';
+import { analysisReports, analysisFigures } from './analysis-reports.mjs';
 
 export const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -15,6 +16,10 @@ export function resolveRepositoryLink(href, sourceRepoPath, config = siteConfig)
   if (relative === '..' || relative.startsWith('../') || path.posix.isAbsolute(relative)) throw new Error(`Markdown link escapes repository: ${href}`);
   const article = relative.match(/^research\/(hypotheses|literature)\/(.+)\.md$/);
   if (article) return withBase(`${article[1]}/${article[2]}/`, config) + suffix;
+  const report = analysisReports.find(item => item.sourcePath === relative);
+  if (report) return withBase(`analyses/${report.slug}/`, config) + suffix;
+  const figure = analysisFigures.find(item => item.source === relative);
+  if (figure) return withBase(figure.route, config) + suffix;
   if (relative === 'docs/methodology.md') return withBase('methodology/', config) + suffix;
   return repositoryUrl(relative) + suffix;
 }
@@ -38,9 +43,13 @@ export function remarkResearchLinks() {
     if (firstHeading >= 0) tree.children.splice(firstHeading, 1);
     const source = file.path && path.resolve(file.path);
     function visit(node) {
-      if (['link', 'definition'].includes(node.type) && typeof node.url === 'string') {
+      if (['link', 'definition', 'image'].includes(node.type) && typeof node.url === 'string') {
         if (!source && !/^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(node.url)) throw new Error('Markdown source path missing for a relative link.');
         node.url = resolveSourceLink(node.url, source);
+        if (node.type === 'image') {
+          const figure = analysisFigures.find(item => withBase(item.route) === node.url);
+          if (figure) node.data = { ...node.data, hProperties: { ...node.data?.hProperties, width: figure.width, height: figure.height, loading: 'lazy', decoding: 'async' } };
+        }
       }
       for (const child of node.children ?? []) visit(child);
     }
@@ -55,6 +64,33 @@ export function rehypeAccessibleTables() {
       node.children = node.children.map(child => {
         if (child.type === 'element' && child.tagName === 'table') {
           return { type: 'element', tagName: 'div', properties: { className: ['table-wrap'], tabIndex: 0, role: 'region', ariaLabel: 'Scrollable research table' }, children: [child] };
+        }
+        visit(child);
+        return child;
+      });
+    }
+    visit(tree);
+  };
+}
+
+/** Keep the original PNG intact and make its detailed labels available at full size. */
+export function rehypeResearchFigures() {
+  const routes = new Set(analysisFigures.map(item => withBase(item.route)));
+  return tree => {
+    function visit(node) {
+      if (!node.children) return;
+      node.children = node.children.map(child => {
+        if (child.type === 'element' && child.tagName === 'p' && child.children.length === 1) {
+          const image = child.children[0];
+          if (image.type === 'element' && image.tagName === 'img' && routes.has(image.properties?.src)) {
+            return { type: 'element', tagName: 'figure', properties: { className: ['research-figure'] }, children: [
+              { type: 'element', tagName: 'a', properties: { href: image.properties.src, ariaLabel: `Open full-size figure: ${image.properties.alt}` }, children: [image] },
+              { type: 'element', tagName: 'figcaption', properties: {}, children: [
+                { type: 'element', tagName: 'a', properties: { href: image.properties.src }, children: [{ type: 'text', value: 'Open full-size figure' }] },
+                { type: 'text', value: ' · Original figure, CC BY 4.0. Numerical outputs are linked in the report.' },
+              ] },
+            ] };
+          }
         }
         visit(child);
         return child;

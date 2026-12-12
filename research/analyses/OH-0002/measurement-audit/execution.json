@@ -1,0 +1,53 @@
+{
+  "started_at_utc": "2026-12-12T12:59:48.352099+00:00",
+  "completed_at_utc": "2026-12-12T13:00:04.969409+00:00",
+  "command": [
+    "python3",
+    "tools/gse291420_measurement_audit.py",
+    "--freeze-commit",
+    "3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "input_paths": {
+    "geo": "/workspace/scratch/e179459173c4/OpenHypothesis/data/raw/gse291420-provenance/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+    "table_s1": "/workspace/scratch/e179459173c4/OpenHypothesis/data/raw/gse291420-provenance/ACEL-25-e70357-s002.xlsx"
+  },
+  "provenance": {
+    "public_freeze_commit": "3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4",
+    "public_visibility_attested_by_caller": true,
+    "plan_sha256": "17d6dc4a35e719014a623baafcfbe06b8c949066009823cbf480edd0c4ec3ebd",
+    "protocol_sha256": "d60bb13147137ee2e316e569d67ce2e31e4a114ce48f0a7f7c03b7d02bd3e8b0",
+    "sample_map_sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+    "engine_sha256": "aca65eb7719236a1dfe664faa4bf7be29f81d99de72e48f7e49ed7d016ff07cc",
+    "python": "3.12.16",
+    "arithmetic": "IEEE-754 binary64",
+    "sources": {
+      "geo": {
+        "filename": "GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+        "bytes": 6336587,
+        "sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909"
+      },
+      "table_s1": {
+        "filename": "ACEL-25-e70357-s002.xlsx",
+        "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/705/S-EPMC12783705/Files/ACEL-25-e70357-s002.xlsx",
+        "bytes": 143297541,
+        "sha256": "972f28d197282fb21f32090686433f808019dcb372139fae4752331d9ff4f507"
+      }
+    }
+  },
+  "decision": "equivalent_identity_caption_conflict",
+  "output_hashes": {
+    "results.json": {
+      "bytes": 2816,
+      "sha256": "1471477000692b499d8a96cf2e862c91b1d8b9d1fc9e3676bc5bbbee80d6cc94"
+    },
+    "per-column.csv": {
+      "bytes": 5539,
+      "sha256": "8884f6fa2797bed484ce1dadc9e45d884a2a8cdd364d69b2b39d136a23611d7f"
+    }
+  },
+  "raw_expression_redistributed": false,
+  "earlier_numerical_records_modified": false
+}

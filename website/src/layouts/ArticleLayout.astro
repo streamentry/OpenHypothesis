@@ -42,7 +42,7 @@ const feasibility = record.collection === 'hypotheses' && record.data.analysisSt
       {result && <aside class="notice" aria-label="Completed computational analysis">
         <h2>Computational result: {outcome}</h2>
         <p>The computational work recorded here has been executed. The report separates protocol stops, exploratory analyses and individual study outcomes. These results do not establish a biological mechanism.</p>
-        <a href={result}>Read the results, figures and reproduction record <span aria-hidden="true">↗</span></a>
+        <a href={result}>Read the results, figures and reproduction record <span aria-hidden="true">→</span></a>
       </aside>}
       {record.data.status === 'draft' && <p class="draft-note"><strong>Working draft.</strong> This record has not received independent human domain review. Editorial status and biological validation are separate.</p>}
       <div class="article-grid">
@@ -51,7 +51,7 @@ const feasibility = record.collection === 'hypotheses' && record.data.analysisSt
           <h2>Trace this record</h2>
           <a href={repositoryUrl(sourcePath(record))}>Canonical source on GitHub <span aria-hidden="true">↗</span></a>
           {analysis && <a href={analysis}>Versioned analysis plan <span aria-hidden="true">↗</span></a>}
-          {result && <a href={result}>Full computational result <span aria-hidden="true">↗</span></a>}
+          {result && <a href={result}>Full computational result <span aria-hidden="true">→</span></a>}
           <a href={withBase('methodology/')}>Evidence & review standards</a>
           <h2>Topics</h2>
           <ul class="tag-list">{record.data.tags.map(tag => <li>{tag}</li>)}</ul>

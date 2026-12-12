@@ -17,6 +17,8 @@
 - [x] Execute the separately scoped OH-0002 bulk-RNA path under the project owner's instruction to continue; retain OH-0001's criteria and stop decision.
 - [x] Preserve the **35-sample original normalization failure**, the separately frozen **33-sample post-QC exploratory inconclusive result**, and the **45-sample measurement-provisional contrary result** as distinct records in the [OH-0002 report](../research/analyses/OH-0002/report.md).
 - [x] Record public freezes, source checksums, complete outputs, a separate AI numerical audit and offline verification; provide `npm run reproduce:bulk` to acquire inputs and verify all three without overwriting parent execution records.
+- [x] Execute a separately frozen [relative-expression diagnostic](../research/analyses/OH-0002/normalization-robustness/report.md) on the same 45 animals. Retain its post-outcome role, negative primary contrast, 48 negative sensitivity slopes, and two sensitivity intervals that include zero. Separately verify all 49 fits without importing the project fitting engine.
+- [x] Execute a complete [Table S1 / GEO representation audit](../research/analyses/OH-0002/measurement-audit/report.md): direct identity passes all 2,331,450 cells; the proposed log mapping fails. Preserve the caption conflict and original provisional measurement labels.
 - [ ] Resolve the independent cohort's exact normalization provenance or obtain compatible independent raw counts. Directional agreement or disagreement on supplied values does not close this gate.
 - [ ] Obtain human domain feedback and document whether it changes the estimand, interpretation or next experiment.
 
@@ -28,11 +30,14 @@ OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editoriall
 
 - [x] Build a minimal Astro website using canonical repository Markdown as the source of truth.
 - [x] Add hypothesis/literature indexes and detail pages, methodology, about, RSS, sitemap, canonical links, structured metadata and a JSON index.
+- [x] Render the three canonical analysis reports directly, with distinct evidence roles and original checksum-verified figures, without rewriting the original report or redistributing source matrices.
 - [x] Keep draft pages visibly labeled and excluded from search indexing; display the separate analysis outcome prominently.
 - [x] Add locked dependencies, automated builds and generated-page/link/configuration checks.
 - [x] Add a [GitHub prerelease workflow](releasing.md) gated on an explicit ready manifest, successful main CI and the exact current tested SHA, with no existing-tag or release overwrite.
 - [x] Add a [Pages deployment workflow](deployment.md) with separate build, permission and configuration gates.
 - [x] Publish and verify [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0) at `eb0f91b`, after [successful main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649) and [publisher completion](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672).
+- [x] Add a [main-only fresh-input reproduction workflow](reproduction.md), with checksum-pinned acquisition, all four analysis/diagnostic verifications, and compact integrity records.
+- [ ] Inspect an actual successful hosted fresh-input run and preserve its source/commit/artifact evidence beyond the temporary Actions artifact lifetime.
 - [ ] Configure Pages in repository settings and verify the actual public site, assets and research links. A build or GitHub release does not establish live hosting.
 
 ## Milestone 3 — scale only after feedback

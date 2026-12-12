@@ -110,6 +110,24 @@
   .small-list { padding-left: 1rem; font-size: .8rem; }
   .small-list li { margin-bottom: .7rem; }
   .small { font-size: .8rem; color: var(--muted); }
+  .analysis-overview { margin-block: 2rem; }
+  .analysis-overview > h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .analysis-outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .analysis-case { border: 1px solid var(--line); background: #fffefa; padding: 1.25rem; }
+  .analysis-case h3 { margin-block: .7rem; font-size: 1rem; line-height: 1.5; }
+  .analysis-case .badge { display: inline-block; }
+  .analysis-case .small { margin-block: .8rem; }
+  .analysis-case > a { font-size: .8rem; }
+  .comparison-summary { font-size: .85rem; line-height: 1.7; padding-left: 1.3rem; }
+  .related-reports { margin-block: 2rem; }
+  .related-reports h2 { font-size: 1.3rem; }
+  .related-reports ul { padding-left: 1.3rem; }
+  .related-reports li { margin-block: .75rem; }
+  .related-reports li .small { display: block; }
+  .report-contents { border-block: 1px solid var(--line); padding-block: 1rem; }
+  .report-contents summary { color: var(--green); cursor: pointer; font-size: .9rem; font-weight: 600; }
+  .report-contents ul { columns: 2; column-gap: 3rem; padding-left: 1.3rem; margin-block: 1rem .3rem; font-size: .85rem; }
+  .report-contents li { break-inside: avoid; margin-bottom: .5rem; }
 }
 @layer prose {
   .prose { min-width: 0; }
@@ -128,6 +146,9 @@
   .prose pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--line); }
   .prose pre code { background: none; padding: 0; }
   .prose blockquote { margin-inline: 0; padding: .5rem 1.3rem; border-left: 3px solid var(--green); }
+  .prose .research-figure { margin-inline: 0; }
+  .research-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: white; }
+  .research-figure figcaption { margin-top: .7rem; color: var(--muted); font-size: .78rem; }
 }
 @media (max-width: 900px) {
   .hero { gap: 2.5rem; padding-block: 4rem; }
@@ -156,4 +177,6 @@
   .article-header { margin-top: 2rem; }
   .article-metadata { gap: 1rem 1.5rem; }
   .notice { padding: 1.2rem; }
+  .analysis-outcomes { grid-template-columns: 1fr; }
+  .report-contents ul { columns: 1; }
 }

@@ -5,7 +5,8 @@ import { absoluteUrl, xmlEscape } from '../../lib/site.mjs';
 export const GET: APIRoute = async () => {
   const records = await allResearch();
   const items = records.map(record => {
-    const analysis = record.collection === 'hypotheses' ? ` Analysis status: ${record.data.analysisStatus}.${record.data.analysisOutcome ? ` Computational outcome: ${record.data.analysisOutcome.replaceAll('-', ' ')}.` : ''}` : '';
+    const analysis = record.collection === 'hypotheses' ? ` Analysis status: ${record.data.analysisStatus}.${record.data.analysisOutcome ? ` Computational outcome: ${record.data.analysisOutcome.replaceAll('-', ' ')}.` : ''}`
+      : record.collection === 'analyses' ? ` Recorded outcome: ${record.data.analysisOutcome.replaceAll('_', ' ')}. Evidence role: ${record.data.roleLabel}. ${record.data.scopeNote}` : '';
     const description = `${record.data.description} Editorial status: ${record.data.status}.${analysis} This record is not proof of biological validation.`;
     const url = xmlEscape(absoluteUrl(recordPath(record)));
     return `<item><title>${xmlEscape(`[${record.data.status}] ${record.data.title}`)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${new Date(`${record.data.updated}T00:00:00Z`).toUTCString()}</pubDate><description>${xmlEscape(description)}</description></item>`;
