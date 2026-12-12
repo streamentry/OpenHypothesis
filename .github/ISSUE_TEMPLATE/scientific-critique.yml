@@ -1,0 +1,39 @@
+name: Scientific Critique or Domain Feedback
+description: Challenge a hypothesis, estimand, normalization, literature citation, or interpretation
+labels: ["domain-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing OpenHypothesis. Concrete methodological critiques, rival mechanisms, and missing primary citations directly determine whether a record is revised, contradicted, or parked.
+  - type: input
+    id: record_id
+    attributes:
+      label: Hypothesis or Analysis ID
+      placeholder: "e.g., OH-0001 or OH-0002"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Critique Category
+      options:
+        - Estimand / statistical model
+        - Dataset provenance or normalization
+        - Biological mechanism / rival explanation
+        - Missing or misread primary literature
+        - Overclaiming or scope boundary
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Specific critique and evidence
+      description: Cite exact file paths, sections, DOIs/PMIDs, or accession fields where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: decision_impact
+    attributes:
+      label: Would this change what experiment or analysis you run next?
+      description: Optional — helps track whether findings actually shift research prioritization.

@@ -1,0 +1,35 @@
+name: Independent Reproduction Report
+description: Report an independent run of npm run reproduce:bulk, verify:bulk, or an external re-implementation
+labels: ["reproduction"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Record / Commit / Release Tag
+      placeholder: "e.g., OH-0002 @ v0.1.0 (eb0f91b)"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Python, and Node versions
+      placeholder: "e.g., Ubuntu 24.04, Python 3.12.7, Node 24.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Reproduction Outcome
+      options:
+        - Exact match within declared tolerances
+        - Partial match / minor discrepancy
+        - Failed to reproduce / checksum or numerical mismatch
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Commands run and observed output
+      description: Paste exact commands and summary output or maximum numerical discrepancy.
+    validations:
+      required: true
