@@ -1,16 +1,21 @@
-"""Transport and provenance gates; synthetic bytes do not test biological results."""
+"""Transport gates using the frozen verifier and its pinned numerical dependencies.
+
+Run with the numerical suite; synthetic bytes do not test biological results.
+"""
 
 import hashlib
 import io
 import json
 from pathlib import Path
 import ssl
+import sys
 import tempfile
 import unittest
 from unittest import mock
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import acquire_bulk_inputs as acquisition
 
 
