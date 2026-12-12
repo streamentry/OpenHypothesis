@@ -43,6 +43,8 @@ The test commands check software and research-record structure. They do not esta
 
 ### Versioned research releases
 
+**Published:** [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0), an experimental research prerelease at commit [`eb0f91b`](https://github.com/streamentry/OpenHypothesis/commit/eb0f91bf9b45605fee83a203913a65fc9c9589b5), after [successful main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649). The tag and [publisher run](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672) were verified; the scientific records remain drafts.
+
 The [release workflow](.github/workflows/release.yml) can publish an experimental GitHub prerelease after **Research checks** succeeds on the exact current `main` commit and a reviewed [release manifest](release-manifest.json) explicitly sets `ready: true`. It preserves existing tags/releases and appends source-SHA and CI provenance. Follow the [release guide](docs/releasing.md); workflow availability alone is not evidence that a release has been published.
 
 ### Research website
@@ -280,7 +282,7 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 1. Reproduce the three OH-0002 outcomes from a fresh full clone and review the [report](research/analyses/OH-0002/report.md), including the original failure and exploratory status.
 2. Obtain human domain review of the estimands, source handling and interpretation before promoting any scientific record from draft.
 3. Resolve GSE291420's supplied-value normalization provenance, or obtain a compatible independent raw-count cohort under a new frozen plan.
-4. Complete the reviewed release decision and verify the actual tag/release URL after successful main CI; configure and verify Pages separately if publishing the site.
+4. Configure Pages and verify the public site. The versioned GitHub research prerelease is published; its successful build does not establish live website hosting.
 5. Record outside reproduction, corrections and demonstrated research use in the [monthly log](research/notes/2026-12-research-log.md). Those outcomes, rather than more documents or passing tests, determine longer-term usefulness.
 
 ---

@@ -32,7 +32,7 @@ OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editoriall
 - [x] Add locked dependencies, automated builds and generated-page/link/configuration checks.
 - [x] Add a [GitHub prerelease workflow](releasing.md) gated on an explicit ready manifest, successful main CI and the exact current tested SHA, with no existing-tag or release overwrite.
 - [x] Add a [Pages deployment workflow](deployment.md) with separate build, permission and configuration gates.
-- [ ] Publish and verify an actual version tag/release; record its URL and successful run before claiming distribution is complete.
+- [x] Publish and verify [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0) at `eb0f91b`, after [successful main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649) and [publisher completion](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672).
 - [ ] Configure Pages in repository settings and verify the actual public site, assets and research links. A build or GitHub release does not establish live hosting.
 
 ## Milestone 3 — scale only after feedback

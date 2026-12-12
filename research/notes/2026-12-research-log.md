@@ -41,3 +41,11 @@ A separate AI software/methods reviewer reconstructed the executed models and ch
 A [versioned prerelease workflow](../../.github/workflows/release.yml) and [release guide](../../docs/releasing.md) are available. Publication requires an explicitly ready manifest, successful same-repository main-push CI and the exact current tested SHA. Existing tags/releases are preserved. This entry records capability, not an issued release or completed deployment.
 
 The [Pages workflow](../../.github/workflows/pages.yml) remains a separate deployment path requiring repository configuration and verification of the actual public site. A GitHub release, successful build, AI review or passing test suite does not establish a live site, human editorial approval, researcher adoption, citation impact or completion of the longer-term project mission.
+
+## Verified operational prerelease — 12 December 2026
+
+[PR #7](https://github.com/streamentry/OpenHypothesis/pull/7) merged the complete numerical package and report. A fresh full clone of its exact head reproduced all three analyses using the pinned input cache, with all freeze commits present and no tracked-file changes. The released Git tree matches that checked candidate.
+
+[Main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649) passed all four jobs at `eb0f91bf9b45605fee83a203913a65fc9c9589b5`. The [release workflow](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672) completed both jobs and published [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0); the tag was independently read and resolves to that exact commit. This is an experimental prerelease with both hypotheses still editorial drafts. Citation version/date were added only after publication; release readiness was reset to false for future work.
+
+The [Pages build and artifact upload](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287690) passed, while deployment was skipped. Repository metadata still reports Pages disabled. Live hosting, human domain review, resolved independent-matrix normalization and outside reproduction/adoption remain separate unmet evidence gates.

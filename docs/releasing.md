@@ -2,7 +2,7 @@
 
 The [Research prerelease workflow](../.github/workflows/release.yml) turns a reviewed release decision into a versioned GitHub distribution of the exact commit that passed CI. It publishes an **experimental prerelease**, retaining the scientific records' editorial status and measurement limits. A software/research package release is not human scientific review, biological confirmation or completion of the project's longer-term adoption and validation mission.
 
-The [release manifest](../release-manifest.json) records the explicit publication decision. The v0.1.0 candidate enables `ready: true` with checked-in result/limitation notes. Publication still requires successful checks of the exact current main commit; this document alone does not establish that a release exists. Subsequent work should reset readiness until a new version is prepared.
+The [release manifest](../release-manifest.json) records the explicit publication decision. [v0.1.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.1.0) was published at `eb0f91b` after [successful main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48965287649); the [publisher](https://github.com/streamentry/OpenHypothesis/actions/runs/48965322672) and exact tag target were verified. Readiness is reset to `false` for subsequent work. Prepare a new version explicitly before enabling it again; existing version tags remain immutable.
 
 ## Release procedure
 
