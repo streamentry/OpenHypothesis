@@ -12,6 +12,7 @@
 - [x] Implement and test point decomposition and conservative mouse-level uncertainty tools with explicit design gates.
 - [x] Verify primary-source overlap and corrections; label OH-0001 as a refinement/audit candidate.
 - [ ] Identify an eligible independent cohort, or write a separately dated question with a justified estimand. Do not lower OH-0001's criteria to obtain a result.
+  - Rounds 1–2 screen (2026-12-12): TMS has no in-atlas rescue; 6 external studies ineligible (including direct NCBI GEO SOFT audit of GSE280513: 2 vs 2 male mice), 1 unresolved without public GEO link (Lin 2024). Owner Decision Packet ready in [cohort screen](../research/analyses/OH-0001/cohort-screen.md).
 - [ ] Freeze a feasible protocol, implement raw-count extraction, execute and publish all outcomes and limitations, and solicit domain feedback.
 - [ ] Compare with an independent dataset where compatible.
 
