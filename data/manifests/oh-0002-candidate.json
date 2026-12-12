@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "hypothesis": "OH-0002",
+  "study": "Tabula Muris Senis: Bulk sequencing",
+  "series": "GSE132040",
+  "publication": "https://doi.org/10.1038/s41586-020-2499-y",
+  "publication_title": "Ageing hallmarks exhibit organ-specific temporal signatures",
+  "metadata_access_date": "2026-12-12",
+  "metadata_sources": [
+    {
+      "assay": "bulk RNA-seq",
+      "series": "GSE132040",
+      "filename": "GSE132040_MACA_Bulk_metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_MACA_Bulk_metadata.csv.gz",
+      "record_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132040",
+      "bytes": 17294,
+      "sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430",
+      "accessed": "2026-12-12",
+      "downloaded": true,
+      "expression_matrix_downloaded_at_metadata_freeze": false
+    }
+  ],
+  "supporting_metadata_snapshots": [
+    {
+      "filename": "GSE132040.txt",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132040&targ=self&form=text&view=full",
+      "bytes": 32182,
+      "sha256": "ae4af16ab41b6848795589032f12bf6d34c023d1f4d49bd8f99abdf2b595b2d6",
+      "accessed": "2026-12-12",
+      "note": "Series metadata only; identifies exact supplementary file URLs."
+    },
+    {
+      "filename": "GSM3835182.txt",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3835182&targ=self&form=text&view=full",
+      "bytes": 2787,
+      "sha256": "eace8079552b0db853e832df6127ff1b43c5cb61399b231f022670787af50ca0",
+      "accessed": "2026-12-12",
+      "note": "One representative MAT sample's processing metadata; not a liver donor record."
+    },
+    {
+      "filename": "paper-methods.xml",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC7757734/unicode",
+      "bytes": 107713,
+      "sha256": "8f6ae2766780eb0a629253f5d53e405d554a04425707b4b2294dd1ab71337304",
+      "accessed": "2026-12-12",
+      "note": "Full article XML was cached to inspect study design, methods and sample-count captions; no gene-level matrix was accessed."
+    }
+  ],
+  "expression_source_for_future_frozen_analysis": {
+    "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+    "declared_format": "Gzipped comma-separated raw gene-count table for all organs and ages, according to the GEO processing metadata",
+    "declared_count_method": "HTSeq 0.6.1p1; stranded=false; mode=intersection-nonempty",
+    "genome_as_stated_by_geo": "GRCm38 / mm10plus",
+    "matrix_orientation_and_identifiers_inspected_at_metadata_freeze": false,
+    "downloaded_at_metadata_freeze": false,
+    "sha256": null,
+    "note": "Record the exact bytes, SHA256 and header schema in a separate execution manifest after the analysis plan is frozen. Do not interpret null checksum as an integrity check."
+  },
+  "design_provenance": {
+    "primary_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7757734/",
+    "laboratory_protocol": "https://doi.org/10.17504/protocols.io.2uvgew6",
+    "laboratory_protocol_pdf": "https://www.protocols.io/view/smartseq2-for-htp-generation-of-bulk-rna-libraries-2uvgew6.pdf",
+    "independent_unit": "One liver source sample per animal, supported by the original cohort description and independent-animal figure captions; the metadata does not expose global donor IDs.",
+    "pairing_warning": "Numeric suffixes of organ source names conflict in age or sex across organs and must not be used as shared mouse IDs.",
+    "plate_warning": "Sample names contain 384Bulk_Plate1/2/3. The protocol uses 384-well library plates, but an explicit sample-name-to-preparation-batch map was not found. Use literal plate labels only as an incomplete technical covariate.",
+    "age_housing_confound": "Mice older than 18 months were housed at the VA facility from age 18 months; younger mice were housed there for less than two weeks. Supplier and VA diets differed. Exposure duration therefore covaries with later age.",
+    "littermate_information": "Not tracked, according to the original methods",
+    "original_qc": "Original paper censored samples with fewer than four million uniquely mapped reads. The metadata has no mapped-read totals. Assigned-gene-count sums are a different measure."
+  },
+  "licensing": {
+    "policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "download_policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/download.html",
+    "geo_policy": "NCBI imposes no restriction on use or distribution of GEO data, while recognizing that submitters may assert intellectual-property rights.",
+    "specific_file_license": "No separate license is asserted for this file; do not transfer a license from the companion single-cell Figshare release.",
+    "redistribution": "Raw downloads stay in ignored data/raw. Repository artifacts contain original code, provenance, derived counts and the minimal sample identifiers needed to audit cohort selection."
+  },
+  "audit_scope": {
+    "tissue": "Liver",
+    "candidate_sex": "m",
+    "candidate_ages_months": [3, 6, 9, 12, 15, 18, 21, 24, 27],
+    "expression_accessed_by_metadata_audit": false,
+    "no_causal_cell_composition_inference": true,
+    "no_cross_organ_pairing": true,
+    "distinct_from_OH_0001": true
+  },
+  "reproduce": "python3 tools/bulk_metadata.py --download"
+}

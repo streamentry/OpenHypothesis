@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "screen_id": "2026-12-12-independent-cohort-screen",
+  "scope": "Metadata-only screen of three independent study candidates for a normal-aging mouse-liver Cd38 association",
+  "access_date": "2026-12-12",
+  "decision": "No usable independent replication cohort verified within this bounded screen",
+  "screening_criteria": {
+    "preferred_assay": "bulk RNA-seq",
+    "alternative_assay_considered": "gene expression microarray",
+    "minimum_independent_mice_per_age_group": 5,
+    "known_sex_required": true,
+    "age_batch_separation_required": true,
+    "processed_expression_and_sample_identity_required": true
+  },
+  "sources": [
+    {
+      "filename": "GSE9905-brief-metadata.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9905&targ=all&form=text&view=brief",
+      "bytes": 233045,
+      "sha256": "957748a0849b9dbf242e276da0acb748a4fe5641f7776372638627a4bc98094d",
+      "downloaded": true,
+      "access_depth": "sample metadata; no sample-value tables",
+      "accessed": "2026-12-12"
+    },
+    {
+      "filename": "GPL738-annotation.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL738&targ=self&form=text&view=full",
+      "bytes": 605623,
+      "sha256": "1e64f38839a09d524c5d5a4e4f4f78b262abc57a742070ac90ce90cfbe2651e6",
+      "downloaded": true,
+      "access_depth": "platform probe annotation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "filename": "GPL782-annotation.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL782&targ=self&form=text&view=full",
+      "bytes": 626112,
+      "sha256": "5ecc889fdb86b04aa3adb1cdc813ac1302d0b858df24cdca77e067b49670f631",
+      "downloaded": true,
+      "access_depth": "platform probe annotation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "filename": "nikopoulou-article.txt",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10645594/fullTextXML",
+      "bytes": 205385,
+      "sha256": "41c360d296f38b3c685351e603b884db4f950da47b2265bb1cb592d185840545",
+      "downloaded": true,
+      "access_depth": "full article XML; methods and data availability inspected",
+      "accessed": "2026-12-12"
+    },
+    {
+      "filename": "agemap-article.txt",
+      "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.0030201",
+      "bytes": 250350,
+      "sha256": "48ab984460176fc980f0734ee595318b78adebb1990ab9963082cfeb14b20b01",
+      "downloaded": true,
+      "access_depth": "full article HTML; methods/source record inspected",
+      "accessed": "2026-12-12"
+    },
+    {
+      "filename": "E-MTAB-12579-study.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-12579",
+      "bytes": 13317,
+      "sha256": "44cc35ca89e6bcc4215455a05f13260f6b7769e3f544d07d90b01faf8b095248",
+      "downloaded": true,
+      "access_depth": "official study description and file index",
+      "accessed": "2026-12-12"
+    },
+    {
+      "filename": "E-MTAB-12809-study.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-12809",
+      "bytes": 13708,
+      "sha256": "f16fe66bf5ffb7d75b929dd52904ba509f81ba57a5cbef89b22fc9e1bf9dd1af",
+      "downloaded": true,
+      "access_depth": "official study description and file index",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/doi/full/10.1096/fj.202302282R",
+      "accessed": "2026-12-12",
+      "downloaded": false,
+      "access_depth": "publisher abstract, data-availability statement and supplementary-file index via web retrieval; donor-level files not inspected"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/gene/12494",
+      "accessed": "2026-12-12",
+      "downloaded": false,
+      "access_depth": "official Cd38 identity and aliases via web retrieval"
+    },
+    {
+      "url": "https://github.com/ptessarz/aging_liver",
+      "accessed": "2026-12-12",
+      "downloaded": false,
+      "access_depth": "GitHub API root file index only"
+    }
+  ],
+  "candidates": [
+    {
+      "study": "Nikopoulou et al. 2023",
+      "doi": "10.1038/s43587-023-00513-y",
+      "decision": "not eligible",
+      "independent_datasets": [
+        {
+          "accession": "E-MTAB-12579",
+          "assay": "Smart-seq3xpress hepatocyte scRNA-seq",
+          "young_mice": 2,
+          "old_mice": 2,
+          "sex": "male",
+          "young_age_months": "3-5",
+          "old_age_months": "18-20",
+          "deposited_file_index": [
+            {
+              "filename": "YoungOld_Liver_tissue_countmatrix.txt",
+              "bytes": 25704587,
+              "downloaded": false
+            },
+            {
+              "filename": "YoungOld_Liver_tissue_annotation.txt",
+              "bytes": 77364,
+              "downloaded": false
+            }
+          ]
+        },
+        {
+          "accession": "E-MTAB-12809",
+          "assay": "spatial transcriptomics",
+          "young_mice": 2,
+          "old_mice": 2,
+          "expression_downloaded": false
+        }
+      ],
+      "reason": "Both new transcriptomic experiments fail the animal-count threshold; sorted hepatocytes cannot address macrophage expression. The paper explicitly reuses GSE132040 bulk RNA-seq, which is not independent replication of that cohort."
+    },
+    {
+      "study": "Lin et al. 2024",
+      "doi": "10.1096/fj.202302282R",
+      "decision": "ineligible until metadata/data access resolved",
+      "repository_accession_verified": false,
+      "donor_metadata_verified": false,
+      "expression_downloaded": false,
+      "reason": "Publisher data-availability statement refers to supplementary material. Abstract and supplementary index do not establish donor-resolved counts or ages, sexes, interventions and batches. This is an access/verification limitation, not a claim of biological inadequacy."
+    },
+    {
+      "study": "AGEMAP liver",
+      "doi": "10.1371/journal.pgen.0030201",
+      "accession": "GSE9905",
+      "superseries": "GSE9909",
+      "decision": "not eligible for current Cd38 analysis",
+      "array_records": 64,
+      "unique_mouse_ids_from_titles": 32,
+      "cohort_counts": [
+        {
+          "approximate_age": "1_month",
+          "males": 4,
+          "females": 4,
+          "unique_mouse_ids": 8,
+          "age_days_min": 17,
+          "age_days_max": 44
+        },
+        {
+          "approximate_age": "6_month",
+          "males": 5,
+          "females": 4,
+          "unique_mouse_ids": 9,
+          "age_days_min": 174,
+          "age_days_max": 194
+        },
+        {
+          "approximate_age": "16_month",
+          "males": 3,
+          "females": 4,
+          "unique_mouse_ids": 7,
+          "age_days_min": 479,
+          "age_days_max": 499
+        },
+        {
+          "approximate_age": "24_month",
+          "males": 4,
+          "females": 4,
+          "unique_mouse_ids": 8,
+          "age_days_min": 712,
+          "age_days_max": 743
+        }
+      ],
+      "platforms": [
+        {
+          "accession": "GPL738",
+          "annotation_rows": 8448,
+          "target_identity": "Mus musculus Cd38; Entrez Gene 12494",
+          "target_gene_column_matches": 0,
+          "sample_records": 32
+        },
+        {
+          "accession": "GPL782",
+          "annotation_rows": 8448,
+          "target_identity": "Mus musculus Cd38; Entrez Gene 12494",
+          "target_gene_column_matches": 0,
+          "sample_records": 32
+        }
+      ],
+      "metadata_conflicts": [
+        {
+          "accessions": [
+            "GSM250534",
+            "GSM250566"
+          ],
+          "title_mouse": "AMC76",
+          "title_sex": "M",
+          "title_age_days": 714,
+          "description_mouse": "AMC185",
+          "description_sex": "M",
+          "description_age_days": 43,
+          "resolved": false
+        }
+      ],
+      "batch_field_verified": false,
+      "identifier_pitfall": {
+        "platform": "GPL782",
+        "probe_id": "12494",
+        "gene_symbol": "Braf",
+        "genbank_accession": "BQ551199",
+        "entrez_gene": "109880",
+        "note": "Probe IDs are not Entrez gene IDs; this is not Cd38."
+      },
+      "reason": "No deposited platform annotation maps to Cd38 or the checked aliases/Entrez ID. Batch labels are unresolved. This is not proof that sequence-based remapping of every unannotated probe could never establish coverage."
+    }
+  ],
+  "outcome_access": {
+    "expression_matrix_downloaded": false,
+    "candidate_Cd38_values_or_contrasts_inspected": false,
+    "incidental_geo_non_target_array_preview_seen": true,
+    "brief_soft_sample_table_blocks": 0,
+    "note": "Generic truncated array previews were present in web-search results and were not analyzed; no verified Cd38 probe exists in the retrieved annotations."
+  },
+  "licensing": {
+    "raw_sources_redistributed": false,
+    "per_file_license_asserted": false,
+    "note": "Original metadata aggregates and source identifiers are recorded with attribution. Separate repository-file licenses were not inferred from article licenses."
+  },
+  "limits": [
+    "Targeted three-study screen, not exhaustive evidence of absence",
+    "No independent replication supplied to OH-0002",
+    "No causal, human-health, novelty or adoption inference"
+  ]
+}

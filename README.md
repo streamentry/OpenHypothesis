@@ -6,6 +6,8 @@
 
 The research foundation is implemented. The first real-data task was a metadata feasibility audit of **OH-0001**, the proposed liver CD38 decomposition. **The planned 3-month versus 24-month analysis is infeasible under its original eligibility criteria:** each assay has only two old mouse identifiers, below the minimum of four. No gene-expression result has been produced. This is a documented stop decision, not a falsification of the biological hypothesis.
 
+**OH-0002 is a separate, prospectively specified bulk RNA analysis:** 35 adult male liver source records across ages 3–27 months in GSE132040. Its [frozen plan](research/analyses/OH-0002/plan.md) tests an age association before and after two macrophage-marker covariates, with explicit uncertainty and sensitivity rules. [Metadata provenance](research/analyses/OH-0002/feasibility.md) exposes housing/diet confounding and incomplete technical-batch information. No cell-composition or causal interpretation is claimed. The [independent-cohort screen](research/notes/2026-12-12-independent-cohort-screen.md) records why three candidates do not currently provide usable independent replication.
+
 | Record | What it provides |
 | --- | --- |
 | [OH-0001 hypothesis](research/hypotheses/2026-12-12-cd38-macrophage-composition.md) | Draft prediction, rival explanations and explicit falsifiers |
@@ -267,11 +269,11 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 
 ---
 
-## License Recommendation
-- Code: MIT
-- Written research outputs (hypotheses, literature maps, notes): CC-BY-4.0
+## License and citation
 
-This maximizes reuse while requiring attribution.
+Original software is licensed under [MIT](LICENSES/MIT.txt). Original research and documentation prose is licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). These scopes are complementary; third-party papers, datasets and media retain their own terms. See [licensing and attribution](docs/licensing.md) and [CITATION.cff](CITATION.cff).
+
+The [operational release checklist](docs/release-checklist.md) distinguishes an auditable computational release from the project's longer-term goals of outside use, citation and experimental testing.
 
 ---
 
