@@ -8,7 +8,7 @@ This is **computational reproduction by project automation on a separate executi
 
 The workflow runs on pushes to `main` that change its own definition, the numerical/acquisition tools, their pinned requirements, the relevant source manifest or OH-0002 analysis records. It can also be started from **Actions → Published-data reproduction → Run workflow** on `main`. There is no pull-request trigger. Manual requests on another branch and fork repositories are skipped.
 
-The job uses a clean Ubuntu runner, full Git history, Python 3.12 and Node.js 24. It installs [the pinned numerical requirements](../requirements-analysis.txt), runs the standard research checks, and ensures the four public protocol freeze commits are available. The fourth is the ratio-diagnostic freeze [`b9ccd7e`](https://github.com/streamentry/OpenHypothesis/commit/b9ccd7e403fb959ef98b46ecda00e93aa4750de0). If a freeze is missing from fetched branch history, it fetches that exact public commit rather than skipping the historical check.
+The job uses a clean Ubuntu runner, full Git history, **Python 3.12.16** and Node.js 24. The Python patch is pinned because the archived repeat and ratio verifiers include it in their strict provenance identity. The official [Actions Python distribution](https://github.com/actions/python-versions/releases/tag/3.12.16-40260402378) lists Linux x64 builds for Ubuntu 22.04, 24.04 and 26.04, verified before this pin was added. The job installs [the pinned numerical requirements](../requirements-analysis.txt), runs the standard research checks, and ensures the four public protocol freeze commits are available. The fourth is the ratio-diagnostic freeze [`b9ccd7e`](https://github.com/streamentry/OpenHypothesis/commit/b9ccd7e403fb959ef98b46ecda00e93aa4750de0). If a freeze is missing from fetched branch history, it fetches that exact public commit rather than skipping the historical check.
 
 The job restores no source or dependency cache. The [verification runner](../tools/reproduce_release.py) additionally requires that all four expected input files are absent before acquisition. It then executes the existing input downloader and four `--verify` commands, preserving their original freeze/amendment arguments. The fourth verification reads the pinned archived three-gene derivative already checked by the supplied-value repeat; it does not acquire a new dataset or re-extract another raw matrix. Neither the workflow nor its wrapper modifies numerical methods, frozen plans or recorded results.
 
@@ -31,7 +31,7 @@ The record is an audit artifact produced by the checked-in workflow, not a crypt
 
 ## Reproduce locally
 
-Use a full clone containing the four public freezes and install `requirements-analysis.txt`. For the existing ordinary bulk verification path, run:
+Use **Python 3.12.16**, a full clone containing the four public freezes, and install `requirements-analysis.txt`. The recorded repeat and ratio reject a different Python patch; this is a runtime-identity failure, not by itself a changed scientific result. Preserve the old engines and outputs instead of editing their provenance to make a different runtime pass. For the existing ordinary bulk verification path, run:
 
 ```sh
 npm run reproduce:bulk

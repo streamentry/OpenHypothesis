@@ -34,7 +34,7 @@ The later [ratio diagnostic](research/analyses/OH-0002/normalization-robustness/
 
 ### Run the checks
 
-Use Node.js 20+ and Python 3.12. Metadata/decomposition tools use standard libraries; the bulk analyses require the versions pinned in `requirements-analysis.txt`.
+Use Node.js 20+ and **Python 3.12.16 for the recorded bulk/ratio verifiers**. Their archived provenance includes the Python patch. Metadata/decomposition tools use standard libraries; the bulk analyses also require the versions pinned in `requirements-analysis.txt`.
 
 ```sh
 python3 -m pip install -r requirements-analysis.txt

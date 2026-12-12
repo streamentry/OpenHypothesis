@@ -2,7 +2,7 @@
 
 ## Reproduce the three executed bulk analyses
 
-Use a full Git clone, Python 3.12 and the numerical dependencies pinned in [requirements-analysis.txt](../requirements-analysis.txt). Node.js 20+ runs the repository command aliases and standard-library JavaScript tools.
+Use a full Git clone, **Python 3.12.16** and the numerical dependencies pinned in [requirements-analysis.txt](../requirements-analysis.txt). The archived repeat and later ratio verifiers include the Python patch in their strict provenance identity; a different patch fails that check even if the science agrees. Node.js 20+ runs the repository command aliases and standard-library JavaScript tools.
 
 ```sh
 python3 -m pip install -r requirements-analysis.txt
