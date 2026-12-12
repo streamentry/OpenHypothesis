@@ -27,7 +27,7 @@
   .header-inner { min-height: 95px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .wordmark { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); font-size: 1.2rem; font-weight: 650; text-decoration: none; letter-spacing: -.04em; white-space: nowrap; }
   .site-header nav { display: flex; gap: 1.7rem; flex-wrap: wrap; }
-  .site-header nav a { font-size: .88rem; color: var(--muted); text-decoration: none; padding-block: .5rem; }
+  .site-header nav a { display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem; color: var(--muted); text-decoration: none; padding-block: .5rem; }
   .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--ink); text-decoration: underline; }
   .hero { padding-block: 6rem; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 5rem; align-items: center; }
   .hero h1 { font-size: clamp(3rem, 5.8vw, 5.1rem); line-height: 1.05; letter-spacing: -.045em; margin-block: 1.1rem 1.6rem; }
@@ -77,19 +77,22 @@
   .note-marker { font-family: ui-monospace, monospace; font-size: .65rem; letter-spacing: .08em; }
   .lede { font-size: 1.12rem; line-height: 1.75; color: var(--muted); max-width: 48rem; }
   .actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
-  .button { display: inline-flex; gap: 1.4rem; align-items: center; padding: .85rem 1.2rem; background: var(--ink); border: 1px solid var(--ink); color: white; font-size: .86rem; text-decoration: none; font-weight: 600; }
+  .button { display: inline-flex; gap: .6rem; align-items: center; padding: .85rem 1.2rem; background: var(--ink); border: 1px solid var(--ink); color: white; font-size: .86rem; text-decoration: none; font-weight: 600; }
+  .icon { flex: 0 0 auto; vertical-align: -0.125em; }
+  .inline-icon { display: inline-flex; align-items: center; gap: .45rem; }
+  .meta-chip { display: inline-flex; align-items: center; gap: .35rem; }
   .button:hover { background: var(--green); }
   .text-link { font-size: .86rem; font-weight: 600; }
   .record-card { border: 1px solid var(--line); background: #fffefa; padding: 1.8rem; display: flex; flex-direction: column; }
   .record-topline { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.1rem; }
   .record-id { font: .72rem/1.4 ui-monospace, monospace; color: var(--muted); margin-right: .2rem; }
-  .badge { font-size: .64rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; background: var(--tint); border: 1px solid #ced8cb; color: #35503d; padding: .2rem .5rem; border-radius: 2px; }
+  .badge { display: inline-flex; align-items: center; gap: .3rem; font-size: .64rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; background: var(--tint); border: 1px solid #ced8cb; color: #35503d; padding: .2rem .5rem; border-radius: 2px; }
   .badge-warning { background: var(--warning-bg); border-color: #e6cba3; color: var(--warning); }
   .record-card :is(h2, h3) { font-family: Georgia, serif; font-size: 1.55rem; font-weight: 400; line-height: 1.35; letter-spacing: -.02em; }
   .record-card :is(h2, h3) a { color: var(--ink); text-decoration: none; }
   .record-card :is(h2, h3) a:hover { text-decoration: underline; }
   .record-card > p { margin-top: 1rem; color: var(--muted); font-size: .92rem; }
-  .record-card p.record-caveat { font-size: .84rem; color: var(--warning); }
+  .record-card p.record-caveat { display: flex; align-items: center; gap: .4rem; font-size: .84rem; color: var(--warning); }
   .record-bottomline { border-top: 1px solid var(--line); margin-top: auto; padding-top: 1rem; display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .69rem; }
   .record-card > p:last-of-type { margin-bottom: 1.5rem; }
   .breadcrumbs { display: flex; gap: .8rem; font-size: .8rem; color: var(--muted); }
