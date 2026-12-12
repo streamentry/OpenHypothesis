@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-12",
+  "repository": "streamentry/OpenHypothesis",
+  "workflow_run_id": 48980446026,
+  "workflow_run_attempt": 1,
+  "workflow_run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/48980446026/attempts/1",
+  "source_commit": "c421ee8a9cd37527e41c92ce9954f3fdb1325697",
+  "source_git_tree": "f6883ffbc04943480ae9b6b93bb6302385f74401",
+  "artifact_id": 16619526841,
+  "artifact_name": "published-data-reproduction-48980446026-1",
+  "archive_bytes": 4418,
+  "archive_sha256": "9066c28b6eea7dfe1912bfe9016f3b38b7424dd9dfb75208f816e3aa1ef00612",
+  "files": {
+    "verification.json": {
+      "bytes": 15195,
+      "sha256": "3e693c94c49b0d9585f1d2a9d1cb9488e39ff0d73f3f9a1ce3f319bac2ae3f7e"
+    },
+    "verification.md": {
+      "bytes": 1381,
+      "sha256": "5b3fc9c532a2a31dd01290e7b991716890783f97437e8c05d7aba5b7f13383bf"
+    }
+  },
+  "files_preserved_byte_identical": true,
+  "outcome": "verified",
+  "source_pins_relaxed": false,
+  "scientific_records_modified": false,
+  "actual_annotation_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+  "annotation_transfer_attempts": 1,
+  "official_mirror_used": false,
+  "scope": "Four source downloads and four existing analysis/diagnostic verifiers; ratio verification uses archived derived values. The supplementary-workbook audit is not included. Project automation, not outside researcher reproduction."
+}

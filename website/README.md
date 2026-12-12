@@ -11,7 +11,7 @@ npm run verify
 npm run dev
 ```
 
-The default URL is `http://localhost:4321`. Without `SITE_URL`, every HTML page is `noindex`, `robots.txt` disallows crawling, and the sitemap contains no indexable URLs. The repository includes an opt-in GitHub Pages deployment workflow; its presence does not establish that Pages is enabled or a site is live.
+The default development URL is `http://localhost:4321`. Without `SITE_URL`, every HTML page is `noindex`, `robots.txt` disallows crawling, and the sitemap contains no indexable URLs. The public site is [https://streamentry.github.io/OpenHypothesis/](https://streamentry.github.io/OpenHypothesis/); its deployed pages were verified over HTTPS as recorded below.
 
 ## Build for a chosen destination
 
@@ -28,11 +28,11 @@ Use the same variables for `build`, `verify` and `preview`. Do not override only
 
 ## Deploy to GitHub Pages
 
-[The Pages workflow](../.github/workflows/pages.yml) builds and verifies `https://streamentry.github.io/OpenHypothesis/` on `main`, using `SITE_URL=https://streamentry.github.io` and `BASE_PATH=/OpenHypothesis/`. The build job is read-only; only its separate deployment job receives Pages/OIDC write permissions.
+[The Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`, using `SITE_URL=https://streamentry.github.io` and `BASE_PATH=/OpenHypothesis/`. The build job is read-only; only its separate deployment job receives Pages/OIDC write permissions. There is no repository-variable deployment gate. A manual run on `main` publishes only with `deploy=true`; the default `false` performs the build and checks without publishing.
 
-Before the first publication, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**. Then run **Actions → GitHub Pages → Run workflow** on `main` with `deploy=true`. The default manual input is `false`, which builds without publishing. Add the repository Actions variable `PAGES_ENABLED=true` only when automatic publication after pushes to `main` is desired. Merging the workflow with that variable unset does not attempt a deployment.
+**Verified snapshot:** [Pages run 48979324721](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721) published commit [`2927aa10`](https://github.com/streamentry/OpenHypothesis/commit/2927aa10a9147611e6428a064a93222e57dc35ee), whose [Research checks](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324568) also passed. On **12 December 2026, 13:29:37–13:30:17 UTC**, direct HTTPS checks fetched **24 resources in total, including 13 HTML pages**, from the same origin and validated canonical/base URLs, JSON/RSS/sitemap behavior and the three original PNG hashes. All three reports remained draft/noindex. The [live verification record](../docs/verification/2026-12-12-live-pages.json) contains the evidence and limits; no browser visual QA or biological validation is claimed.
 
-See the [deployment guide](../docs/deployment.md) for exact settings, trigger behavior, pinned action revisions, live verification and recovery. No custom domain, additional secret or separate deployment branch is needed for this path.
+**First-time fork setup:** select **GitHub Actions** as the Pages source, enable Actions, and adapt both repository guards and the origin/base variables to the fork before publishing. The copied workflow skips other repositories until those guards are changed. The project repository already has this setup. See the [deployment guide](../docs/deployment.md) for the separate setup steps, trigger behavior, pinned action revisions and recovery guidance. Pausing publication requires disabling or changing the workflow; a repository variable does not stop it.
 
 ## Content and scientific status
 
@@ -61,4 +61,4 @@ To regenerate the typographic PNG, run `python3 scripts/create-social-card.py` i
 - [Markdown processors and plugins](https://docs.astro.build/en/guides/markdown-content/)
 - [Static endpoints](https://docs.astro.build/en/guides/endpoints/) and [build CLI](https://docs.astro.build/en/reference/cli-reference/)
 
-Dependencies are pinned in `package.json` and `package-lock.json`; deployment actions are pinned to verified full commit revisions. Record an actual successful deployment and check its live URL before describing the site as published.
+Dependencies are pinned in `package.json` and `package-lock.json`; deployment actions are pinned to verified full commit revisions. For each deployment record, distinguish a successful build from a successful publication and a live HTTP check, as the linked verification snapshot does.
