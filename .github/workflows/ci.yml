@@ -48,3 +48,18 @@ jobs:
       - run: npm run check --prefix website
       - run: npm test --prefix website
       - run: npm run verify:matrix --prefix website
+
+  numerical-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-analysis.txt
+      - run: python3 -m pip install -r requirements-analysis.txt
+      - run: python3 -m unittest discover -s tools/tests -p 'test_*.py'

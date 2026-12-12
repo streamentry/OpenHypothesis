@@ -25,6 +25,9 @@ From the repository root, use the runtime versions documented in the [root READM
 
 ```sh
 npm run check
+python3 -m pip install -r requirements-analysis.txt
+npm run test:numerical
+npm run reproduce:bulk
 npm ci --prefix website
 npm run check --prefix website
 npm test --prefix website
@@ -37,7 +40,7 @@ Validate `CITATION.cff` against the [official CFF 1.2.0 schema](https://citation
 
 ## Website deployment readiness
 
-Read-only inspection on **12 December 2026** found that [.github/workflows/ci.yml](../.github/workflows/ci.yml) tests and builds the site but has no deployment job. The [GitHub repository metadata](https://api.github.com/repos/streamentry/OpenHypothesis) reported `has_pages: false` and `homepage: null`. This is a point-in-time observation, not a prediction about future settings.
+Read-only inspection on **12 December 2026** found that the [GitHub repository metadata](https://api.github.com/repos/streamentry/OpenHypothesis) reported `has_pages: false` and `homepage: null`. The repository now includes an opt-in [Pages workflow](../.github/workflows/pages.yml) and [deployment instructions](deployment.md). Adding this workflow does not enable the Pages setting or establish that a live deployment exists.
 
 A minimal hosting path is a GitHub Pages project site. It reuses the repository's existing static build and requires no new application service. With the current owner and repository name, configure the build and verification consistently:
 
@@ -46,7 +49,7 @@ SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run build 
 SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run verify --prefix website
 ```
 
-To deploy this path, first enable **GitHub Actions** as the Pages publishing source in repository settings. A workflow should run the existing checks on the intended main-branch revision, configure Pages, upload only `website/dist`, and then deploy that build artifact. Use the `github-pages` environment; the deployment job needs `pages: write` and `id-token: write`, and must depend on the successful build job. Keep other jobs at read-only permissions, pin action revisions, and prevent pull-request builds from deploying. The official [GitHub custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) describe the supported integration.
+To deploy this path, first enable **GitHub Actions** as the Pages publishing source in repository settings, then manually run the Pages workflow with `deploy=true`. The implemented workflow runs research, numerical and website checks on the intended main revision, uploads only `website/dist`, verifies the configured destination and deploys that artifact. Only the dependent deployment job receives `pages: write` and `id-token: write`. Actions are pinned, credentials are not persisted, and pull requests cannot trigger publishing. The official [GitHub custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) describe the supported integration.
 
 The source records must already exist on `main`, because supporting-document links point there. Use the same `SITE_URL` and `BASE_PATH` for build, verification and preview; the website reads process environment variables directly. A custom domain would require updating these settings and rebuilding, then verifying canonical URLs and source links.
 
@@ -54,18 +57,19 @@ After a deployment, verify the actual HTTPS page, a research record, the subpath
 
 ## Release validation record
 
-Complete this record for the exact release candidate. Empty entries remain unresolved; the checklist itself is not evidence that a gate passed.
+This record is prepared with the candidate and updated after observed distribution. The [prerelease workflow](../.github/workflows/release.yml) adds the exact successful main SHA and CI URL to the actual release notes. Pending entries remain unresolved; a workflow definition is not evidence of publication.
 
 | Item | Evidence |
 | --- | --- |
-| Candidate commit | Not yet recorded |
-| Frozen plan and executed result | Not yet recorded |
-| Documented reproduction command and result | Not yet recorded |
-| CI run and outcome | Not yet recorded |
-| CFF schema validation | Not yet recorded for a release candidate |
-| Human editorial review, if any | Not yet recorded; retain draft where required |
-| Tag/release URL | Not yet issued by this checklist |
-| Live site/deployment, if any | Not yet verified by this checklist |
+| Candidate commit | The exact tested main commit is recorded automatically in the published prerelease; candidate merge and publication are pending at this edit. |
+| Frozen plan and executed result | [OH-0002 report](../research/analyses/OH-0002/report.md): original freeze `d2a07ec`, format amendment/independent repeat `88a4963`, separately exploratory follow-up `f84049c`. Original failure, exploratory inconclusive result and measurement-provisional contrary repeat are all retained. |
+| Documented reproduction command and result | `npm run reproduce:bulk` acquires pinned sources without rewriting outputs, then verifies the three executions. The independent [review note](../research/notes/OH-0002-code-review.md) records actual re-extraction and all 176 fit comparisons, not only synthetic tests. |
+| Local verification | 47 Node research tests, 20 metadata tests, 37 numerical tests and 5 website tests passed. Astro reported zero errors/warnings/hints; preview and public-subpath builds each verified nine HTML pages plus discovery files. All three actual analyses passed offline verification. Actionlint 1.7.12 passed for all three workflows; figure input/output digests matched. |
+| CI run and outcome | Required for the exact main commit by the publisher; actual release/CI evidence will be recorded after the candidate merge. |
+| CFF schema validation | The unchanged CFF 1.2.0 file passed the official schema during preparation of [PR #4](https://github.com/streamentry/OpenHypothesis/pull/4). No release date, version or DOI has been invented. Validate again when actual released-version metadata is added. |
+| Human editorial review, if any | None recorded. The reasoned AI computational-package assessment is 19/20; unresolved measurement semantics reduce Evidence to 1/2. The human editorial hard gate remains unmet, and both hypotheses remain draft. |
+| Tag/release URL | Candidate version `v0.1.0`, experimental prerelease; not yet claimed as published in this record. See [release notes](../release-notes.md) and the [release procedure](releasing.md). |
+| Live site/deployment, if any | No verified live deployment. Settings activation and the first successful deployment remain required; the workflow is opt-in. |
 
 ## Long-term mission: evidence that must come from outside the build
 

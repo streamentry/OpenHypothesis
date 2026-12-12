@@ -1,0 +1,68 @@
+{
+  "analysis_role": "post-QC exploratory follow-up after raw target count access",
+  "classification": "inconclusive",
+  "command": [
+    "python3",
+    "tools/bulk_qc_followup.py",
+    "--freeze-commit",
+    "f84049c17ef6e4d6b3365cc8f8346544575e7924"
+  ],
+  "confirmatory_evidence": false,
+  "executed_at_utc": "2026-12-12T10:16:07.183741+00:00",
+  "output_hashes": {
+    "model-results.csv": {
+      "bytes": 104536,
+      "sha256": "66af51f48d7a6f877630243c81b05ae17bf2c1c0abc0dd3bb0643c8a24cabf4e"
+    },
+    "results.json": {
+      "bytes": 923128,
+      "sha256": "c2e41fb05fd9b05d64a05275d499267c1dd27b3e7d40049cbcdd271edb5e7a06"
+    },
+    "sample-derived.csv": {
+      "bytes": 13897,
+      "sha256": "31e0b5acbb7d58a76ce0def39069b4e7c047ecdda2ffba7c7a349c16c93a2e15"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "provenance": {
+    "annotation_source": {
+      "bytes": 26367716,
+      "filename": "gencode.vM19.annotation.gtf.gz",
+      "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz"
+    },
+    "counts": {
+      "bytes": 40106215,
+      "filename": "GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz",
+      "sha256": "f42e5df6722093f85bd3bd6c2d09823a24a2cbd94894452edffb55f2e159fc65",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132040/suppl/GSE132040_190214_A00111_0269_AHH3J3DSXX_190214_A00111_0270_BHHMFWDSXX.csv.gz"
+    },
+    "engine_sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6",
+    "fixed_samples_sha256": "6c226b116bbdbc1a4c20b084057e5e80206eb079dc91fd703f210570551ea11f",
+    "followup_runner_sha256": "c83ed0eaccf66ecfd6935900debf704c81a09ac1a8379e35b6ab9f982128f943",
+    "format_parser_sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b",
+    "metadata": {
+      "bytes": 17294,
+      "filename": "GSE132040_MACA_Bulk_metadata.csv.gz",
+      "sha256": "d2cb023abc8399401e227da38d040a15ab4395cee10dca36a812fa59399b4430"
+    },
+    "numerical_versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "original_execution_sha256": "0f95b3380414e37cff865da01ba8bc1d0207f6e7a0b99e1561191d1a7b2276db",
+    "original_public_freeze_commit": "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+    "original_result_sha256": "8d96109970fab1ead6fdaa268ec9812fd0386a3d478b5415d99de058409a934d",
+    "parent_format_amendment_commit": "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+    "plan_sha256": "522005204e6952bf5b7e16dcd4254a4d53f8b4652c07a8f831f1a932d31b269d",
+    "protocol_sha256": "9fbf4cf2d3d5e7a9138337057bd9bdc521e7d4e3c322e0d2aee32acee0c1ab50",
+    "public_exploratory_freeze_commit": "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+    "public_exploratory_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/f84049c17ef6e4d6b3365cc8f8346544575e7924",
+    "verification_tolerances": {
+      "absolute": 1e-10,
+      "relative": 1e-09
+    }
+  },
+  "python": "3.12.16",
+  "raw_count_matrix_redistributed": false
+}

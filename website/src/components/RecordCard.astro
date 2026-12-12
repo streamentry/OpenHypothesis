@@ -7,12 +7,14 @@ const { record, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const hypothesis = record.collection === 'hypotheses';
 const infeasible = hypothesis && record.data.analysisStatus === 'infeasible';
+const outcome = hypothesis ? record.data.analysisOutcome?.replaceAll('-', ' ') : null;
 ---
 <article class="record-card">
   <div class="record-topline">
     <span class="record-id">{record.data.id}</span>
     <span class="badge">{record.data.status}</span>
     {infeasible && <span class="badge badge-warning">Analysis infeasible</span>}
+    {outcome && <span class="badge">Result: {outcome}</span>}
   </div>
   <Heading><a href={withBase(recordPath(record))}>{record.data.title}</a></Heading>
   <p>{record.data.description}</p>

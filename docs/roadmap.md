@@ -1,33 +1,45 @@
 # Roadmap
 
 ## Milestone 0 — research foundation
+
 - [x] Repository research workflow, templates and editorial rubric proposed.
 - [x] One explicitly draft replication/refinement proposal with a public dataset.
 - [x] Small decomposition calculation and synthetic checks.
-- [ ] Maintainer review; formal adoption of license and editorial policy.
+- [x] Implement explicit [software/prose licensing scopes](licensing.md), attribution guidance and citation metadata.
+- [ ] Record human scientific editorial review before promoting research drafts to reviewed status.
 
-## Milestone 1 — first auditable result
+## Milestone 1 — executed, auditable research cycle
+
 - [x] Execute a metadata-only audit; record source/checksum/license information, sample identities, assay coverage and cell annotations without looking at Cd38 values.
 - [x] Preserve the original protocol and publish the infeasibility decision: only two old liver mouse identifiers per assay and additional cell-count/identity limitations.
 - [x] Implement and test point decomposition and conservative mouse-level uncertainty tools with explicit design gates.
 - [x] Verify primary-source overlap and corrections; label OH-0001 as a refinement/audit candidate.
-- [ ] Identify an eligible independent cohort, or write a separately dated question with a justified estimand. Do not lower OH-0001's criteria to obtain a result.
-  - Rounds 1–2 screen (2026-12-12): TMS has no in-atlas rescue; 6 external studies ineligible (including direct NCBI GEO SOFT audit of GSE280513: 2 vs 2 male mice), 1 unresolved without public GEO link (Lin 2024). Owner Decision Packet ready in [cohort screen](../research/analyses/OH-0001/cohort-screen.md).
-- [ ] Freeze a feasible protocol, implement raw-count extraction, execute and publish all outcomes and limitations, and solicit domain feedback.
-- [ ] Compare with an independent dataset where compatible.
+- [x] Execute the separately scoped OH-0002 bulk-RNA path under the project owner's instruction to continue; retain OH-0001's criteria and stop decision.
+- [x] Preserve the **35-sample original normalization failure**, the separately frozen **33-sample post-QC exploratory inconclusive result**, and the **45-sample measurement-provisional contrary result** as distinct records in the [OH-0002 report](../research/analyses/OH-0002/report.md).
+- [x] Record public freezes, source checksums, complete outputs, a separate AI numerical audit and offline verification; provide `npm run reproduce:bulk` to acquire inputs and verify all three without overwriting parent execution records.
+- [ ] Resolve the independent cohort's exact normalization provenance or obtain compatible independent raw counts. Directional agreement or disagreement on supplied values does not close this gate.
+- [ ] Obtain human domain feedback and document whether it changes the estimand, interpretation or next experiment.
 
-OH-0001 remains **draft / analysis infeasible**. A successful metadata audit and synthetic software tests do not make the biological prediction supported, contradicted or validated.
+The [PR #5 cohort screen and Owner Decision Packet](../research/analyses/OH-0001/cohort-screen.md) remain a historical record of the earlier decision point: no eligible OH-0001 cohort was verified in those rounds. The later bulk work answers a different question; it neither rescues that cell-decomposition design nor leaves the OH-0002 execution decision pending.
 
-## Milestone 2 — public site
+OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editorially **draft**. Its independent-cohort result contradicts only the narrow positive conditional prediction on supplied values; the unadjusted age interval crosses zero and the normalization conflict remains unresolved. No result establishes a macrophage mechanism, causal aging effect or human-health claim.
+
+## Milestone 2 — versioned distribution and site readiness
+
 - [x] Build a minimal Astro website using canonical repository Markdown as the source of truth.
 - [x] Add hypothesis/literature indexes and detail pages, methodology, about, RSS, sitemap, canonical links, structured metadata and a JSON index.
 - [x] Keep draft pages visibly labeled and excluded from search indexing; display the separate analysis outcome prominently.
 - [x] Add locked dependencies, automated builds and generated-page/link/configuration checks.
-- [ ] Choose and configure the production hostname and hosting; verify the deployed site. The built site is not a claim of deployment.
+- [x] Add a [GitHub prerelease workflow](releasing.md) gated on an explicit ready manifest, successful main CI and the exact current tested SHA, with no existing-tag or release overwrite.
+- [x] Add a [Pages deployment workflow](deployment.md) with separate build, permission and configuration gates.
+- [ ] Publish and verify an actual version tag/release; record its URL and successful run before claiming distribution is complete.
+- [ ] Configure Pages in repository settings and verify the actual public site, assets and research links. A build or GitHub release does not establish live hosting.
 
 ## Milestone 3 — scale only after feedback
-- [ ] Identify three neglected, testable questions with verified overlap searches.
-- [ ] Reuse the pipeline and publish a monthly research log, including rejected ideas.
-- [ ] Ask independent researchers whether findings change an actual research decision.
+
+- [ ] Obtain an external reproduction or concrete methodological correction and link the evidence.
+- [ ] Document whether an independent researcher uses a tool, changes a research decision or tests a prediction.
+- [ ] Choose the next narrow question from that feedback and a verified overlap search; avoid expanding the hypothesis list before resolving consequential data/provenance gaps.
+- [ ] Continue the [monthly research log](../research/notes/2026-12-research-log.md), including failed gates, contrary results and stopped ideas.
 
 Success is reproducible, appropriately scoped work that others can critique or use, not document count. Stop scaling if provenance or review quality deteriorates.

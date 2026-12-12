@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
       url: absoluteUrl(recordPath(record)),
       source: repositoryUrl(sourcePath(record)),
       analysis: resolveRepositoryLink(record.data.analysis, sourcePath(record)),
+      ...(record.data.analysisResult ? { analysisResult: resolveRepositoryLink(record.data.analysisResult, sourcePath(record)) } : {}),
     })),
   };
   return new Response(JSON.stringify(output, null, 2) + '\n', { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

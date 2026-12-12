@@ -4,9 +4,16 @@
 
 ## Current work — 12 December 2026
 
-The research foundation is implemented. The first real-data task was a metadata feasibility audit of **OH-0001**, the proposed liver CD38 decomposition. **The planned 3-month versus 24-month analysis is infeasible under its original eligibility criteria:** each assay has only two old mouse identifiers, below the minimum of four. No gene-expression result has been produced. This is a documented stop decision, not a falsification of the biological hypothesis.
+The project now has executed public-data analyses, preserved failure decisions, reproducible numerical outputs and a versioned-release workflow. The research records remain **editorial drafts**. The [OH-0002 report](research/analyses/OH-0002/report.md) brings together three distinct analyses; none establishes the proposed positive conditional association as a confirmed biological finding.
 
-**OH-0002 is a separate, prospectively specified bulk RNA analysis:** 35 adult male liver source records across ages 3–27 months in GSE132040. Its [frozen plan](research/analyses/OH-0002/plan.md) tests an age association before and after two macrophage-marker covariates, with explicit uncertainty and sensitivity rules. [Metadata provenance](research/analyses/OH-0002/feasibility.md) exposes housing/diet confounding and incomplete technical-batch information. No cell-composition or causal interpretation is claimed. The [independent-cohort screen](research/notes/2026-12-12-independent-cohort-screen.md) records why three candidates do not currently provide usable independent replication.
+| Analysis | Executed outcome | Interpretation |
+| --- | --- | --- |
+| [OH-0001 liver CD38 decomposition](research/analyses/OH-0001/feasibility.md) | **Infeasible** at the metadata gate | Only two old mouse identifiers per assay, below the original minimum of four. No OH-0001 expression analysis was performed. |
+| [OH-0002 original bulk cohort, 35 samples](research/analyses/OH-0002/results.json) | **Infeasible** at normalization | Only 10 reference genes were positive in every library; the frozen minimum was 1,000. No primary regression was fitted. |
+| [OH-0002 post-QC follow-up, 33 samples](research/analyses/OH-0002/qc-followup/results.json) | **Inconclusive** | Separately frozen, explicitly exploratory after the original QC failure. Both primary age intervals cross zero; it does not replace the original result. |
+| [Separate GSE291420 repeat, 45 samples](research/analyses/OH-0002/replication/results.json) | **Contradiction of the narrow positive prediction on supplied values** | Only the marker-adjusted primary interval excludes zero, in the negative direction. The unadjusted interval crosses zero. Exact normalization provenance remains unresolved. |
+
+OH-0002 asks whether an age association in bulk liver Cd38 RNA persists after adjustment for Adgre1 and Csf1r. These transcripts are imperfect markers, not cell counts; the models do not identify macrophage abundance, cell-intrinsic induction or causality. The independent cohort supplies a **measurement-provisional directional repeat**, not independent raw-count confirmation. See the [report](research/analyses/OH-0002/report.md), [original plan](research/analyses/OH-0002/plan.md), [exploratory follow-up plan](research/analyses/OH-0002/qc-followup/plan.md) and [separate repeat plan](research/analyses/OH-0002/replication/plan.md) for the different evidence roles and stopping rules.
 
 | Record | What it provides |
 | --- | --- |
@@ -15,18 +22,28 @@ The research foundation is implemented. The first real-data task was a metadata 
 | [Source audit](research/notes/OH-0001-source-audit.md) | Verified prior overlap, correction notice and access limitations |
 | [Evidence map](research/literature/2026-12-12-cd38-evidence-map.md) | Primary-source claims with boundaries and competing observations |
 | [Analysis plan](research/analyses/OH-0001/plan.md) | Original stop rules, version history and prospective inference constraints |
-| [Tools](tools/README.md) | Reproducible metadata audit and tested decomposition/inference commands |
+| [Executed bulk-analysis report](research/analyses/OH-0002/report.md) | Original failure, exploratory follow-up, provisional repeat and their separate provenance |
+| [Tools](tools/README.md) | Metadata audit, numerical analysis, verification and prospective decomposition commands |
 | [Roadmap](docs/roadmap.md) | Completed work and remaining scientific milestones |
 
 ### Run the checks
 
-Requires Node.js 20+ and Python 3.12+. The research tools use only their standard libraries.
+Use Node.js 20+ and Python 3.12. Metadata/decomposition tools use standard libraries; the bulk analyses require the versions pinned in `requirements-analysis.txt`.
 
 ```sh
+python3 -m pip install -r requirements-analysis.txt
 npm run check
+npm run test:numerical
+npm run reproduce:bulk
 ```
 
-This runs Node tests, validates hypothesis metadata, and tests the metadata audit. CI runs the same checks. Synthetic tests validate software behavior; they do not validate a biological hypothesis. Follow the [tool documentation](tools/README.md) to reproduce the real metadata audit.
+`npm run reproduce:bulk` downloads missing checksum-pinned public inputs and then verifies **all three OH-0002 analyses without overwriting their recorded execution provenance**. With cached inputs, `npm run verify:bulk` runs offline. Use a full Git clone containing all three public freeze commits; a source ZIP or incomplete shallow checkout cannot satisfy the historical freeze checks. The [tool guide](tools/README.md) lists the commits and acquisition details.
+
+The test commands check software and research-record structure. They do not establish a biological conclusion, and CI's synthetic numerical tests do not replace real-data reproduction.
+
+### Versioned research releases
+
+The [release workflow](.github/workflows/release.yml) can publish an experimental GitHub prerelease after **Research checks** succeeds on the exact current `main` commit and a reviewed [release manifest](release-manifest.json) explicitly sets `ready: true`. It preserves existing tags/releases and appends source-SHA and CI provenance. Follow the [release guide](docs/releasing.md); workflow availability alone is not evidence that a release has been published.
 
 ### Research website
 
@@ -37,7 +54,7 @@ npm ci --prefix website
 npm run dev --prefix website
 ```
 
-The website requires Node.js 22.23.4 or newer; CI uses Node.js 24. Preview builds default to `noindex`. Configure the real deployment origin and optional base path when building for a host; see [website setup](website/README.md). No custom domain or production deployment is claimed by the repository build.
+The website requires Node.js 22.23.4 or newer; CI uses Node.js 24. Preview builds default to `noindex`. A [Pages deployment workflow](.github/workflows/pages.yml) is available, but Pages still needs repository configuration and a verified deployment. See [website setup](website/README.md) and [deployment instructions](docs/deployment.md). A successful local build or GitHub prerelease does not establish that a public site is live.
 
 The original project brief below remains the long-term direction. Its proposed architecture and unchecked items are not claims of completed implementation.
 
@@ -91,7 +108,7 @@ Recommended monorepo layout (can be adjusted as the project grows):
 ```text
 openhypothesis/
 ├── README.md
-├── LICENSE                    # Prefer MIT or CC-BY-4.0 for research outputs
+├── LICENSE                    # MIT software; CC BY 4.0 research/documentation prose
 ├── CITATION.cff
 ├── CONTRIBUTING.md
 │
@@ -258,14 +275,13 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 
 ---
 
-## 4. Immediate Next Steps
+## 4. Next Evidence-Producing Steps
 
-1. Finalize project name and domain.
-2. Initialize the repository with the structure above.
-3. Write the first methodology document (`docs/methodology.md` + `docs/ai-collaboration-protocol.md`).
-4. Create the hypothesis template and publish the first 1–2 working hypotheses.
-5. Stand up a minimal Astro site that can already host hypotheses and the project brief.
-6. Establish a simple public update cadence (e.g., monthly research log).
+1. Reproduce the three OH-0002 outcomes from a fresh full clone and review the [report](research/analyses/OH-0002/report.md), including the original failure and exploratory status.
+2. Obtain human domain review of the estimands, source handling and interpretation before promoting any scientific record from draft.
+3. Resolve GSE291420's supplied-value normalization provenance, or obtain a compatible independent raw-count cohort under a new frozen plan.
+4. Complete the reviewed release decision and verify the actual tag/release URL after successful main CI; configure and verify Pages separately if publishing the site.
+5. Record outside reproduction, corrections and demonstrated research use in the [monthly log](research/notes/2026-12-research-log.md). Those outcomes, rather than more documents or passing tests, determine longer-term usefulness.
 
 ---
 

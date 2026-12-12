@@ -15,6 +15,16 @@ test('research records reject missing provenance, invalid dates and nonexistent 
   const serialize = value => `---\n${JSON.stringify(value)}\n---\n# Question\n\n## Scope\nProposed test.\n`;
   try {
     assert.equal(validateHypothesis(serialize(record), filename, root).id, 'OH-0001');
+    assert.equal(validateHypothesis(serialize({ ...record, analysisStatus: 'completed', analysisOutcome: 'inconclusive', analysisResult: '../../plan.md' }), filename, root).analysisOutcome, 'inconclusive');
+    for (const change of [
+      { analysisStatus: 'unknown' },
+      { analysisStatus: 'completed' },
+      { analysisStatus: 'planned', analysisOutcome: 'inconclusive' },
+      { analysisStatus: 'completed', analysisOutcome: 'proven', analysisResult: '../../plan.md' },
+      { analysisStatus: 'completed', analysisOutcome: 'inconclusive', analysisResult: '../../missing.md' },
+      { analysisStatus: 'completed', analysisOutcome: 'inconclusive', analysisResult: '../hypotheses' },
+      { analysis: '../hypotheses' },
+    ]) assert.throws(() => validateHypothesis(serialize({ ...record, ...change }), filename, root));
     for (const change of [{ sources: [] }, { date: '2026-02-30' }, { updated: '2025-01-01' }, { analysis: '../../missing.md' }, { status: 'proven' }, { falsification: [] }, { sources: ['http://example.com'] }]) {
       assert.throws(() => validateHypothesis(serialize({ ...record, ...change }), filename, root));
     }
