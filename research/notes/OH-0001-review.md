@@ -1,6 +1,8 @@
 # OH-0001 targeted source and critique log
 
-Date: 2026-12-12. AI collaborator: ChatGPT GPT-6.2. Task: bootstrap project; identify tractable first replication/refinement; challenge novelty and proxy validity. No independent reviewer or human approval.
+Date: 2026-12-12. AI collaborator: ChatGPT; the exact model revision for the original session was not recorded. An earlier draft named a revision without adequate provenance; that label has been removed. Task: bootstrap project; identify tractable first replication/refinement; challenge novelty and proxy validity. No independent reviewer or human scientific review was recorded. The later instruction to merge the repository work does not establish biological validation.
+
+**Historical review:** This note records the initial proposal. See the [subsequent source audit](OH-0001-source-audit.md) and [executed metadata feasibility audit](../analyses/OH-0001/feasibility.md) for current findings.
 
 Search queries included "CD38 macrophages aging NAD senescent cells Covarrubias 2020", "Tabula Muris Senis single cell transcriptomic atlas aging mouse tissue cell type age", "CD38 aging macrophage Tabula Muris Senis pseudobulk composition expression analysis", and "CD38 aging liver macrophages expression composition single cell mouse aging atlas CD38 2024 2025 2026". Targeted web search, not systematic database search.
 

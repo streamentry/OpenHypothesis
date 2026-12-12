@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "hypothesis": "OH-0001",
+  "study": "Tabula Muris Senis",
+  "publication": "https://doi.org/10.1038/s41586-020-2496-1",
+  "metadata_access_date": "2026-12-12",
+  "metadata_sources": [
+    {
+      "assay": "droplet",
+      "accession": "GSM4505404",
+      "series": "GSE149590",
+      "superseries": "GSE132042",
+      "filename": "GSM4505404_tabula-muris-senis-droplet-official-raw-obj-metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505404/suppl/GSM4505404_tabula-muris-senis-droplet-official-raw-obj-metadata.csv.gz",
+      "record_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4505404",
+      "soft_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4505404&targ=self&form=text&view=full",
+      "bytes": 3247083,
+      "sha256": "18a84d0e425ad0384ffb72ff8a9c83c0275468e7bdba31baec85dc4fd5cedea0",
+      "md5": "76d4527a9ab5ad0b7568db567fbc0e2a",
+      "accessed": "2026-12-12",
+      "upstream_last_update": "2020-04-30",
+      "downloaded": true,
+      "expression_matrix_downloaded": false
+    },
+    {
+      "assay": "facs",
+      "accession": "GSM4505405",
+      "series": "GSE149590",
+      "superseries": "GSE132042",
+      "filename": "GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz",
+      "record_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4505405",
+      "soft_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4505405&targ=self&form=text&view=full",
+      "bytes": 2124473,
+      "sha256": "6ee6f5f64ebdd5dc78b0383792d7a3073a32cf5a5814762217a9e0147988be35",
+      "md5": "b1b8abf784fc9beefc6323f7aedb7644",
+      "accessed": "2026-12-12",
+      "upstream_last_update": "2020-04-30",
+      "downloaded": true,
+      "expression_matrix_downloaded": false
+    }
+  ],
+  "source_selection_note": "The original proposal cites Figshare 8273102 v2 (2019). This feasibility audit explicitly uses the official GEO 2020 metadata under GSE149590, a subseries of GSE132042, rather than silently treating releases as identical. No expression data from either release were opened.",
+  "figshare_records": [
+    {
+      "doi": "10.6084/m9.figshare.8273102.v2",
+      "title": "Processed files (to use with scanpy)",
+      "api_url": "https://api.figshare.com/v2/articles/8273102/versions/2",
+      "landing_url": "https://figshare.com/articles/dataset/Processed_files_to_use_with_scanpy_/8273102/2",
+      "version": 2,
+      "published": "2019-08-08T19:04:48Z",
+      "api_snapshot_sha256": "0885ff1239acf451341bbd14f2fdd53becfea2cb26bdda7be66de75c934e1aa6",
+      "license_on_landing_page": "MIT",
+      "api_license_fields_observed": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "liver_files": [
+        {
+          "id": 15467795,
+          "name": "Liver_facs.h5ad",
+          "size": 94565320,
+          "is_link_only": false,
+          "download_url": "https://ndownloader.figshare.com/files/15467795",
+          "supplied_md5": "85dab3e7f905382b3d3ea6d729e821c6",
+          "computed_md5": "85dab3e7f905382b3d3ea6d729e821c6",
+          "mimetype": "application/x-hdf"
+        },
+        {
+          "id": 15467804,
+          "name": "Liver_droplet.h5ad",
+          "size": 290411028,
+          "is_link_only": false,
+          "download_url": "https://ndownloader.figshare.com/files/15467804",
+          "supplied_md5": "6f3f8bbb9d8c5b3cec8250bc4f89c5bd",
+          "computed_md5": "6f3f8bbb9d8c5b3cec8250bc4f89c5bd",
+          "mimetype": "application/x-hdf"
+        }
+      ],
+      "downloaded": false
+    },
+    {
+      "doi": "10.6084/m9.figshare.12654728.v1",
+      "title": "Tabula Muris Senis Data Objects",
+      "api_url": "https://api.figshare.com/v2/articles/12654728/versions/1",
+      "landing_url": "https://figshare.com/articles/dataset/Tabula_Muris_Senis_Data_Objects/12654728/1",
+      "version": 1,
+      "published": "2020-07-15T18:17:54Z",
+      "api_snapshot_sha256": "37db5e7bf733395ad1fa0cc5f69d9251ca55a02075347b18a311bb641bb09168",
+      "license_on_landing_page": "MIT",
+      "api_license_fields_observed": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "liver_files": [
+        {
+          "id": 23872526,
+          "name": "tabula-muris-senis-facs-processed-official-annotations-Liver.h5ad",
+          "size": 134053262,
+          "is_link_only": false,
+          "download_url": "https://ndownloader.figshare.com/files/23872526",
+          "supplied_md5": "05cb7669c7439562faa7170dc6896dce",
+          "computed_md5": "05cb7669c7439562faa7170dc6896dce",
+          "mimetype": "application/x-hdf"
+        },
+        {
+          "id": 23872763,
+          "name": "tabula-muris-senis-droplet-processed-official-annotations-Liver.h5ad",
+          "size": 308116386,
+          "is_link_only": false,
+          "download_url": "https://ndownloader.figshare.com/files/23872763",
+          "supplied_md5": "f859193b9ddaf6f876fe410bcc53c98e",
+          "computed_md5": "f859193b9ddaf6f876fe410bcc53c98e",
+          "mimetype": "application/x-hdf"
+        }
+      ],
+      "downloaded": false
+    }
+  ],
+  "licensing": {
+    "figshare_dataset_pages": "MIT (verified on both versioned public landing pages on 2026-12-12)",
+    "geo_file_license": "No separate per-file license is asserted here; raw metadata is not redistributed. This repository includes original code and aggregate descriptive counts with source attribution.",
+    "upstream_code_license": "BSD-3-Clause, Copyright (c) 2022 Chan Zuckerberg Biohub; distinct from Figshare dataset license",
+    "upstream_code_license_url": "https://github.com/czbiohub-sf/tabula-muris-senis/blob/master/LICENSE",
+    "api_discrepancy": "Figshare v2 API returned null license name/value/url while the rendered dataset landing pages displayed MIT; retained as an observed discrepancy."
+  },
+  "audit_scope": {
+    "tissue": "Liver",
+    "ages": [
+      "3m",
+      "24m"
+    ],
+    "assays_separate": [
+      "droplet",
+      "facs"
+    ],
+    "macrophage_annotation_exact": [
+      "Kupffer cell"
+    ],
+    "annotation_exclusions": "myeloid leukocyte is ambiguous and is not automatically classified as macrophage",
+    "minimum_independent_mice_per_arm": 4,
+    "minimum_macrophages_per_mouse": 20,
+    "all_ages_retained_in_report": true,
+    "zero_macrophage_mice_retained": true,
+    "expression_accessed": false,
+    "no_clinical_inference": true
+  },
+  "reproduce": "python tools/tms_metadata.py --download"
+}

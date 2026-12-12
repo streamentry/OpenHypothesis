@@ -1,16 +1,133 @@
 # Computational tools
 
-Requires Node.js 20+; no third-party dependencies. Run from the repository root:
+## Reproduce the executed metadata audit
+
+The only executed real-data study so far is the OH-0001 metadata feasibility audit. Python 3.10+ is sufficient for its standard-library-only script; CI uses Python 3.12. It does not read expression matrices.
+
+```sh
+python3 tools/tms_metadata.py --download
+python3 -m unittest discover -s tools -p '*_test.py' -v
+```
+
+This fetches the two official GEO metadata files listed in [the source manifest](../data/manifests/oh-0001.json), verifies their exact byte counts and SHA-256 hashes, and reproduces [metadata-audit.json](../research/analyses/OH-0001/metadata-audit.json). The cache is under ignored `data/raw/OH-0001/`. Omit `--download` to require already cached inputs. The output is deterministic. A changed source file is rejected and requires a documented provenance update.
+
+The audit retains every deposited liver mouse-ID record, including zero annotated macrophages and pooled/ambiguous identities. It counts the exact `Kupffer cell` annotation without substituting a broader myeloid label. Read the [feasibility report](../research/analyses/OH-0001/feasibility.md) for what these observations do and do not establish.
+
+The CLI exits successfully when an audit executes, even if the cohort is infeasible. Check the result's `status`; a successful program execution is not an eligible study. Run `npm run check` for the complete offline Node, metadata and record checks.
+
+## Node analysis tools
+
+Requires Node.js 20+; no third-party dependencies. All tests use **synthetic data**. Passing tests does not establish validity of the biological hypothesis.
 
 ```sh
 npm test
-npm run decompose -- path/to/mice.json
+node tools/decompose.mjs path/to/mice.json
+node tools/inference.mjs path/to/analysis-input.json
 ```
 
-Input: a JSON array, exactly one object per independent mouse, with fields mouseId (unique string), group ("young" or "old"), totalCells, macrophageCells, meanExpression (linear normalized mean within macrophages). All eligible mice must be accounted for in the upstream plan. Synthetic example row (not a real observation):
+## Point decomposition
+
+`decompose.mjs` takes a JSON array with exactly one object per independent mouse:
+
+| Field | Meaning |
+| --- | --- |
+| `mouseId` | Unique nonempty identifier, without surrounding whitespace |
+| `group` | `young` or `old` |
+| `totalCells` | Positive safe integer count of all eligible recovered cells |
+| `macrophageCells` | Nonnegative safe integer count, no greater than `totalCells` |
+| `meanExpression` | Finite nonnegative mean of linear normalized Cd38 RNA expression within the macrophages |
+
+All eligible mice must be included under the upstream plan. A zero-macrophage mouse has `meanExpression: null`; a conditional mean cannot be invented for it. The point-estimate CLI rejects any mouse below 20 macrophages or either group below four mice. These thresholds are feasibility floors, not power guarantees.
+
+Let each mouse have fraction `p`, conditional expression mean `m`, and contribution `q = p*m`. The tool gives equal weight to each mouse and separates the difference in mean `q` into abundance, expression, and between-mouse covariance components. The returned `margin` is `abundance - abs(expression) - abs(covariance)`; `residual` diagnoses numerical agreement with the exact sum identity. The `expression` component can include changes in macrophage subtypes and should not be called within-cell induction without further evidence.
+
+The implementation validates finite inputs and outputs, rejects duplicate IDs, and avoids overflow from simply averaging large finite values. The exported `componentsFromGroups` function is a numerical primitive for validated resamples and deletion diagnostics. It deliberately permits repeated objects in bootstrap samples and does not enforce biological eligibility; it is not the study entry point.
+
+## Prospective, design-gated uncertainty
+
+`inference.mjs` implements the proposed mouse-level bootstrap for an eligible future cohort. **It is not evidence that OH-0001's candidate dataset is eligible.** The current dataset decision is recorded in [the feasibility report](../research/analyses/OH-0001/feasibility.md); the prospective specification is in [the analysis plan](../research/analyses/OH-0001/plan.md).
+
+The input object contains four sections:
 
 ```json
-{"mouseId":"synthetic-01","group":"young","totalCells":100,"macrophageCells":20,"meanExpression":2}
+{
+  "rows": [],
+  "options": { "resamples": 10000, "seed": 20261212 },
+  "design": {
+    "planRef": "path/to/a-frozen-pre-outcome-plan",
+    "allEligibleMiceIncluded": false,
+    "linearNormalizationVerified": false,
+    "labelsIndependentOfCd38": false,
+    "metadataVerified": false,
+    "biologicalReplicatesVerified": false
+  },
+  "sensitivities": {}
+}
 ```
 
-Four mice per group minimum; at least 20 macrophages per mouse. These are feasibility checks, not power guarantees. Outputs are point estimates of abundance, expression and covariance components, dominance margin, group summaries and numerical residual. No statistical inference, normalization, QC, or real data are included. See research/analyses/OH-0001/plan.md.
+This is a schema illustration, **not an executable study**. The flags intentionally start false. They are assertions supplied by the analyst, not facts that this program can independently establish. Verify and document each before setting it true. The `planRef` must identify the prospectively fixed plan. Unique sample names alone do not prove independent mice, especially for pooled samples.
+
+Each row additionally requires:
+
+| Field | Accepted value / interpretation |
+| --- | --- |
+| `ageMonths` | `3` for young, `24` for old |
+| `tissue` | `liver` |
+| `assay` | `droplet` or `facs`; one assay per execution |
+| `sex` | `female` or `male` from verified metadata |
+| `batch` | Verified, nonempty batch label; an unknown placeholder is insufficient |
+
+### Necessary eligibility conditions
+
+The program keeps every record. It blocks inference for fewer than four independent mice per group, any mouse below 20 macrophages, missing or incompatible metadata, mixed assays, missing design attestations, or fewer than two mice per age/sex stratum. It also requires the same sex proportions in both age groups, batch overlap across age within each sex, and equal batch proportions within sex across age. A balanced single-sex study can pass, with conclusions restricted to that sex. These are conservative implementation restrictions for a future frozen design; they do not relax or retrospectively rescue the original cohort.
+
+This implementation preserves the original **equal-mouse** estimand. Stratified resampling does not adjust age-group sex imbalance. If that estimand is unsuitable, freeze an explicit alternative in a new plan and implement it separately; do not quietly change weights until a desired result appears. The batch checks are necessary checks on a declared design, not a full confounding analysis.
+
+When ineligible, output has `status: "descriptive-only"`, `classification: "inconclusive"`, reasons in `gate.issues`, and no bootstrap intervals. A descriptive point estimate is returned only when both groups exist, conditional means are defined, and assays are not pooled. No macrophage-negative mouse is silently dropped to create an estimate. The inference CLI returns exit code **2** for an ineligible design, **1** for malformed input or a numerical error, and **0** when intervals are computed; exit 0 does not mean support.
+
+### Bootstrap and deletion diagnostics
+
+The defaults are 10,000 resamples and unsigned 32-bit seed 20261212. A deterministic Mulberry32 generator selects **mice with replacement within each age/sex stratum**. Each selected mouse contributes its entire fraction/expression pair, and the same resample supplies every component. This is not cell-level pseudoreplication or matching a young mouse to an old mouse. Stable mouse-ID ordering makes results invariant to input row order. Sample counts and observed stratum proportions are preserved in each draw.
+
+The primary total and margin each receive a two-sided **97.5% percentile interval**, using linear interpolation between order statistics (type 7). The nominal Bonferroni joint coverage target is 95%. Abundance, expression, and covariance receive separately labeled exploratory 95% intervals. Returned diagnostics include completed resample count, constant endpoints, and the maximum absolute decomposition residual. All components use the same draws; separate component intervals should not be added as if independent.
+
+The resample override must be an integer from 1,000 to 100,000, and the seed must be an unsigned 32-bit integer. Any departure from the frozen primary defaults requires a documented amendment or an exploratory label.
+
+Leave-one-mouse-out estimates show which observation is influential. They retain equal weights among the remaining mice and may change sex proportions; they are an **influence diagnostic**, not a new eligible study, a sex-adjusted reanalysis, or another hypothesis test. The tool does not rerun confidence intervals for every deletion. Any deletion that makes total or margin nonpositive blocks support.
+
+### Interpretation and sensitivity evidence
+
+The four external sensitivity records are `cellRecoveryAndDepth`, `alternateLabelMapping`, `withinMacrophagePseudobulk`, and `alternateNormalization`. Each has this shape:
+
+```json
+{
+  "status": "not-run",
+  "artifact": null
+}
+```
+
+A completed record uses `passed` or `failed` and a nonempty `artifact` reference. The program does not verify the content or existence of that artifact; the analyst must provide auditable evidence. The inference engine does not perform these analyses itself.
+
+- **Support:** both primary lower bounds are positive, every deletion retains the positive predictions, every external sensitivity is recorded as passed with an artifact, and the design gate passes.
+- **Contradiction:** the total upper bound is nonpositive or the margin upper bound is negative, conditional on the supplied design evidence. Pending external sensitivities remain visible; a failed sensitivity blocks classification.
+- **Inconclusive:** otherwise, including any blocked gate, a failed sensitivity, a degenerate primary bootstrap distribution, or incomplete support requirements.
+
+The two-sided percentile bootstrap is approximate. Small cohorts, few mice in strata, and the nonsmooth absolute-value margin may make the intervals poorly calibrated. Four mice per arm and two per stratum do not establish adequate power or coverage. A constant primary bootstrap endpoint is conservatively labeled inconclusive instead of treating a zero-width interval as certainty. A reported support/contradiction concerns captured-cell RNA contributions only; it does not establish causation, enzyme activity, NAD concentration, human biology, or therapeutic value.
+
+### Programmatic API
+
+```js
+import { decompose } from "./tools/decompose.mjs";
+import { assessEligibility, infer } from "./tools/inference.mjs";
+
+const gate = assessEligibility(mouseRows, designEvidence);
+const point = decompose(mouseRows); // Throws if the primary sample/cell floors fail.
+const report = infer(mouseRows, {
+  resamples: 10000,
+  seed: 20261212,
+  design: designEvidence,
+  sensitivities: sensitivityEvidence,
+});
+```
+
+The tests cover exact identities, covariance, finite arithmetic, biological unit weighting, invalid inputs, deterministic and paired resampling, the 4-young/2-old failure case, confounding/imbalance gates, pending sensitivity evidence, influence diagnostics, and actual CLI exit behavior. Every passing/contradicting example is explicitly synthetic.

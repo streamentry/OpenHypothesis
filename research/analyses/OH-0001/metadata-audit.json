@@ -1,0 +1,589 @@
+{
+  "age_contrast": [
+    "3m",
+    "24m"
+  ],
+  "assays": [
+    {
+      "assay": "droplet",
+      "batch_audit": "not established; absence of a batch field is not evidence of one batch",
+      "blockers": [
+        "3m: 3 mouse-ID records; fewer than four independent mouse observations are available",
+        "3m: one or more retained mouse records have fewer than 20 exactly annotated macrophages",
+        "3m: pooled/ambiguous mouse ID must not be split into independent replicates",
+        "24m: 2 mouse-ID records; fewer than four independent mouse observations are available",
+        "24m: one or more retained mouse records have fewer than 20 exactly annotated macrophages"
+      ],
+      "cohorts": {
+        "24m": {
+          "ambiguous_or_pooled_ids": [],
+          "below_20_macrophages": [
+            "24-M-58",
+            "24-M-59"
+          ],
+          "macrophage_cells": 18,
+          "mouse_id_records": 2,
+          "sex_by_mouse_id": {
+            "male": 2
+          },
+          "total_cells": 119
+        },
+        "3m": {
+          "ambiguous_or_pooled_ids": [
+            "3-M-8/9"
+          ],
+          "below_20_macrophages": [
+            "3-F-56",
+            "3-F-57",
+            "3-M-8/9"
+          ],
+          "macrophage_cells": 13,
+          "mouse_id_records": 3,
+          "sex_by_mouse_id": {
+            "female": 2,
+            "male": 1
+          },
+          "total_cells": 1026
+        }
+      },
+      "eligibility": "infeasible",
+      "explicit_batch_columns": [],
+      "independence_note": "Mouse-ID counts are metadata records, not proof of biological independence. Assays are never pooled.",
+      "independence_verified": false,
+      "input_rows": 245389,
+      "macrophage_labels_exact": [
+        "Kupffer cell"
+      ],
+      "metadata_columns": [
+        "age",
+        "cell",
+        "cell_ontology_class",
+        "cell_ontology_id",
+        "free_annotation",
+        "index",
+        "method",
+        "mouse.id",
+        "n_genes",
+        "sex",
+        "subtissue",
+        "tissue",
+        "tissue_free_annotation"
+      ],
+      "mouse_records": [
+        {
+          "age": "1m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 1,
+            "Kupffer cell": 5,
+            "NK cell": 2,
+            "endothelial cell of hepatic sinusoid": 25,
+            "hepatic stellate cell": 2,
+            "hepatocyte": 434,
+            "myeloid leukocyte": 1,
+            "plasmacytoid dendritic cell": 1
+          },
+          "macrophage_cells": 5,
+          "mouse_id": "1-M-62",
+          "sex": "male",
+          "subtissue_counts": {
+            "HEPATOCYTES": 471
+          },
+          "total_cells": 471
+        },
+        {
+          "age": "1m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 16,
+            "Kupffer cell": 609,
+            "NK cell": 245,
+            "endothelial cell of hepatic sinusoid": 495,
+            "hepatic stellate cell": 26,
+            "hepatocyte": 881,
+            "myeloid leukocyte": 34,
+            "plasmacytoid dendritic cell": 14
+          },
+          "macrophage_cells": 609,
+          "mouse_id": "1-M-63",
+          "sex": "male",
+          "subtissue_counts": {
+            "HEPATOCYTES": 812,
+            "LIVER-NPC": 1508
+          },
+          "total_cells": 2320
+        },
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "Kupffer cell": 12,
+            "NK cell": 2,
+            "endothelial cell of hepatic sinusoid": 9,
+            "hepatic stellate cell": 1,
+            "hepatocyte": 363
+          },
+          "macrophage_cells": 12,
+          "mouse_id": "3-F-56",
+          "sex": "female",
+          "subtissue_counts": {
+            "nan": 387
+          },
+          "total_cells": 387
+        },
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "Kupffer cell": 1,
+            "endothelial cell of hepatic sinusoid": 5,
+            "hepatocyte": 173
+          },
+          "macrophage_cells": 1,
+          "mouse_id": "3-F-57",
+          "sex": "female",
+          "subtissue_counts": {
+            "nan": 179
+          },
+          "total_cells": 179
+        },
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": true,
+          "annotation_counts": {
+            "duct epithelial cell": 2,
+            "endothelial cell of hepatic sinusoid": 5,
+            "hepatocyte": 453
+          },
+          "macrophage_cells": 0,
+          "mouse_id": "3-M-8/9",
+          "sex": "male",
+          "subtissue_counts": {
+            "hepatocytes": 460
+          },
+          "total_cells": 460
+        },
+        {
+          "age": "18m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 24,
+            "Kupffer cell": 221,
+            "NK cell": 109,
+            "endothelial cell of hepatic sinusoid": 27,
+            "hepatic stellate cell": 2,
+            "hepatocyte": 267,
+            "myeloid leukocyte": 40,
+            "plasmacytoid dendritic cell": 8
+          },
+          "macrophage_cells": 221,
+          "mouse_id": "18-F-51",
+          "sex": "female",
+          "subtissue_counts": {
+            "Hepatocytes": 261,
+            "Npc": 437
+          },
+          "total_cells": 698
+        },
+        {
+          "age": "21m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 39,
+            "Kupffer cell": 25,
+            "NK cell": 32,
+            "endothelial cell of hepatic sinusoid": 14,
+            "hepatic stellate cell": 2,
+            "hepatocyte": 250,
+            "myeloid leukocyte": 4,
+            "plasmacytoid dendritic cell": 1
+          },
+          "macrophage_cells": 25,
+          "mouse_id": "21-F-54",
+          "sex": "female",
+          "subtissue_counts": {
+            "Hepatocytes": 277,
+            "Npc": 90
+          },
+          "total_cells": 367
+        },
+        {
+          "age": "24m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "endothelial cell of hepatic sinusoid": 2,
+            "hepatocyte": 74
+          },
+          "macrophage_cells": 0,
+          "mouse_id": "24-M-58",
+          "sex": "male",
+          "subtissue_counts": {
+            "Hepatocytes": 76
+          },
+          "total_cells": 76
+        },
+        {
+          "age": "24m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 3,
+            "Kupffer cell": 18,
+            "NK cell": 7,
+            "endothelial cell of hepatic sinusoid": 5,
+            "hepatic stellate cell": 1,
+            "hepatocyte": 4,
+            "myeloid leukocyte": 5
+          },
+          "macrophage_cells": 18,
+          "mouse_id": "24-M-59",
+          "sex": "male",
+          "subtissue_counts": {
+            "Hepatocytes": 43
+          },
+          "total_cells": 43
+        },
+        {
+          "age": "30m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 33,
+            "Kupffer cell": 1608,
+            "NK cell": 56,
+            "endothelial cell of hepatic sinusoid": 3,
+            "hepatocyte": 1,
+            "myeloid leukocyte": 177,
+            "plasmacytoid dendritic cell": 7
+          },
+          "macrophage_cells": 1608,
+          "mouse_id": "30-M-3",
+          "sex": "male",
+          "subtissue_counts": {
+            "LIVER": 1885
+          },
+          "total_cells": 1885
+        },
+        {
+          "age": "30m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 14,
+            "Kupffer cell": 3,
+            "NK cell": 11,
+            "endothelial cell of hepatic sinusoid": 5,
+            "myeloid leukocyte": 12,
+            "plasmacytoid dendritic cell": 1
+          },
+          "macrophage_cells": 3,
+          "mouse_id": "30-M-4",
+          "sex": "male",
+          "subtissue_counts": {
+            "LIVER HEPATOCYTES": 46
+          },
+          "total_cells": 46
+        },
+        {
+          "age": "30m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 73,
+            "Kupffer cell": 44,
+            "NK cell": 88,
+            "endothelial cell of hepatic sinusoid": 80,
+            "hepatic stellate cell": 5,
+            "hepatocyte": 29,
+            "myeloid leukocyte": 34,
+            "plasmacytoid dendritic cell": 9
+          },
+          "macrophage_cells": 44,
+          "mouse_id": "30-M-5",
+          "sex": "male",
+          "subtissue_counts": {
+            "LIVER_HEP": 121,
+            "LIVER_NPC": 241
+          },
+          "total_cells": 362
+        }
+      ],
+      "source": {
+        "accession": "GSM4505404",
+        "bytes": 3247083,
+        "sha256": "18a84d0e425ad0384ffb72ff8a9c83c0275468e7bdba31baec85dc4fd5cedea0",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505404/suppl/GSM4505404_tabula-muris-senis-droplet-official-raw-obj-metadata.csv.gz"
+      },
+      "tissue": "Liver",
+      "tissue_rows": 7294
+    },
+    {
+      "assay": "facs",
+      "batch_audit": "not established; absence of a batch field is not evidence of one batch",
+      "blockers": [
+        "3m: one or more retained mouse records have fewer than 20 exactly annotated macrophages",
+        "24m: 2 mouse-ID records; fewer than four independent mouse observations are available"
+      ],
+      "cohorts": {
+        "24m": {
+          "ambiguous_or_pooled_ids": [],
+          "below_20_macrophages": [],
+          "macrophage_cells": 108,
+          "mouse_id_records": 2,
+          "sex_by_mouse_id": {
+            "male": 2
+          },
+          "total_cells": 948
+        },
+        "3m": {
+          "ambiguous_or_pooled_ids": [],
+          "below_20_macrophages": [
+            "3_56_F",
+            "3_57_F",
+            "3_9_M"
+          ],
+          "macrophage_cells": 47,
+          "mouse_id_records": 4,
+          "sex_by_mouse_id": {
+            "female": 2,
+            "male": 2
+          },
+          "total_cells": 731
+        }
+      },
+      "eligibility": "infeasible",
+      "explicit_batch_columns": [],
+      "independence_note": "Mouse-ID counts are metadata records, not proof of biological independence. Assays are never pooled.",
+      "independence_verified": false,
+      "input_rows": 110824,
+      "macrophage_labels_exact": [
+        "Kupffer cell"
+      ],
+      "metadata_columns": [
+        "FACS.selection",
+        "age",
+        "cell",
+        "cell_ontology_class",
+        "cell_ontology_id",
+        "free_annotation",
+        "index",
+        "method",
+        "mouse.id",
+        "n_counts",
+        "n_genes",
+        "sex",
+        "subtissue",
+        "tissue"
+      ],
+      "mouse_records": [
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 28,
+            "Kupffer cell": 33,
+            "NK cell": 3,
+            "T cell": 2,
+            "endothelial cell of hepatic sinusoid": 163,
+            "hepatocyte": 148,
+            "mature NK T cell": 27,
+            "myeloid leukocyte": 12,
+            "neutrophil": 4
+          },
+          "macrophage_cells": 33,
+          "mouse_id": "3_11_M",
+          "sex": "male",
+          "subtissue_counts": {
+            "Hepatocytes": 110,
+            "Non-hepatocytes": 310
+          },
+          "total_cells": 420
+        },
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "hepatocyte": 82
+          },
+          "macrophage_cells": 0,
+          "mouse_id": "3_56_F",
+          "sex": "female",
+          "subtissue_counts": {
+            "Hepatocytes": 82
+          },
+          "total_cells": 82
+        },
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "hepatocyte": 79
+          },
+          "macrophage_cells": 0,
+          "mouse_id": "3_57_F",
+          "sex": "female",
+          "subtissue_counts": {
+            "Hepatocytes": 79
+          },
+          "total_cells": 79
+        },
+        {
+          "age": "3m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 6,
+            "CD4-positive, alpha-beta T cell": 1,
+            "Kupffer cell": 14,
+            "NK cell": 2,
+            "endothelial cell of hepatic sinusoid": 26,
+            "hepatocyte": 92,
+            "mature NK T cell": 4,
+            "myeloid leukocyte": 5
+          },
+          "macrophage_cells": 14,
+          "mouse_id": "3_9_M",
+          "sex": "male",
+          "subtissue_counts": {
+            "Hepatocytes": 65,
+            "Non-hepatocytes": 85
+          },
+          "total_cells": 150
+        },
+        {
+          "age": "18m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 15,
+            "Kupffer cell": 19,
+            "NK cell": 2,
+            "T cell": 3,
+            "endothelial cell of hepatic sinusoid": 118,
+            "hepatocyte": 94,
+            "mature NK T cell": 8,
+            "myeloid leukocyte": 13,
+            "neutrophil": 3
+          },
+          "macrophage_cells": 19,
+          "mouse_id": "18_45_M",
+          "sex": "male",
+          "subtissue_counts": {
+            "Liver non-hepato/SCs_st": 275
+          },
+          "total_cells": 275
+        },
+        {
+          "age": "18m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 91,
+            "CD4-positive, alpha-beta T cell": 12,
+            "CD8-positive, alpha-beta T cell": 11,
+            "Kupffer cell": 76,
+            "NK cell": 17,
+            "T cell": 13,
+            "endothelial cell of hepatic sinusoid": 125,
+            "hepatocyte": 63,
+            "mature NK T cell": 65,
+            "myeloid leukocyte": 53,
+            "neutrophil": 7
+          },
+          "macrophage_cells": 76,
+          "mouse_id": "18_46_F",
+          "sex": "female",
+          "subtissue_counts": {
+            "Liver non-hepato/SCs": 277,
+            "Liver non-hepato/SCs_st": 256
+          },
+          "total_cells": 533
+        },
+        {
+          "age": "18m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 13,
+            "CD4-positive, alpha-beta T cell": 1,
+            "CD8-positive, alpha-beta T cell": 2,
+            "Kupffer cell": 12,
+            "NK cell": 1,
+            "T cell": 5,
+            "endothelial cell of hepatic sinusoid": 87,
+            "hepatocyte": 226,
+            "mature NK T cell": 9,
+            "myeloid leukocyte": 10,
+            "neutrophil": 6
+          },
+          "macrophage_cells": 12,
+          "mouse_id": "18_53_M",
+          "sex": "male",
+          "subtissue_counts": {
+            "Liver non-hepato/SCs": 372
+          },
+          "total_cells": 372
+        },
+        {
+          "age": "24m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 22,
+            "CD4-positive, alpha-beta T cell": 11,
+            "CD8-positive, alpha-beta T cell": 2,
+            "Kupffer cell": 36,
+            "NK cell": 9,
+            "T cell": 10,
+            "endothelial cell of hepatic sinusoid": 87,
+            "hepatocyte": 258,
+            "mature NK T cell": 43,
+            "myeloid leukocyte": 22,
+            "neutrophil": 8
+          },
+          "macrophage_cells": 36,
+          "mouse_id": "24_58_M",
+          "sex": "male",
+          "subtissue_counts": {
+            "Hepatocytes": 182,
+            "Non-hepatocytes": 326
+          },
+          "total_cells": 508
+        },
+        {
+          "age": "24m",
+          "ambiguous_or_pooled_id": false,
+          "annotation_counts": {
+            "B cell": 35,
+            "CD4-positive, alpha-beta T cell": 17,
+            "CD8-positive, alpha-beta T cell": 49,
+            "Kupffer cell": 72,
+            "NK cell": 8,
+            "T cell": 12,
+            "endothelial cell of hepatic sinusoid": 11,
+            "hepatocyte": 120,
+            "mature NK T cell": 20,
+            "myeloid leukocyte": 94,
+            "neutrophil": 2
+          },
+          "macrophage_cells": 72,
+          "mouse_id": "24_59_M",
+          "sex": "male",
+          "subtissue_counts": {
+            "Hepatocytes": 91,
+            "Non-hepatocytes": 349
+          },
+          "total_cells": 440
+        }
+      ],
+      "source": {
+        "accession": "GSM4505405",
+        "bytes": 2124473,
+        "sha256": "6ee6f5f64ebdd5dc78b0383792d7a3073a32cf5a5814762217a9e0147988be35",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz"
+      },
+      "tissue": "Liver",
+      "tissue_rows": 2859
+    }
+  ],
+  "audit_type": "metadata-only feasibility",
+  "expression_accessed": false,
+  "hypothesis": "OH-0001",
+  "interpretation": "Failure of dataset eligibility does not support or refute the biological hypothesis. Do not run the primary effect or relax the original criteria after this audit.",
+  "minimum_macrophages_per_mouse": 20,
+  "minimum_mice_per_age_arm": 4,
+  "plan_version": "0.1",
+  "schema_version": 1,
+  "status": "infeasible"
+}

@@ -2,6 +2,32 @@
 
 > An independent research project using AI as a core collaborator to generate, stress-test, and openly publish high-quality mechanistic hypotheses in biology and aging.
 
+## Current work — 12 December 2026
+
+The research foundation is implemented. The first real-data task was a metadata feasibility audit of **OH-0001**, the proposed liver CD38 decomposition. **The planned 3-month versus 24-month analysis is infeasible under its original eligibility criteria:** each assay has only two old mouse identifiers, below the minimum of four. No gene-expression result has been produced. This is a documented stop decision, not a falsification of the biological hypothesis.
+
+| Record | What it provides |
+| --- | --- |
+| [OH-0001 hypothesis](research/hypotheses/2026-12-12-cd38-macrophage-composition.md) | Draft prediction, rival explanations and explicit falsifiers |
+| [Executed feasibility audit](research/analyses/OH-0001/feasibility.md) | Actual sample counts, pooled-identity and cell-recovery limitations |
+| [Source audit](research/notes/OH-0001-source-audit.md) | Verified prior overlap, correction notice and access limitations |
+| [Evidence map](research/literature/2026-12-12-cd38-evidence-map.md) | Primary-source claims with boundaries and competing observations |
+| [Analysis plan](research/analyses/OH-0001/plan.md) | Original stop rules, version history and prospective inference constraints |
+| [Tools](tools/README.md) | Reproducible metadata audit and tested decomposition/inference commands |
+| [Roadmap](docs/roadmap.md) | Completed work and remaining scientific milestones |
+
+### Run the checks
+
+Requires Node.js 20+ and Python 3.12+. The research tools use only their standard libraries.
+
+```sh
+npm run check
+```
+
+This runs Node tests, validates hypothesis metadata, and tests the metadata audit. CI runs the same checks. Synthetic tests validate software behavior; they do not validate a biological hypothesis. Follow the [tool documentation](tools/README.md) to reproduce the real metadata audit.
+
+The original project brief below remains the long-term direction. Its proposed architecture and unchecked items are not claims of completed implementation.
+
 ---
 
 ## 1. Project Brief

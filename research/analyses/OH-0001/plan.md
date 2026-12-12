@@ -1,6 +1,14 @@
-# OH-0001: proposed analysis plan v0.1
+# OH-0001: analysis plan and feasibility decision
 
-**Not preregistered externally, not executed.** Freeze an updated version before viewing the primary outcome, after metadata-only feasibility checks.
+Version 0.2 | 2026-12-12 | **Primary expression analysis not executed: infeasible under v0.1.** Not externally preregistered.
+
+## Decision after metadata inspection
+
+The [executed metadata audit](feasibility.md) found only two 24-month liver mouse identifiers in each assay. Both assays therefore fail the original minimum of four independent mice per age group; some samples also fail the cell-count floor. Droplet metadata include a pooled/ambiguous young animal identifier. The original criteria have not been relaxed, low-cell mice have not been silently removed, and the two assays have not been pooled. No Cd38 expression values were accessed.
+
+This is an infeasible test of the proposed contrast, not evidence for or against the biological claim. The hypothesis remains draft. The original proposed protocol is preserved as [plan-v0.1.md](plan-v0.1.md). The specification below retains its target and stop rules. A future dataset or a different target requires a separately dated plan before outcome inspection.
+
+The original Figshare DOI below identifies an older snapshot. The audit resolves official per-assay GEO metadata, records file checksums, and distinguishes that snapshot from later official objects; it does not silently mix releases.
 
 ## Data and eligibility
 
@@ -26,6 +34,19 @@ Report mouse-level data, component estimates and joint uncertainty. Prespecify 1
 
 Sensitivity checks: age/sex/assay balance, cell recovery and depth distributions, alternate preregistered cell-label mapping, within-macrophage pseudobulk RNA comparison, alternate count normalization, and leave-one-mouse-out. If other assay and an independent cohort are eligible, repeat separately. No claims of independent replication when reusing previously analyzed samples. Distinguish relative cell capture from biological abundance.
 
+## Prospective implementation constraints
+
+The reusable inference implementation adds conservative operational gates for a future eligible dataset. These are new documented implementation decisions, not a claim that v0.1 specified every detail:
+
+- Preserve the equal-mouse estimand. Resampling within age/sex strata preserves observed sex composition and does not adjust unequal age-group sex proportions; imbalance blocks inferential interpretation.
+- Require verified independent animal identities, all eligible animals represented, linear normalization, and a cell-label definition independent of Cd38. Unknown evidence fails the gate.
+- Require one assay, known sex and technical batch, age overlap and equal batch proportions within sex, and at least two mice per age/sex stratum, in addition to the original overall sample and cell floors.
+- Resample complete mouse records together so abundance, expression and covariance remain linked. Resampling cells does not increase biological replication.
+- Preserve all leave-one-mouse-out influence results. They are sensitivity checks, not newly eligible datasets. Degenerate bootstrap endpoints and missing or failed prespecified sensitivity checks cannot yield support.
+- Treat design flags and artifact references as caller attestations. The code cannot verify biological independence, laboratory metadata or the quality of normalization from a boolean flag.
+
+The 97.5% marginal intervals target nominal 95% joint coverage through the Bonferroni construction only if the marginal intervals are valid. Small animal cohorts, sparse strata and the absolute-value dominance margin can make percentile-bootstrap coverage inaccurate. No calibrated coverage claim follows from the chosen percentages or the software tests.
+
 ## Implementation status
 
-The dependency-free calculator in tools/decompose.mjs implements the point estimand and guards the minimal input format. It does not extract data, normalize reads, adjust confounding, calculate intervals, perform QC or run biological analyses. Those tasks are pending. Synthetic examples only. Publish a manifest, command, code version, environment, mouse-level input and results as licensing permits.
+The dependency-free tools implement validated point decomposition, seeded paired mouse bootstrap intervals, influence checks and conservative result classification. They have been tested on synthetic data. No real expression estimate, interval, p-value, support or contradiction has been generated for this cohort. The metadata-only audit is a separate executed result. Raw-count extraction and gene-expression analysis remain unexecuted because the eligibility gate failed. See [tools documentation](../../../tools/README.md) for the CLI and input contract.

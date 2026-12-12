@@ -6,6 +6,7 @@
   "date": "2026-12-12",
   "updated": "2026-12-12",
   "status": "draft",
+  "analysisStatus": "infeasible",
   "confidence": "low",
   "kind": "replication-refinement",
   "tags": [
@@ -36,7 +37,9 @@
 
 # Does macrophage abundance dominate age-associated Cd38 transcript signal in mouse liver?
 
-**Draft proposal; no new biological results.** CD38 has been implicated in age-associated changes to NAD metabolism. We propose a limited computational refinement: in recovered liver cells, estimate how much of the age-associated macrophage Cd38 transcript contribution is attributable to changing macrophage fraction versus changing mean expression within the annotated population.
+**Draft proposal; the proposed dataset fails the eligibility criteria.** The executed metadata audit found only two 24-month liver mouse identifiers in each assay, below the minimum of four. The primary expression analysis was stopped before Cd38 values were accessed. This does not support or refute the biological prediction. See the [feasibility report](../analyses/OH-0001/feasibility.md).
+
+The proposed refinement asks how much of the age-associated macrophage Cd38 transcript contribution in recovered liver cells is attributable to changing macrophage fraction versus changing mean expression within the annotated population. CD38 has been implicated in age-associated NAD changes, but this algebraic decomposition cannot establish a causal mechanism.
 
 ## Claim and scope
 
@@ -44,7 +47,7 @@ In a prespecified old-versus-young mouse liver comparison, the positive abundanc
 
 ## Mechanistic motivation
 
-Age-associated inflammation can alter immune composition and macrophage transcriptional states. Both may raise the recovered-cell CD38 transcript signal. Prior studies report CD38-dependent NAD changes and senescence-associated immune accumulation, but that does not quantify this specific decomposition in a fixed atlas cohort.
+Age-associated inflammation can alter immune composition and macrophage transcriptional states. Both may raise the recovered-cell CD38 transcript signal. Covarrubias et al. already examined Cd38 in TMS liver Kupffer cells (Fig. 6d–i), and Chini et al. reported changes in both CD38-positive immune-cell fraction and per-cell signal. The specific symmetric decomposition is a possible audit/refinement of those findings, not a newly discovered compositional-versus-expression distinction. See the [verified evidence map](../literature/2026-12-12-cd38-evidence-map.md).
 
 ## Evidence ledger
 
@@ -69,7 +72,7 @@ Use fixed cell labels defined independently of Cd38 expression, a single assay a
 
 ## Test and feasibility
 
-See [analysis plan](../analyses/OH-0001/plan.md) and [source/critique log](../notes/OH-0001-review.md). Tabula Muris Senis, GEO GSE132042, is a candidate; no data were downloaded or examined. The included calculator has synthetic checks only.
+See [analysis plan](../analyses/OH-0001/plan.md), [feasibility report](../analyses/OH-0001/feasibility.md), and [source audit](../notes/OH-0001-source-audit.md). Official Tabula Muris Senis per-assay cell metadata were downloaded and audited; no gene-expression matrix was downloaded or examined. Both assays fail the prespecified animal-count floor. Zero-macrophage samples and the pooled/ambiguous identifier remain visible in the audit. The reusable inference tools have synthetic checks only.
 
 ## Novelty and limitations
 
@@ -77,7 +80,7 @@ Prior work has already linked CD38-expressing macrophages, inflammatory aging an
 
 ## Review and AI disclosure
 
-AI-assisted proposal, source mapping and code generation; no human or independent domain review completed. Status: draft, low confidence for the exact dominance prediction. No real-data result.
+AI-assisted proposal, source mapping and code generation, followed by separate AI source and metadata audits. No independent human domain review is recorded. Status: draft, low confidence for the exact dominance prediction; analysis status: infeasible. Real metadata were audited; no real expression result or biological validation exists. Merging the repository implementation does not change that status.
 
 ## References
 
