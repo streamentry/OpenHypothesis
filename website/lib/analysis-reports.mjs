@@ -88,7 +88,7 @@ export const analysisReports = Object.freeze([{
   description: 'The supplied matrix fails the frozen integer-count gate before any age model is fitted. The 51-animal metadata and collection-day limits are retained.',
   evidenceRole: 'independent_age_collection_cohort_description',
   roleLabel: 'Descriptive cohort check',
-  scopeNote: 'This independently collected cohort fails the stricter age/collection-day screen. Point estimates and whole-cohort deletion ranges describe the deposited samples; they are not confidence intervals, causal aging effects or confirmatory replication.',
+  scopeNote: 'This independently collected cohort fails the stricter age/collection-day screen. Input validation stopped before normalization or fitting; no age coefficients were estimated. The separate count-format amendment preserves this original stop.',
   sourcePath: 'research/analyses/OH-0002/gse314817-descriptive/report.md',
   resultPath: 'research/analyses/OH-0002/gse314817-descriptive/results.json',
   executionPath: 'research/analyses/OH-0002/gse314817-descriptive/execution.json',
@@ -108,6 +108,36 @@ export const analysisReports = Object.freeze([{
     { label: 'Strict metadata screen', path: 'research/notes/2026-12-13-independent-cohort-screen.md' },
     { label: 'Separate numerical review', path: 'research/notes/2026-12-13-gse314817-descriptive-numerical-review.md' },
   ],
+}, {
+  slug: 'oh-0002/gse314817-fractional-descriptive',
+  id: 'OH-0002-gse314817-fractional-descriptive',
+  hypothesis: 'OH-0002',
+  title: 'GSE314817: positive descriptive directions after a format amendment',
+  description: 'All 14 fixed age coefficients are positive after a public pre-target count-format amendment. Age/collection confounding, the original input stop and earlier contrary results remain visible.',
+  evidenceRole: 'independent_age_collection_cohort_description',
+  roleLabel: 'Amended descriptive cohort check',
+  scopeNote: 'This pre-target format amendment reuses the 51 animals from the preserved v1 input stop. Age and collection cohort cannot be separated. Point estimates and deletion ranges are descriptive; exact upstream read-assignment settings remain unverified.',
+  sourcePath: 'research/analyses/OH-0002/gse314817-fractional-descriptive/report.md',
+  resultPath: 'research/analyses/OH-0002/gse314817-fractional-descriptive/results.json',
+  executionPath: 'research/analyses/OH-0002/gse314817-fractional-descriptive/execution.json',
+  hypothesisPath,
+  tags: ['aging', 'CD38', 'count-estimates', 'descriptive', 'reproducibility'],
+  sources: [
+    'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE314817',
+    'https://doi.org/10.1126/sciadv.ady8401',
+    'https://doi.org/10.5281/zenodo.18190271',
+    'https://qiagen.my.salesforce-sites.com/KnowledgeBase/KnowledgeNavigatorPage?categoryName=BioX&id=kA4Sc0000000Pb7KAE',
+  ],
+  artifacts: [
+    { label: 'Public pre-target amendment', path: 'research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md' },
+    { label: 'Machine-readable protocol', path: 'research/analyses/OH-0002/gse314817-fractional-descriptive/protocol.json' },
+    { label: 'Preserved v1 input-stop report', path: 'research/analyses/OH-0002/gse314817-descriptive/report.md' },
+    { label: 'Verified animal map', path: 'research/analyses/OH-0002/gse314817-descriptive/samples.csv' },
+    { label: 'All model records and decimal accounting', path: 'research/analyses/OH-0002/gse314817-fractional-descriptive/results.json' },
+    { label: 'Execution and source hashes', path: 'research/analyses/OH-0002/gse314817-fractional-descriptive/execution.json' },
+    { label: 'Pre-freeze review', path: 'research/analyses/OH-0002/gse314817-fractional-descriptive/review/pre_freeze_review.md' },
+    { label: 'Separate numerical review', path: 'research/notes/2026-12-13-gse314817-fractional-descriptive-review.md' },
+  ],
 }]);
 
 export const analysisReport = analysisReports[0];
@@ -118,10 +148,12 @@ export function getAnalysisReport(slug) {
   return report;
 }
 
+const originalFigureProvenance = 'research/analyses/OH-0002/figure-provenance.json';
 export const analysisFigures = Object.freeze([
-  { source: 'research/analyses/OH-0002/library-depth.png', route: 'figures/oh-0002/library-depth.png', width: 1908, height: 1044 },
-  { source: 'research/analyses/OH-0002/qc-followup/association.png', route: 'figures/oh-0002/qc-followup/association.png', width: 2556, height: 1404 },
-  { source: 'research/analyses/OH-0002/replication/association.png', route: 'figures/oh-0002/replication/association.png', width: 2556, height: 1404 },
+  { source: 'research/analyses/OH-0002/library-depth.png', route: 'figures/oh-0002/library-depth.png', width: 1908, height: 1044, reportSlug: 'oh-0002', provenancePath: originalFigureProvenance },
+  { source: 'research/analyses/OH-0002/qc-followup/association.png', route: 'figures/oh-0002/qc-followup/association.png', width: 2556, height: 1404, reportSlug: 'oh-0002', provenancePath: originalFigureProvenance },
+  { source: 'research/analyses/OH-0002/replication/association.png', route: 'figures/oh-0002/replication/association.png', width: 2556, height: 1404, reportSlug: 'oh-0002', provenancePath: originalFigureProvenance },
+  { source: 'research/analyses/OH-0002/gse314817-fractional-descriptive/descriptive.png', route: 'figures/oh-0002/gse314817-fractional-descriptive/descriptive.png', width: 2400, height: 1200, reportSlug: 'oh-0002/gse314817-fractional-descriptive', provenancePath: 'research/analyses/OH-0002/gse314817-fractional-descriptive/figure-provenance.json' },
 ]);
 
 const cases = [
@@ -148,7 +180,7 @@ function readJson(relative) {
 
 export function reportFigures(slug) {
   getAnalysisReport(slug);
-  return slug === analysisReport.slug ? analysisFigures : [];
+  return analysisFigures.filter(item => item.reportSlug === slug);
 }
 
 export function readAnalysisMetadata(slug) {
@@ -171,11 +203,17 @@ export function readAnalysisCases(slug = analysisReport.slug) {
     const resultPath = report.resultPath;
     if (!resultPath) throw new Error('Descriptive result path is required.');
     const result = readJson(resultPath);
-    if (result.analysis_id !== 'OH-0002-GSE314817-descriptive-v1.0' ||
+    const amended = report.id === 'OH-0002-gse314817-fractional-descriptive';
+    const expectedId = amended ? 'OH-0002-GSE314817-fractional-descriptive-v1.1' : 'OH-0002-GSE314817-descriptive-v1.0';
+    const expectedMeasurement = amended ? 'symbol_aggregated_supplied_count_estimates' : 'symbol_aggregated_supplied_raw_counts';
+    if (result.analysis_id !== expectedId ||
         result.evidence_role !== report.evidenceRole || result.confirmatory_evidence !== false ||
         result.strict_cohort_screen_passed !== false || result.age_collection_day_separable !== false ||
         result.inferential_intervals_or_p_values !== false || result.upstream_feature_export_identity_verified !== false ||
-        result.measurement !== 'symbol_aggregated_supplied_raw_counts' || result.expected_model_records !== 14) {
+        result.measurement !== expectedMeasurement || result.expected_model_records !== 14 ||
+        (amended && (result.is_new_cohort_relative_to_parent !== false ||
+          result.upstream_assignment_parameters_verified !== false ||
+          result.count_availability_comparison !== 'exact_aggregated_decimal'))) {
       throw new Error('The descriptive display requires its saved count, design and nonconfirmatory boundaries.');
     }
     return [{
@@ -272,12 +310,12 @@ export function readAnalysisCases(slug = analysisReport.slug) {
   });
 }
 
-/** Serve only the three original PNGs, with their committed provenance intact. */
+/** Serve only registered PNGs, checking each report's committed provenance. */
 export function readAnalysisFigure(route) {
   const figure = analysisFigures.find(item => item.route === route);
   if (!figure) throw new Error(`Unregistered analysis figure: ${route}`);
   const bytes = readSource(figure.source);
-  const provenance = JSON.parse(readSource('research/analyses/OH-0002/figure-provenance.json').toString('utf8'));
+  const provenance = readJson(figure.provenancePath);
   const expected = provenance.outputs.find(item => item.path === figure.source);
   const digest = createHash('sha256').update(bytes).digest('hex');
   if (!expected || expected.sha256 !== digest || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||

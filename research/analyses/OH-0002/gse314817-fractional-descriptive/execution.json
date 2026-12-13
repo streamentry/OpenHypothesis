@@ -1,0 +1,146 @@
+{
+  "classification": "uniformly_positive_descriptive_direction",
+  "command": [
+    "python3",
+    "tools/gse314817_fractional_descriptive.py",
+    "--freeze-commit",
+    "05374881d05ae0d975b42ea3a2dc2743aaaee014"
+  ],
+  "completed_model_fits": 14,
+  "confirmatory_evidence": false,
+  "executed_at_utc": "2026-12-13T02:35:59.165433+00:00",
+  "inferential_intervals_or_p_values": false,
+  "output_hashes": {
+    "cohort-summaries.csv": {
+      "bytes": 497,
+      "sha256": "3ae4e2606caea5e957e70b8e40e3613a19e2fd9c09a713fde3c49d326fc1140e"
+    },
+    "counts-source.json": {
+      "bytes": 651,
+      "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+    },
+    "model-results.csv": {
+      "bytes": 10275,
+      "sha256": "e0975e8e114065eeff63680958db326066c2efb6f2d7499695d71d5753e68c27"
+    },
+    "results.json": {
+      "bytes": 771011,
+      "sha256": "86e2ef8b79af4a1081e52df9181ba6f34179569d649ad546700e8d0012530369"
+    },
+    "sample-derived.csv": {
+      "bytes": 72552,
+      "sha256": "9560cd5eff1d15edc453c5881ad5501ad77544449d7682843bf7b2dc1d5ee2fc"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "provenance": {
+    "engine": {
+      "bytes": 33771,
+      "filename": "tools/gse314817_fractional_descriptive.py",
+      "sha256": "5064323cc3f9d459f9e00a5d7a5bcad9f8207f045e9da37eaf5fde790f2941b0"
+    },
+    "numerical_runtime": {
+      "numpy": "2.3.5",
+      "python": "3.12.16",
+      "scipy": "1.17.0"
+    },
+    "parent": {
+      "engine": {
+        "bytes": 44247,
+        "path": "tools/gse314817_descriptive.py",
+        "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+      },
+      "freeze_commit": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+      "plan": {
+        "bytes": 13496,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/plan.md",
+        "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+      },
+      "protocol": {
+        "bytes": 3813,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/protocol.json",
+        "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+      },
+      "recorded_outputs": [
+        {
+          "bytes": 651,
+          "path": "research/analyses/OH-0002/gse314817-descriptive/counts-source.json",
+          "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+        },
+        {
+          "bytes": 11217,
+          "path": "research/analyses/OH-0002/gse314817-descriptive/results.json",
+          "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8"
+        },
+        {
+          "bytes": 322,
+          "path": "research/analyses/OH-0002/gse314817-descriptive/sample-derived.csv",
+          "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4"
+        },
+        {
+          "bytes": 132,
+          "path": "research/analyses/OH-0002/gse314817-descriptive/cohort-summaries.csv",
+          "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43"
+        },
+        {
+          "bytes": 3093,
+          "path": "research/analyses/OH-0002/gse314817-descriptive/model-results.csv",
+          "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4"
+        },
+        {
+          "bytes": 2841,
+          "path": "research/analyses/OH-0002/gse314817-descriptive/execution.json",
+          "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4"
+        }
+      ],
+      "samples": {
+        "bytes": 3665,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/samples.csv",
+        "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+      },
+      "stop_commit": "80e67b37c98980dc21baa283159faf229eb22cd3"
+    },
+    "plan": {
+      "bytes": 10910,
+      "sha256": "c62f18e9759e53b16a80344fa41a5de97b0c9ca7e09d2cffb6c8a479971be42e"
+    },
+    "project_dependencies": {
+      "tools/bulk_analysis.py": {
+        "bytes": 42960,
+        "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+      },
+      "tools/bulk_format.py": {
+        "bytes": 6141,
+        "sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b"
+      },
+      "tools/bulk_metadata.py": {
+        "bytes": 9642,
+        "sha256": "e0a242da703a19bd2aabbe29d8f515c83d56eb777ff5e56f0598d4ed83aae4fa"
+      },
+      "tools/gse314817_descriptive.py": {
+        "bytes": 44247,
+        "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+      },
+      "tools/tms_metadata.py": {
+        "bytes": 11361,
+        "sha256": "9e137c8b1a3b5102301bbbcd147278cca9d4f1de4ed7c8b11c8e3132a3b0cc95"
+      }
+    },
+    "protocol": {
+      "bytes": 7311,
+      "sha256": "9d7792f5fbd96e491347176df10051373010dd6139b43991f3207c33205347ee"
+    },
+    "public_freeze_commit": "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/05374881d05ae0d975b42ea3a2dc2743aaaee014",
+    "sample_map": {
+      "bytes": 3665,
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    },
+    "verification_tolerances": {
+      "atol": 1e-10,
+      "rtol": 1e-09
+    }
+  },
+  "strict_cohort_screen_passed": false,
+  "upstream_matrix_redistributed": false
+}

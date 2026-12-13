@@ -1,0 +1,1103 @@
+{
+  "aggregation": {
+    "duplicated_gene_name_count": 329,
+    "source_gene_rows": 25113,
+    "source_library_totals_exact_in_sample_order": [
+      "101086382.9188018102452171567279892119645810143818296010013",
+      "75723255.976727577561521582927293054497134536863450012612",
+      "82418598.084277288671479667322149515188471345709751691",
+      "61189886.951136748631857417662834575023740578949491210074",
+      "55740595.9992128307897112622813282523332469854963626274213",
+      "71773071.06900820037046962352364111372148480066969315712",
+      "72832944.9442068824049895959144281115692400586783966842",
+      "57228066.0561430889013313185495529036635459834673523157117",
+      "50046776.9878936926514327199348251604823379891005723955",
+      "62810705.019994493089794098829726250758591634499400983321",
+      "70271100.051120995616412189437499621223471136628385345736",
+      "91888958.0386845660201858358487176988931105680507993503413",
+      "90205699.1223452742144271507470392691963627566501380442689",
+      "50491055.942100004887392999171686607629196507100760446242",
+      "73953834.0151459566493482782104353126781370546736481448026",
+      "88037396.0418381755277719230356201123639391518606883663052",
+      "57101716.00472965863015562033894682931975972292215",
+      "53603464.99626519798238076861714729474792847633177042739",
+      "68011391.1256112636656959593480342216841044380570339794078",
+      "77829716.9737086352693850588859040693267411666097029524",
+      "66658225.94666428401479443875033620004691602683964261",
+      "83477445.8611073060238583062293558724401516433844420479536",
+      "59652756.9100008520765649391355095637049099630422689665",
+      "67733350.040386906474359746986571403197722920956269",
+      "65950535.9662519981132932334649395445411432726288584545026",
+      "58702039.99001103603160187681935897444008206034678734283",
+      "70106493.03794742348598163977331910000338517766784623682",
+      "52389720.9569350382288526792554670819358217798668685028026",
+      "65526080.0358194459608043828046358478972820897523367498133",
+      "64441498.975700182777429375920832253832277236531945298568",
+      "76199569.02600044453485256851556951400627765637602891",
+      "64415426.07058101386144519086048082314429707494490003223",
+      "53343371.042204925047924684935529055276762744859586156242",
+      "84262113.88270645860247075369635509069841171903889084271",
+      "54899792.9550044653765531634562345618359466434053207765782",
+      "64144736.06858395292299494822098385223986387072247317021",
+      "65096959.0556088790785874768655132550466859531152001135078",
+      "108109502.12950845093008471759647458195895013578273899345",
+      "65572967.0500033109154706898369574900035189524952226682026",
+      "71536696.0294878602496578311855392473080300038301170174052",
+      "52252193.0673075411938317394876037700000744422794059597039",
+      "65790631.9246000456309835345019794861033052768901990364013",
+      "65241162.9028182796385066333696601707377013850081471556113",
+      "62668884.10002659514777688849263025696827480030731550235",
+      "57642456.1002410892464669359359490801860018445572402596304",
+      "61885507.05470000485535300959295181880000013859151935764",
+      "83677738.989402412992470288790727601447860520754404647368",
+      "62912810.0805576028582738412623143238972551592236244722",
+      "90375093.10850001507959004442996167568012102700633221353",
+      "49996113.075633417325485713132928845874714838210338127518",
+      "71918835.1211746559964438309238940599810001636505045599326"
+    ],
+    "target_source_row_multiplicities": {
+      "Adgre1": 1,
+      "Cd38": 1,
+      "Csf1r": 1
+    },
+    "unique_gene_name_count": 24480,
+    "validation_complete": true
+  },
+  "analysis_id": "OH-0002-GSE314817-fractional-descriptive-v1.1",
+  "binary64_conversion": {
+    "library_totals": {
+      "checked_values": 51,
+      "maximum_relative_error": 1.0242189184529844e-16,
+      "maximum_relative_error_exact": {
+        "denominator": "3505324651897371174299081988665955000169258883392311841",
+        "numerator": "359021982379290955000169258883392311841"
+      },
+      "positive_values": 51
+    },
+    "relative_tolerance_exact": "1/1000000000000",
+    "source_cells": {
+      "checked_values": 1280763,
+      "maximum_relative_error": 1.1075761821301133e-16,
+      "maximum_relative_error_exact": {
+        "denominator": "117373416020901888",
+        "numerator": "13"
+      },
+      "positive_values": 828460
+    },
+    "symbol_aggregates": {
+      "checked_values": 1248480,
+      "maximum_relative_error": 1.1075761821301133e-16,
+      "maximum_relative_error_exact": {
+        "denominator": "117373416020901888",
+        "numerator": "13"
+      },
+      "positive_values": 820992
+    }
+  },
+  "checker": {
+    "bytes": 38639,
+    "filename": "research/analyses/OH-0002/gse314817-fractional-descriptive/review/independent_check.py",
+    "sha256": "9bc0659f8135c993b16d1dc3af1946edb37ec26798e02e37e6daa7f1c683dad3"
+  },
+  "checker_dependencies": {
+    "exact_fraction.py": {
+      "bytes": 3294,
+      "sha256": "8577024b8d454c7305f5a0c662c114a43dcd7e59a141da58a510540b1b0dd251"
+    }
+  },
+  "classification": "uniformly_positive_descriptive_direction",
+  "comparison": {
+    "classification": {
+      "compared_leaves": 1,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "cohort_summaries": {
+      "compared_leaves": 30,
+      "maximum_absolute_numeric_difference": 1.7763568394002505e-15
+    },
+    "completed_model_fits": {
+      "compared_leaves": 1,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "derived_csv": {
+      "compared_leaves": 6120,
+      "maximum_absolute_numeric_difference": 3.552713678800501e-15
+    },
+    "evidence_limits": {
+      "compared_leaves": 7,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "exact_accounting_and_conversion": {
+      "compared_leaves": 24664,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "execution_summary": {
+      "compared_leaves": 2,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "identity": {
+      "compared_leaves": 7,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "model_csv": {
+      "compared_leaves": 756,
+      "maximum_absolute_numeric_difference": 8.526512829121202e-13
+    },
+    "model_records": {
+      "compared_leaves": 308,
+      "maximum_absolute_numeric_difference": 8.526512829121202e-13
+    },
+    "model_specific_summaries": {
+      "compared_leaves": 18,
+      "maximum_absolute_numeric_difference": 3.7192471324942744e-15
+    },
+    "normalization_sets": {
+      "compared_leaves": 147,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "sample_derived": {
+      "compared_leaves": 6120,
+      "maximum_absolute_numeric_difference": 3.552713678800501e-15
+    },
+    "summary_csv": {
+      "compared_leaves": 30,
+      "maximum_absolute_numeric_difference": 1.7763568394002505e-15
+    }
+  },
+  "completed_model_fits": 14,
+  "confirmatory_evidence": false,
+  "frozen_documents": {
+    "05374881d05ae0d975b42ea3a2dc2743aaaee014:research/analyses/OH-0002/gse314817-descriptive/samples.csv": {
+      "bytes": 3665,
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    },
+    "05374881d05ae0d975b42ea3a2dc2743aaaee014:research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md": {
+      "bytes": 10910,
+      "sha256": "c62f18e9759e53b16a80344fa41a5de97b0c9ca7e09d2cffb6c8a479971be42e"
+    },
+    "05374881d05ae0d975b42ea3a2dc2743aaaee014:research/analyses/OH-0002/gse314817-fractional-descriptive/protocol.json": {
+      "bytes": 7311,
+      "sha256": "9d7792f5fbd96e491347176df10051373010dd6139b43991f3207c33205347ee"
+    },
+    "05374881d05ae0d975b42ea3a2dc2743aaaee014:research/analyses/OH-0002/gse314817-fractional-descriptive/review/pre_freeze_review.md": {
+      "bytes": 4159,
+      "sha256": "6fa28dcaa9b3032fbf203f15dfbd568b1caa3329dc7c0ab695907b089812f394"
+    },
+    "05374881d05ae0d975b42ea3a2dc2743aaaee014:research/analyses/OH-0002/gse314817-fractional-descriptive/review/pre_target_prefix_check.json": {
+      "bytes": 661,
+      "sha256": "f6650e9bd7a9513324de8b20bcb1f5dc1d0f04a4218b0f2c65a934da554831f3"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:research/analyses/OH-0002/gse314817-descriptive/cohort-summaries.csv": {
+      "bytes": 132,
+      "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:research/analyses/OH-0002/gse314817-descriptive/counts-source.json": {
+      "bytes": 651,
+      "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:research/analyses/OH-0002/gse314817-descriptive/execution.json": {
+      "bytes": 2841,
+      "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:research/analyses/OH-0002/gse314817-descriptive/model-results.csv": {
+      "bytes": 3093,
+      "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:research/analyses/OH-0002/gse314817-descriptive/results.json": {
+      "bytes": 11217,
+      "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:research/analyses/OH-0002/gse314817-descriptive/sample-derived.csv": {
+      "bytes": 322,
+      "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4"
+    },
+    "80e67b37c98980dc21baa283159faf229eb22cd3:tools/gse314817_descriptive.py": {
+      "bytes": 44247,
+      "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+    },
+    "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2:research/analyses/OH-0002/gse314817-descriptive/plan.md": {
+      "bytes": 13496,
+      "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+    },
+    "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2:research/analyses/OH-0002/gse314817-descriptive/protocol.json": {
+      "bytes": 3813,
+      "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+    },
+    "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2:research/analyses/OH-0002/gse314817-descriptive/samples.csv": {
+      "bytes": 3665,
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    }
+  },
+  "inferential_intervals_or_p_values": false,
+  "input_stop_evidence": null,
+  "methods": [
+    "Exact Fraction sums of Decimal-parsed literals; no Decimal-context arithmetic or binary accumulation",
+    "Exact relative binary64 conversion errors for source cells, symbol sums and library totals",
+    "Exact target-availability and reference-positivity decisions before floating normalization",
+    "Scalar math.log/math.fsum geometric means and statistics.median of ratios separately for each subset",
+    "Pivoted SciPy QR coefficients; separate singular-value rank and condition diagnostics",
+    "Exact metadata/totals/multiplicities and numerical JSON/CSV comparisons"
+  ],
+  "model_records": [
+    {
+      "age_coefficient_per_12_months": 0.4944859046237501,
+      "coefficients": [
+        {
+          "estimate": 10.21582200984256,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.4944859046237501,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 4.803153507527706,
+      "family": "full_cohort",
+      "fit_id": "full.age_only",
+      "leverage_maximum": 0.07865392273994425,
+      "leverage_minimum": 0.019713261648745525,
+      "model": "age_only",
+      "omitted_age_months": null,
+      "rank": 2,
+      "residual_df": 49,
+      "residual_rmse": 0.39733319398639827,
+      "residual_rmse_denominator": "n",
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "estimable",
+      "unique_age_count": 6
+    },
+    {
+      "age_coefficient_per_12_months": 0.14318965000598818,
+      "coefficients": [
+        {
+          "estimate": 4.952110888048391,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.14318965000598818,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": -0.0589267846255127,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.5399695883780671,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 300.65942270899416,
+      "family": "full_cohort",
+      "fit_id": "full.age_plus_both_markers",
+      "leverage_maximum": 0.38618222120629075,
+      "leverage_minimum": 0.021744410445409954,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": null,
+      "rank": 4,
+      "residual_df": 47,
+      "residual_rmse": 0.20492597975184496,
+      "residual_rmse_denominator": "n",
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "estimable",
+      "unique_age_count": 6
+    },
+    {
+      "age_coefficient_per_12_months": 0.7525786047507843,
+      "coefficients": [
+        {
+          "estimate": 9.86275294187454,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.7525786047507843,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 10.022132761501489,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_6.age_only",
+      "leverage_maximum": 0.09040458288578589,
+      "leverage_minimum": 0.023272466881489436,
+      "model": "age_only",
+      "omitted_age_months": 6,
+      "rank": 2,
+      "residual_df": 41,
+      "residual_rmse": 0.39614756649533234,
+      "residual_rmse_denominator": "n",
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.1643352284993715,
+      "coefficients": [
+        {
+          "estimate": 4.921314613661187,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.1643352284993715,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": -0.05930770501350638,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.5406859617191204,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 273.34691571729525,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_6.age_plus_both_markers",
+      "leverage_maximum": 0.3961976424797591,
+      "leverage_minimum": 0.025489777061593367,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 6,
+      "rank": 4,
+      "residual_df": 39,
+      "residual_rmse": 0.2004832087116146,
+      "residual_rmse_denominator": "n",
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.46674841520538946,
+      "coefficients": [
+        {
+          "estimate": 10.29325001518287,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.46674841520538946,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 5.418896036267623,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_12.age_only",
+      "leverage_maximum": 0.10705663881151346,
+      "leverage_minimum": 0.023955431754874648,
+      "model": "age_only",
+      "omitted_age_months": 12,
+      "rank": 2,
+      "residual_df": 41,
+      "residual_rmse": 0.42788340917610773,
+      "residual_rmse_denominator": "n",
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.14552824736117173,
+      "coefficients": [
+        {
+          "estimate": 4.942502235228241,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.14552824736117173,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": -0.04680411338049197,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.530872184023511,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 278.9071152047832,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_12.age_plus_both_markers",
+      "leverage_maximum": 0.4086331494742495,
+      "leverage_minimum": 0.025601817753758752,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 12,
+      "rank": 4,
+      "residual_df": 39,
+      "residual_rmse": 0.21772184910150866,
+      "residual_rmse_denominator": "n",
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.48903309262952793,
+      "coefficients": [
+        {
+          "estimate": 10.270556827547418,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.48903309262952793,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 4.351851851851851,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_18.age_only",
+      "leverage_maximum": 0.08329393223010241,
+      "leverage_minimum": 0.025374310480693475,
+      "model": "age_only",
+      "omitted_age_months": 18,
+      "rank": 2,
+      "residual_df": 41,
+      "residual_rmse": 0.4164061342998709,
+      "residual_rmse_denominator": "n",
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.1295178651357312,
+      "coefficients": [
+        {
+          "estimate": 4.86812386123383,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.1295178651357312,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": -0.010669581914011314,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.5066719284936182,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 288.3107311653476,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_18.age_plus_both_markers",
+      "leverage_maximum": 0.42689806310401784,
+      "leverage_minimum": 0.030626754553938863,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 18,
+      "rank": 4,
+      "residual_df": 39,
+      "residual_rmse": 0.20892888523181044,
+      "residual_rmse_denominator": "n",
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.5118742551428132,
+      "coefficients": [
+        {
+          "estimate": 10.2510521963571,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.5118742551428132,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 4.24847199330928,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_21.age_only",
+      "leverage_maximum": 0.07917842583882091,
+      "leverage_minimum": 0.02273439949827532,
+      "model": "age_only",
+      "omitted_age_months": 21,
+      "rank": 2,
+      "residual_df": 42,
+      "residual_rmse": 0.4068713598272185,
+      "residual_rmse_denominator": "n",
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.1442260868807725,
+      "coefficients": [
+        {
+          "estimate": 4.963571230571668,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.1442260868807725,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": -0.06365679227085201,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.5441933357653127,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 289.15029880068346,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_21.age_plus_both_markers",
+      "leverage_maximum": 0.44835294356106187,
+      "leverage_minimum": 0.024794166441033015,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 21,
+      "rank": 4,
+      "residual_df": 40,
+      "residual_rmse": 0.21227982341210042,
+      "residual_rmse_denominator": "n",
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.5269447990134754,
+      "coefficients": [
+        {
+          "estimate": 10.177384208375651,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.5269447990134754,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 3.9972348955232784,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_24.age_only",
+      "leverage_maximum": 0.07920506912442395,
+      "leverage_minimum": 0.024673579109062982,
+      "model": "age_only",
+      "omitted_age_months": 24,
+      "rank": 2,
+      "residual_df": 39,
+      "residual_rmse": 0.31018918465959144,
+      "residual_rmse_denominator": "n",
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.22212150188703456,
+      "coefficients": [
+        {
+          "estimate": 5.628344299567139,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.22212150188703456,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": -0.1571051056259943,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.5613255257713241,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 347.297341041369,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_24.age_plus_both_markers",
+      "leverage_maximum": 0.42370977241732105,
+      "leverage_minimum": 0.02714244789020354,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 24,
+      "rank": 4,
+      "residual_df": 37,
+      "residual_rmse": 0.1755850648972376,
+      "residual_rmse_denominator": "n",
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.2875108837294397,
+      "coefficients": [
+        {
+          "estimate": 10.283587072181614,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.2875108837294397,
+          "term": "age_per_12_months"
+        }
+      ],
+      "condition_number": 4.309463884388212,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_27.age_only",
+      "leverage_maximum": 0.08637832463335819,
+      "leverage_minimum": 0.02572706935123042,
+      "model": "age_only",
+      "omitted_age_months": 27,
+      "rank": 2,
+      "residual_df": 39,
+      "residual_rmse": 0.3620655168756849,
+      "residual_rmse_denominator": "n",
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "estimable",
+      "unique_age_count": 5
+    },
+    {
+      "age_coefficient_per_12_months": 0.0786188800275981,
+      "coefficients": [
+        {
+          "estimate": 5.0308114032889355,
+          "term": "intercept"
+        },
+        {
+          "estimate": 0.0786188800275981,
+          "term": "age_per_12_months"
+        },
+        {
+          "estimate": 0.06068560007486174,
+          "term": "log2_Adgre1"
+        },
+        {
+          "estimate": 0.4283582463378613,
+          "term": "log2_Csf1r"
+        }
+      ],
+      "condition_number": 495.6899811664816,
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_27.age_plus_both_markers",
+      "leverage_maximum": 0.6310177021206567,
+      "leverage_minimum": 0.02778299519709563,
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 27,
+      "rank": 4,
+      "residual_df": 37,
+      "residual_rmse": 0.19844249804202543,
+      "residual_rmse_denominator": "n",
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "estimable",
+      "unique_age_count": 5
+    }
+  ],
+  "model_specific_summaries": {
+    "age_only": {
+      "complete_family_direction": "positive",
+      "completed_deletion_fits": 6,
+      "deletion_age_coefficient_maximum": 0.7525786047507843,
+      "deletion_age_coefficient_minimum": 0.2875108837294397,
+      "full_cohort_age_coefficient_per_12_months": 0.4944859046237501,
+      "full_cohort_direction": "positive",
+      "full_cohort_status": "estimable",
+      "required_deletion_fits": 6,
+      "sensitivity_family_status": "complete"
+    },
+    "age_plus_both_markers": {
+      "complete_family_direction": "positive",
+      "completed_deletion_fits": 6,
+      "deletion_age_coefficient_maximum": 0.22212150188703456,
+      "deletion_age_coefficient_minimum": 0.0786188800275981,
+      "full_cohort_age_coefficient_per_12_months": 0.14318965000598818,
+      "full_cohort_direction": "positive",
+      "full_cohort_status": "estimable",
+      "required_deletion_fits": 6,
+      "sensitivity_family_status": "complete"
+    }
+  },
+  "multiplicities_sha256": "e58936ef27da6f3beb08fa6fd82cc3d71f50fd605a5c1a942bc0e836dbb095a4",
+  "normalization_sets": [
+    {
+      "all_positive_reference_genes": 13940,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": null,
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 51,
+          "required_samples": 26
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 51,
+          "required_samples": 26
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 51,
+          "required_samples": 26
+        }
+      }
+    },
+    {
+      "all_positive_reference_genes": 14021,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": 6,
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        }
+      }
+    },
+    {
+      "all_positive_reference_genes": 14005,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": 12,
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        }
+      }
+    },
+    {
+      "all_positive_reference_genes": 14001,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": 18,
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 43,
+          "required_samples": 22
+        }
+      }
+    },
+    {
+      "all_positive_reference_genes": 14001,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": 21,
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 44,
+          "required_samples": 22
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 44,
+          "required_samples": 22
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 44,
+          "required_samples": 22
+        }
+      }
+    },
+    {
+      "all_positive_reference_genes": 13994,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": 24,
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 41,
+          "required_samples": 21
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 41,
+          "required_samples": 21
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 41,
+          "required_samples": 21
+        }
+      }
+    },
+    {
+      "all_positive_reference_genes": 13977,
+      "count_availability_comparison": "exact_aggregated_decimal",
+      "omitted_age_months": 27,
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "available",
+      "target_count_depth": {
+        "Adgre1": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 41,
+          "required_samples": 21
+        },
+        "Cd38": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 41,
+          "required_samples": 21
+        },
+        "Csf1r": {
+          "comparison": "exact_aggregated_decimal",
+          "minimum_count_estimate_exact": "10",
+          "passes": true,
+          "passing_samples": 41,
+          "required_samples": 21
+        }
+      }
+    }
+  ],
+  "numeric_deviations": {
+    "age_coefficients": {
+      "compared_values": 14,
+      "maximum_absolute_difference": 5.995204332975845e-15
+    },
+    "coefficients": {
+      "compared_values": 42,
+      "maximum_absolute_difference": 1.3322676295501878e-14
+    },
+    "cohort_means": {
+      "compared_values": 18,
+      "maximum_absolute_difference": 1.7763568394002505e-15
+    },
+    "condition_number": {
+      "compared_values": 14,
+      "maximum_absolute_difference": 8.526512829121202e-13
+    },
+    "leverage": {
+      "compared_values": 28,
+      "maximum_absolute_difference": 3.6637359812630166e-15
+    },
+    "model_summary_slopes": {
+      "compared_values": 6,
+      "maximum_absolute_difference": 3.7192471324942744e-15
+    },
+    "residual_rmse": {
+      "compared_values": 14,
+      "maximum_absolute_difference": 6.106226635438361e-16
+    },
+    "size_factors": {
+      "compared_values": 306,
+      "maximum_absolute_difference": 3.1086244689504383e-15
+    },
+    "transformed_targets": {
+      "compared_values": 918,
+      "maximum_absolute_difference": 3.552713678800501e-15
+    }
+  },
+  "parent": {
+    "engine": {
+      "bytes": 44247,
+      "path": "tools/gse314817_descriptive.py",
+      "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+    },
+    "freeze_commit": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "plan": {
+      "bytes": 13496,
+      "path": "research/analyses/OH-0002/gse314817-descriptive/plan.md",
+      "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+    },
+    "protocol": {
+      "bytes": 3813,
+      "path": "research/analyses/OH-0002/gse314817-descriptive/protocol.json",
+      "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+    },
+    "recorded_outputs": [
+      {
+        "bytes": 651,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/counts-source.json",
+        "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+      },
+      {
+        "bytes": 11217,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/results.json",
+        "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8"
+      },
+      {
+        "bytes": 322,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/sample-derived.csv",
+        "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4"
+      },
+      {
+        "bytes": 132,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/cohort-summaries.csv",
+        "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43"
+      },
+      {
+        "bytes": 3093,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/model-results.csv",
+        "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4"
+      },
+      {
+        "bytes": 2841,
+        "path": "research/analyses/OH-0002/gse314817-descriptive/execution.json",
+        "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4"
+      }
+    ],
+    "samples": {
+      "bytes": 3665,
+      "path": "research/analyses/OH-0002/gse314817-descriptive/samples.csv",
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    },
+    "stop_commit": "80e67b37c98980dc21baa283159faf229eb22cd3"
+  },
+  "primary_dependencies": {
+    "tools/bulk_analysis.py": {
+      "bytes": 42960,
+      "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+    },
+    "tools/bulk_format.py": {
+      "bytes": 6141,
+      "sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b"
+    },
+    "tools/bulk_metadata.py": {
+      "bytes": 9642,
+      "sha256": "e0a242da703a19bd2aabbe29d8f515c83d56eb777ff5e56f0598d4ed83aae4fa"
+    },
+    "tools/gse314817_descriptive.py": {
+      "bytes": 44247,
+      "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+    },
+    "tools/tms_metadata.py": {
+      "bytes": 11361,
+      "sha256": "9e137c8b1a3b5102301bbbcd147278cca9d4f1de4ed7c8b11c8e3132a3b0cc95"
+    }
+  },
+  "primary_engine": {
+    "bytes": 33771,
+    "filename": "tools/gse314817_fractional_descriptive.py",
+    "sha256": "5064323cc3f9d459f9e00a5d7a5bcad9f8207f045e9da37eaf5fde790f2941b0"
+  },
+  "primary_output_hashes": {
+    "cohort-summaries.csv": {
+      "bytes": 497,
+      "sha256": "3ae4e2606caea5e957e70b8e40e3613a19e2fd9c09a713fde3c49d326fc1140e"
+    },
+    "counts-source.json": {
+      "bytes": 651,
+      "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+    },
+    "execution.json": {
+      "bytes": 5355,
+      "sha256": "8ff3e2416f2eac3cc1ac24e57cff9728fa95166ac60ebbdf4c92cde1221261a8"
+    },
+    "model-results.csv": {
+      "bytes": 10275,
+      "sha256": "e0975e8e114065eeff63680958db326066c2efb6f2d7499695d71d5753e68c27"
+    },
+    "results.json": {
+      "bytes": 771011,
+      "sha256": "86e2ef8b79af4a1081e52df9181ba6f34179569d649ad546700e8d0012530369"
+    },
+    "sample-derived.csv": {
+      "bytes": 72552,
+      "sha256": "9560cd5eff1d15edc453c5881ad5501ad77544449d7682843bf7b2dc1d5ee2fc"
+    }
+  },
+  "public_freeze_commit": "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+  "review_type": "separate_AI_computational_implementation_not_human_review_or_biological_replication",
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 80287289,
+    "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+  },
+  "status": "pass",
+  "strict_cohort_screen_passed": false,
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-09
+  },
+  "upstream_assignment_parameters_verified": false
+}

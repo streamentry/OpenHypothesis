@@ -14,7 +14,9 @@
     "reproduce:bulk": "python3 tools/acquire_bulk_inputs.py --download && npm run verify:bulk",
     "verify:ratio": "python3 tools/bulk_ratio_diagnostic.py --freeze-commit b9ccd7e403fb959ef98b46ecda00e93aa4750de0 --verify",
     "verify:descriptive": "python3 tools/gse314817_descriptive.py --freeze-commit 9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2 --verify",
-    "reproduce:descriptive": "python3 tools/gse314817_descriptive.py --freeze-commit 9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2 --verify --download"
+    "reproduce:descriptive": "python3 tools/gse314817_descriptive.py --freeze-commit 9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2 --verify --download",
+    "verify:fractional": "python3 tools/gse314817_fractional_descriptive.py --freeze-commit 05374881d05ae0d975b42ea3a2dc2743aaaee014 --verify",
+    "reproduce:fractional": "python3 tools/gse314817_fractional_descriptive.py --freeze-commit 05374881d05ae0d975b42ea3a2dc2743aaaee014 --verify --download"
   },
   "engines": {
     "node": ">=20"
