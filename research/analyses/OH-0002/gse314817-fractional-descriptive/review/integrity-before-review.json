@@ -1,0 +1,142 @@
+{
+  "data/raw/GSE314817/GSE314817_mouse_raw_counts_wo_muscle.txt.gz": {
+    "bytes": 80287289,
+    "mtime_ns": 1797128396419285836,
+    "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/cohort-summaries.csv": {
+    "bytes": 132,
+    "mtime_ns": 1797128397332875146,
+    "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/counts-source.json": {
+    "bytes": 651,
+    "mtime_ns": 1797128397332993104,
+    "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/execution.json": {
+    "bytes": 2841,
+    "mtime_ns": 1797128397383523448,
+    "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/model-results.csv": {
+    "bytes": 3093,
+    "mtime_ns": 1797128397332947095,
+    "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/plan.md": {
+    "bytes": 13496,
+    "mtime_ns": 1797127853428993339,
+    "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/protocol.json": {
+    "bytes": 3813,
+    "mtime_ns": 1797127930479175085,
+    "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/results.json": {
+    "bytes": 11217,
+    "mtime_ns": 1797128397331865196,
+    "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/review/independent_check.py": {
+    "bytes": 36206,
+    "mtime_ns": 1797128502998053783,
+    "sha256": "e1940df529e58912e94bc71cb7ffadd474c901eec07a703aa9901b40e6a75857"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/review/numerical-review.json": {
+    "bytes": 13325,
+    "mtime_ns": 1797128524245518972,
+    "sha256": "aaffa981eb7c12001d18f3a8362280ef5139fa6f0b5a39145d37d1eb39f0737b"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/review/test_independent_check.py": {
+    "bytes": 11223,
+    "mtime_ns": 1797128513406323714,
+    "sha256": "13d5d8d9f4fb86371072fb04b44d3157357f52d6e359cdb48138cbed0a239037"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/sample-derived.csv": {
+    "bytes": 322,
+    "mtime_ns": 1797128397332194074,
+    "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4"
+  },
+  "research/analyses/OH-0002/gse314817-descriptive/samples.csv": {
+    "bytes": 3665,
+    "mtime_ns": 1797127740917185683,
+    "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/cohort-summaries.csv": {
+    "bytes": 497,
+    "mtime_ns": 1797129359164476226,
+    "sha256": "3ae4e2606caea5e957e70b8e40e3613a19e2fd9c09a713fde3c49d326fc1140e"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/counts-source.json": {
+    "bytes": 651,
+    "mtime_ns": 1797129359165419424,
+    "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/execution.json": {
+    "bytes": 5355,
+    "mtime_ns": 1797129359173304342,
+    "sha256": "8ff3e2416f2eac3cc1ac24e57cff9728fa95166ac60ebbdf4c92cde1221261a8"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/model-results.csv": {
+    "bytes": 10275,
+    "mtime_ns": 1797129359165344741,
+    "sha256": "e0975e8e114065eeff63680958db326066c2efb6f2d7499695d71d5753e68c27"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md": {
+    "bytes": 10910,
+    "mtime_ns": 1797128761736913671,
+    "sha256": "c62f18e9759e53b16a80344fa41a5de97b0c9ca7e09d2cffb6c8a479971be42e"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/protocol.json": {
+    "bytes": 7311,
+    "mtime_ns": 1797129009558087025,
+    "sha256": "9d7792f5fbd96e491347176df10051373010dd6139b43991f3207c33205347ee"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/results.json": {
+    "bytes": 771011,
+    "mtime_ns": 1797129359149848809,
+    "sha256": "86e2ef8b79af4a1081e52df9181ba6f34179569d649ad546700e8d0012530369"
+  },
+  "research/analyses/OH-0002/gse314817-fractional-descriptive/sample-derived.csv": {
+    "bytes": 72552,
+    "mtime_ns": 1797129359153687586,
+    "sha256": "9560cd5eff1d15edc453c5881ad5501ad77544449d7682843bf7b2dc1d5ee2fc"
+  },
+  "research/notes/2026-12-13-gse314817-descriptive-numerical-review.md": {
+    "bytes": 8709,
+    "mtime_ns": 1797128585584198248,
+    "sha256": "75f96986c6253aa2f63e96730b02f7da804eae7cb09c7d6133484686b8b1db3f"
+  },
+  "tools/bulk_analysis.py": {
+    "bytes": 42960,
+    "mtime_ns": 1797079321636052480,
+    "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+  },
+  "tools/bulk_format.py": {
+    "bytes": 6141,
+    "mtime_ns": 1797079321636052480,
+    "sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b"
+  },
+  "tools/bulk_metadata.py": {
+    "bytes": 9642,
+    "mtime_ns": 1797079321636052480,
+    "sha256": "e0a242da703a19bd2aabbe29d8f515c83d56eb777ff5e56f0598d4ed83aae4fa"
+  },
+  "tools/gse314817_descriptive.py": {
+    "bytes": 44247,
+    "mtime_ns": 1797128224610765921,
+    "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+  },
+  "tools/gse314817_fractional_descriptive.py": {
+    "bytes": 33771,
+    "mtime_ns": 1797129146699028578,
+    "sha256": "5064323cc3f9d459f9e00a5d7a5bcad9f8207f045e9da37eaf5fde790f2941b0"
+  },
+  "tools/tms_metadata.py": {
+    "bytes": 11361,
+    "mtime_ns": 1797079321637406131,
+    "sha256": "9e137c8b1a3b5102301bbbcd147278cca9d4f1de4ed7c8b11c8e3132a3b0cc95"
+  }
+}

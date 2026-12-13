@@ -65,19 +65,33 @@ python3 tools/verify_gse291420_measurement_audit.py \
 
 Only aggregate results and per-sample error counts are published, with the 143 MB workbook remaining in the ignored source cache. Direct identity passes at the fixed tolerance; the proposed logarithmic mapping fails. This establishes representation equivalence with an unresolved caption conflict, not the original processing pipeline or a new biological replication. The ordinary four-analysis reproduction wrapper does not include this larger source audit.
 
-## GSE314817 descriptive age/collection-cohort check
+## GSE314817: preserved integer stop and separate fractional description
 
-This [separate plan](../research/analyses/OH-0002/gse314817-descriptive/plan.md) was publicly frozen at [`9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2`](https://github.com/streamentry/OpenHypothesis/commit/9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2) before expression-row access. Use a full clone containing that commit, Python 3.12.16, and the pinned numerical dependencies.
+The [original v1 plan](../research/analyses/OH-0002/gse314817-descriptive/plan.md) was frozen at [`9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2`](https://github.com/streamentry/OpenHypothesis/commit/9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2) before expression-row access. Its [recorded result](../research/analyses/OH-0002/gse314817-descriptive/report.md) is an integer-input stop: after five complete rows, the positive fractional token `6530.978` failed the frozen rule. **Zero models were fitted.** Successful v1 verification must reproduce this stop and all 14 unavailable model slots; it is not an age-association result.
+
+The [separate fractional-count v1.1 plan](../research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md), frozen at [`05374881d05ae0d975b42ea3a2dc2743aaaee014`](https://github.com/streamentry/OpenHypothesis/commit/05374881d05ae0d975b42ea3a2dc2743aaaee014), accepts finite nonnegative decimal count estimates with exact aggregation and checked binary64 conversion. It retains the same 51 mapped animals, normalization, two models and six whole-age-cohort deletions. Its [saved result](../research/analyses/OH-0002/gse314817-fractional-descriptive/results.json) is `uniformly_positive_descriptive_direction`, with all 14 fixed fits estimable. The amendment was frozen after the input stop and before further target access; it preserves the original v1 engine and six stop artifacts at [`80e67b37c98980dc21baa283159faf229eb22cd3`](https://github.com/streamentry/OpenHypothesis/commit/80e67b37c98980dc21baa283159faf229eb22cd3).
+
+Use **Python 3.12.16**, the pinned numerical dependencies, and a full clone containing all three commits above. Both checks use the same ignored source cache, `data/raw/GSE314817/GSE314817_mouse_raw_counts_wo_muscle.txt.gz`: **80,287,289 bytes**, SHA-256 **`8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338`**. An existing mismatched cache is rejected.
+
+| Command | Source access | Record verified |
+| --- | --- | --- |
+| `npm run verify:descriptive` | Existing cache, offline | Preserved v1 integer stop |
+| `npm run reproduce:descriptive` | May acquire the pinned source if absent | Preserved v1 integer stop |
+| `npm run verify:fractional` | Existing cache, offline | Separate fractional v1.1 record |
+| `npm run reproduce:fractional` | May acquire the pinned source if absent | Separate fractional v1.1 record |
+
+All four commands preserve scientific outputs and original execution provenance. The stricter cohort screen remains failed; age and collection day are inseparable. Neither record supplies confidence intervals, p-values, causal-age identification, a macrophage-abundance measurement or confirmatory evidence. Deletion ranges are sensitivity summaries, not confidence intervals, and v1.1 is not another cohort.
+
+For both verifications plus a compact source/commit/integrity record, use a clean checkout with the wrapper, engines and all scientific artifacts committed, and choose a **new directory outside the checkout**:
 
 ```sh
-npm run reproduce:descriptive
+python3 tools/reproduce_gse314817.py \
+  --output-dir /tmp/gse314817-reproduction-record
 ```
 
-This explicitly permits acquisition of the approximately 80 MB count file if absent. The downloaded compressed bytes must match the recorded size and SHA-256 before parsing; existing mismatched caches are rejected. The command then replays the fixed check while preserving every committed result and execution record. With the source already cached, `npm run verify:descriptive` runs offline. The engine refuses to overwrite an existing original execution.
+The wrapper invokes v1 with `--verify --download`, then v1.1 with offline `--verify` using the same cache. It records the two exit codes, exact source and history identities, before/after hashes of all 12 scientific artifacts, and whole tracked-file integrity. It writes only `verification.json` and `verification.md` to the external record directory. Add `--require-empty-cache` in a fresh checkout to reject reuse of the expected source file.
 
-The code aggregates every source row once by exact gene symbol, verifies exact integer and library-total bounds, and re-estimates median-ratio normalization for the full cohort and six whole-age-cohort deletions. It computes only the two fixed OLS point-estimate models per retained set. Every fit or failure is retained. The interpretation remains descriptive: the stricter cohort screen failed, age and collection day are inseparable, and deletion ranges are not confidence intervals. No p-values, biological-mechanism identification or confirmatory replication are supplied by this command.
-
-This check has its own source and provenance records. The earlier four-analysis hosted workflow and its historical verification result do not include it.
+The [separate hosted workflow and reproduction guide](../docs/reproduction-gse314817.md) use the same wrapper from a fresh runner and upload only those two compact record files. A hosted success must be observed and its record inspected before claiming fresh hosted reproduction; the earlier four-analysis workflow and historical success do not include GSE314817. CI separately discovers both numerical-review test directories with `-p 'test_*.py'`; those suites use synthetic inputs only.
 
 ## Reproduce the executed metadata audit
 

@@ -23,17 +23,18 @@
 - [x] Link all 45 GSE291420 samples to public sequencing runs and record representation-specific file sizes, provider checksums and a bounded acquisition candidate in the [raw-source audit](../research/notes/2026-12-13-gse291420-raw-source-feasibility.md). No raw-read reconstruction has been executed.
 - [x] Identify 51 distinct male liver animals and a documented count input in GSE314817. Retain its age/collection-day confounding and prepare a [separately scoped descriptive plan](../research/analyses/OH-0002/gse314817-descriptive/plan.md). This does not pass the stricter independent-cohort screen.
 - [x] Execute and independently check the [GSE314817 v1 input stop](../research/analyses/OH-0002/gse314817-descriptive/report.md): the first fractional selected value violates the frozen integer gate, before normalization or any fit. Retain all 14 unavailable model records and the failed strict cohort screen; this is not general scientific unusability.
+- [x] Publish a separate [pre-target count-estimate amendment](../research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md) and execute its unchanged 14-fit family: all coefficients are descriptively positive. Exact source/aggregate accounting passes; retain age/collection confounding, unknown upstream assignment settings, the original v1 stop and the earlier cohort's opposite direction.
 - [ ] Obtain human domain feedback and document whether it changes the estimand, interpretation or next experiment.
 
 The [PR #5 cohort screen and Owner Decision Packet](../research/analyses/OH-0001/cohort-screen.md) remain a historical record of the earlier decision point: no eligible OH-0001 cohort was verified in those rounds. The later bulk work answers a different question; it neither rescues that cell-decomposition design nor leaves the OH-0002 execution decision pending.
 
-OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editorially **draft**. Its independent-cohort result contradicts only the narrow positive conditional prediction on supplied values; the unadjusted age interval crosses zero and the normalization conflict remains unresolved. No result establishes a macrophage mechanism, causal aging effect or human-health claim.
+OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editorially **draft**. Its GSE291420 result contradicts only the narrow positive conditional prediction on supplied values; the unadjusted age interval crosses zero and the normalization conflict remains unresolved. The later GSE314817 description has positive directions across all 14 fixed fits, while age and collection cohort remain inseparable. The opposite directions are preserved without pooling. No result establishes a macrophage mechanism, causal aging effect or human-health claim.
 
 ## Milestone 2 — versioned distribution and site readiness
 
 - [x] Build a minimal Astro website using canonical repository Markdown as the source of truth.
 - [x] Add hypothesis/literature indexes and detail pages, methodology, about, RSS, sitemap, canonical links, structured metadata and a JSON index.
-- [x] Render the three canonical analysis reports directly, with distinct evidence roles and original checksum-verified figures, without rewriting the original report or redistributing source matrices.
+- [x] Render five canonical analysis reports directly, with distinct evidence roles and checksum-verified figures, preserving the original report and input stops without redistributing source matrices.
 - [x] Keep draft pages visibly labeled and excluded from search indexing; display the separate analysis outcome prominently.
 - [x] Add locked dependencies, automated builds and generated-page/link/configuration checks.
 - [x] Add a [GitHub prerelease workflow](releasing.md) gated on an explicit ready manifest, successful main CI and the exact current tested SHA, with no existing-tag or release overwrite.

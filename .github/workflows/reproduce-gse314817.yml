@@ -1,0 +1,91 @@
+name: GSE314817 reproduction
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reproduce-gse314817.yml'
+      - 'tools/reproduce_gse314817*.py'
+      - 'tools/reproduce_release.py'
+      - 'tools/gse314817_descriptive.py'
+      - 'tools/gse314817_fractional_descriptive.py'
+      - 'tools/tests/test_gse314817*.py'
+      - 'tools/bulk_*.py'
+      - 'tools/tms_metadata.py'
+      - 'requirements-analysis.txt'
+      - 'research/analyses/OH-0002/gse314817-descriptive/**'
+      - 'research/analyses/OH-0002/gse314817-fractional-descriptive/**'
+      - 'docs/reproduction-gse314817.md'
+      - 'package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gse314817-reproduction-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reproduce:
+    if: github.repository == 'streamentry/OpenHypothesis' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the requested main revision and public history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the pinned numerical environment
+        run: python3 -m pip install -r requirements-analysis.txt
+      - name: Check research records and verification-record failure gates
+        run: npm run check
+      - name: Ensure both public freezes and the preserved v1 stop are available
+        shell: bash
+        run: |
+          for sha in \
+            9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2 \
+            80e67b37c98980dc21baa283159faf229eb22cd3 \
+            05374881d05ae0d975b42ea3a2dc2743aaaee014
+          do
+            if ! git cat-file -e "${sha}^{commit}"; then
+              git fetch --no-tags origin "$sha"
+            fi
+            git cat-file -e "${sha}^{commit}"
+          done
+      - name: Acquire the fresh shared source and verify v1 plus fractional v1.1
+        run: >-
+          python3 tools/reproduce_gse314817.py
+          --require-empty-cache
+          --output-dir "$RUNNER_TEMP/gse314817-reproduction"
+      - name: Add the verification record to the job summary
+        if: always()
+        shell: bash
+        run: |
+          record="$RUNNER_TEMP/gse314817-reproduction/verification.md"
+          if [ -f "$record" ]; then
+            cat "$record" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload only the compact verification record
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gse314817-reproduction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/gse314817-reproduction/verification.json
+            ${{ runner.temp }}/gse314817-reproduction/verification.md
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: false
+          include-hidden-files: false

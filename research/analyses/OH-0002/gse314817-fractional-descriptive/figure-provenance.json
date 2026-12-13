@@ -1,0 +1,97 @@
+{
+  "analysis_id": "OH-0002-GSE314817-fractional-descriptive-v1.1",
+  "command": [
+    "python3",
+    "tools/plot_gse314817_fractional.py"
+  ],
+  "figure_license": "CC-BY-4.0 for original plot; source data retain their own terms",
+  "generator": "tools/plot_gse314817_fractional.py",
+  "generator_sha256": "9ad5e5f4f9fc43ed2776009b3184ef5be2dfe04665b5f42dd529901f41cef3ca",
+  "inputs": [
+    {
+      "bytes": 497,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/cohort-summaries.csv",
+      "sha256": "3ae4e2606caea5e957e70b8e40e3613a19e2fd9c09a713fde3c49d326fc1140e"
+    },
+    {
+      "bytes": 651,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/counts-source.json",
+      "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+    },
+    {
+      "bytes": 10275,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/model-results.csv",
+      "sha256": "e0975e8e114065eeff63680958db326066c2efb6f2d7499695d71d5753e68c27"
+    },
+    {
+      "bytes": 771011,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/results.json",
+      "sha256": "86e2ef8b79af4a1081e52df9181ba6f34179569d649ad546700e8d0012530369"
+    },
+    {
+      "bytes": 72552,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/sample-derived.csv",
+      "sha256": "9560cd5eff1d15edc453c5881ad5501ad77544449d7682843bf7b2dc1d5ee2fc"
+    },
+    {
+      "bytes": 5355,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/execution.json",
+      "sha256": "8ff3e2416f2eac3cc1ac24e57cff9728fa95166ac60ebbdf4c92cde1221261a8"
+    },
+    {
+      "bytes": 10910,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md",
+      "sha256": "c62f18e9759e53b16a80344fa41a5de97b0c9ca7e09d2cffb6c8a479971be42e"
+    },
+    {
+      "bytes": 7311,
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/protocol.json",
+      "sha256": "9d7792f5fbd96e491347176df10051373010dd6139b43991f3207c33205347ee"
+    }
+  ],
+  "new_inferential_fits_performed": false,
+  "new_normalization_performed": false,
+  "new_summary_statistics_calculated": false,
+  "outputs": [
+    {
+      "bytes": 251918,
+      "height": 1200,
+      "media_type": "image/png",
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/descriptive.png",
+      "sha256": "5c1a0b60485de09b651c0f94467b4a286a8ae2199141e3cde7d86a590fc1a09f",
+      "width": 2400
+    }
+  ],
+  "plotted_records": {
+    "displayed_coefficient_decimal_places": 3,
+    "fixed_age_coefficients": 14,
+    "full_cohort_animals": 51,
+    "horizontal_jitter": false,
+    "saved_cohort_means": 6
+  },
+  "public_freeze_commit": "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+  "raw_expression_matrix_accessed": false,
+  "runtime": {
+    "backend": "Agg",
+    "font": "DejaVuSans.ttf",
+    "font_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "freetype": "2.6.1",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "python": "3.12.16"
+  },
+  "schema_version": 1,
+  "uncertainty_intervals_displayed": false,
+  "upstream_source_identity": {
+    "bytes": 80287289,
+    "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+  },
+  "verification_command": [
+    "python3",
+    "tools/plot_gse314817_fractional.py",
+    "--verify"
+  ]
+}
