@@ -1,0 +1,15 @@
+{
+  "dataset": "GSE314817",
+  "expected_matrix_bytes": 80287289,
+  "identity": {
+    "bytes": 80287289,
+    "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+  },
+  "matrix_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+  "schema_version": 1,
+  "status": "available",
+  "upstream_feature_export_identity_verified": false,
+  "upstream_matrix_redistributed": false
+}

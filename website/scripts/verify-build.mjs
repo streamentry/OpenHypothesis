@@ -143,7 +143,27 @@ export function verifyBuild(directory = 'dist', config = readSiteConfig()) {
       assert.ok(textOf(node).includes(item.outcomeLabel), 'Visible result matches the saved decision');
       const caseNodes = allNodes(node);
       if (item.sampleCount) assert.ok(textOf(node).includes(`${item.sampleCount} animals`), 'Animal count matches recorded data');
-      if (item.confirmatoryEvidence === false) assert.ok(caseNodes.some(node => attributes(node)['data-case-limit'] === 'exploratory'), 'Exploratory qualification remains visible');
+      if (item.confirmatoryEvidence === false) {
+        const boundaryKind = item.role === 'independent_age_collection_cohort_description' ? 'descriptive' : 'exploratory';
+        assert.ok(caseNodes.some(node => attributes(node)['data-case-limit'] === boundaryKind), 'Nonconfirmatory qualification remains visible');
+      }
+      if (item.descriptiveModels) {
+        assert.equal(item.strictCohortScreenPassed, false, 'Strict screen failure remains recorded');
+        assert.equal(item.ageCollectionDaySeparable, false, 'Age and day are not identified separately');
+        assert.equal(item.inferentialIntervalsOrPValues, false, 'Descriptive results have no inferential intervals');
+        assert.ok(!caseNodes.some(node => attributes(node)['data-interval-lower'] || attributes(node)['data-interval-upper']), 'No inferential interval is invented for the descriptive models');
+        const completion = caseNodes.find(node => attributes(node)['data-model-completion'] !== undefined);
+        assert.ok(completion && textOf(completion).includes(`${item.completedModelFits}/${item.expectedModelFits}`), 'Actual completed fits remain visible');
+        if (item.inputFailureReason) assert.ok(caseNodes.some(node => 'data-input-failure' in attributes(node) && textOf(node).includes(item.inputFailureReason)), 'The recorded input failure is shown');
+        for (const model of item.descriptiveModels) {
+          const displayed = caseNodes.find(node => attributes(node)['data-descriptive-model'] === model.id);
+          assert.ok(displayed, 'Both fixed descriptive models remain visible');
+          for (const [attribute, value] of [['data-point-estimate', model.estimate], ['data-deletion-minimum', model.deletionMinimum], ['data-deletion-maximum', model.deletionMaximum]]) {
+            assert.equal(attributes(displayed)[attribute], value === null ? 'unavailable' : String(value), 'Descriptive estimates and deletion ranges match saved values');
+          }
+          assert.ok(textOf(displayed).includes(`${model.deletionFits}/6 fits`), 'Missing deletion fits cannot disappear from the overview');
+        }
+      }
       if (item.measurementProvisional) assert.ok(caseNodes.some(node => attributes(node)['data-case-limit'] === 'measurement-provisional'), 'Measurement qualification remains visible');
       if (item.primaryAgeCoefficient) {
         const primary = caseNodes.find(node => attributes(node)['data-primary-estimate']);

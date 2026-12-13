@@ -1,0 +1,303 @@
+{
+  "age_collection_day_separable": false,
+  "analysis_id": "OH-0002-GSE314817-descriptive-v1.0",
+  "classification": "descriptive_check_infeasible",
+  "classification_reason": "A full-cohort input, normalization, target-availability or model gate failed",
+  "cohort_summaries": [],
+  "completed_model_fits": 0,
+  "confirmatory_evidence": false,
+  "counts_source": {
+    "dataset": "GSE314817",
+    "expected_matrix_bytes": 80287289,
+    "identity": {
+      "bytes": 80287289,
+      "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+      "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+    },
+    "matrix_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "schema_version": 1,
+    "status": "available",
+    "upstream_feature_export_identity_verified": false,
+    "upstream_matrix_redistributed": false
+  },
+  "dataset": "GSE314817",
+  "editorial_status": "draft",
+  "evidence_role": "independent_age_collection_cohort_description",
+  "expected_model_records": 14,
+  "failure_code": "invalid_count",
+  "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+  "gene_aggregation": "sum_all_source_rows_by_exact_GeneName",
+  "hypothesis": "OH-0002",
+  "inferential_intervals_or_p_values": false,
+  "measurement": "symbol_aggregated_supplied_raw_counts",
+  "model_records": [
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "full_cohort",
+      "fit_id": "full.age_only",
+      "model": "age_only",
+      "omitted_age_months": null,
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "full_cohort",
+      "fit_id": "full.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": null,
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_6.age_only",
+      "model": "age_only",
+      "omitted_age_months": 6,
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_6.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 6,
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_12.age_only",
+      "model": "age_only",
+      "omitted_age_months": 12,
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_12.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 12,
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_18.age_only",
+      "model": "age_only",
+      "omitted_age_months": 18,
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_18.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 18,
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_21.age_only",
+      "model": "age_only",
+      "omitted_age_months": 21,
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_21.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 21,
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_24.age_only",
+      "model": "age_only",
+      "omitted_age_months": 24,
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_24.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 24,
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_27.age_only",
+      "model": "age_only",
+      "omitted_age_months": 27,
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "failure_reason": "Count is not an exact nonnegative safe integer at source row 7, library 1405838",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_27.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 27,
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "unavailable"
+    }
+  ],
+  "model_specific_summaries": {
+    "age_only": {
+      "complete_family_direction": "unavailable",
+      "completed_deletion_fits": 0,
+      "deletion_age_coefficient_maximum": null,
+      "deletion_age_coefficient_minimum": null,
+      "full_cohort_age_coefficient_per_12_months": null,
+      "full_cohort_direction": "unavailable",
+      "full_cohort_status": "unavailable",
+      "range_interpretation": "observed sensitivity range; overlapping deletions, not an uncertainty interval",
+      "required_deletion_fits": 6,
+      "sensitivity_family_status": "incomplete"
+    },
+    "age_plus_both_markers": {
+      "complete_family_direction": "unavailable",
+      "completed_deletion_fits": 0,
+      "deletion_age_coefficient_maximum": null,
+      "deletion_age_coefficient_minimum": null,
+      "full_cohort_age_coefficient_per_12_months": null,
+      "full_cohort_direction": "unavailable",
+      "full_cohort_status": "unavailable",
+      "range_interpretation": "observed sensitivity range; overlapping deletions, not an uncertainty interval",
+      "required_deletion_fits": 6,
+      "sensitivity_family_status": "incomplete"
+    }
+  },
+  "normalization_sets": [],
+  "protocol_version": "1.0",
+  "provenance": {
+    "engine": {
+      "bytes": 44247,
+      "filename": "tools/gse314817_descriptive.py",
+      "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+    },
+    "numerical_runtime": {
+      "numpy": "2.3.5",
+      "python": "3.12.16",
+      "scipy": "1.17.0"
+    },
+    "plan": {
+      "bytes": 13496,
+      "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+    },
+    "project_dependencies": {
+      "tools/bulk_analysis.py": {
+        "bytes": 42960,
+        "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+      },
+      "tools/bulk_format.py": {
+        "bytes": 6141,
+        "sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b"
+      },
+      "tools/bulk_metadata.py": {
+        "bytes": 9642,
+        "sha256": "e0a242da703a19bd2aabbe29d8f515c83d56eb777ff5e56f0598d4ed83aae4fa"
+      },
+      "tools/tms_metadata.py": {
+        "bytes": 11361,
+        "sha256": "9e137c8b1a3b5102301bbbcd147278cca9d4f1de4ed7c8b11c8e3132a3b0cc95"
+      }
+    },
+    "protocol": {
+      "bytes": 3813,
+      "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+    },
+    "public_freeze_commit": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "sample_map": {
+      "bytes": 3665,
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    },
+    "verification_tolerances": {
+      "atol": 1e-10,
+      "rtol": 1e-09
+    }
+  },
+  "sample_count": 51,
+  "sample_derived": [],
+  "schema_version": 1,
+  "source_schema": {
+    "validated_source_rows": 5,
+    "validation_complete": false
+  },
+  "strict_cohort_screen_passed": false,
+  "upstream_feature_export_identity_verified": false
+}
