@@ -2,7 +2,11 @@
 
 > An independent research project using AI as a core collaborator to generate, stress-test, and openly publish high-quality mechanistic hypotheses in biology and aging.
 
-## Current work — 12 December 2026
+## Current work — 13 December 2026
+
+The next [GSE314817 descriptive plan](research/analyses/OH-0002/gse314817-descriptive/plan.md) fixes 51 distinct male liver animals across six ages, with a documented raw-count input and author-guided gene-symbol aggregation. The cohort **fails the stricter age/collection-day screen**. Its separately scoped check will report two point-estimate models and twelve whole-cohort deletion fits, without confidence intervals, significance or causal-age claims. Metadata and the header have been inspected; expression rows have not yet been analyzed in this plan record.
+
+New [GSE291420 source records](research/notes/2026-12-13-gse291420-raw-source-feasibility.md) map all 45 existing animals to public sequencing runs and quantify the resources for a future reconstruction. They do not resolve the producer/export recipe. A [conditional logarithmic-range clarification](research/notes/2026-12-13-gse291420-log-range-clarification.md) rules out one ordinary unscaled log representation using the already archived audit, while retaining the unresolved measurement label. The [producer question](research/notes/2026-12-13-gse291420-provenance-request.md) is prepared and remains unsent.
 
 The project has executed public-data analyses, preserved failure decisions, reproducible numerical outputs and a versioned-release workflow. The research records remain **editorial drafts**. The [original OH-0002 report](research/analyses/OH-0002/report.md) preserves three distinct analyses. Two separately frozen follow-ups now test a fixed relative-expression contrast and the full deposited matrix's relationship to the author's supplement. None establishes the proposed positive conditional association as a confirmed biological finding.
 
