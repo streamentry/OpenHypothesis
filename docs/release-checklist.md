@@ -15,7 +15,7 @@ This document defines acceptance criteria and records the verified v0.1.0 and v0
 | Source and status integrity | Consequential claims link to inspected sources at the recorded access depth. Draft status and the absence of independent replication remain visible. The [review rubric](review-rubric.md) governs any promotion to `reviewed`; AI checks do not supply its required human editorial approval. |
 | Reusable package | [Licensing scope](licensing.md), complete license texts, valid [CITATION.cff](../CITATION.cff), contribution instructions, dataset terms and a documented way to run the analysis and report corrections. No third-party inputs are silently relicensed. |
 | Engineering checks | The exact release candidate passes root research checks and website checks/build validation. Review the diff for accidental raw data, credentials, missing links and unsupported claims. Record the commit and actual CI result. |
-| Versioned distribution | Merge the verified candidate, then attach an actual tag/release to that commit with result and limitation notes. Record its URL. Add citation version/date only when they describe that real release; add a DOI only when one has actually been issued. |
+| Versioned distribution | Merge the verified candidate, then attach an actual tag/release to that commit with result and limitation notes. Record its URL. Align the candidate citation package version before tagging, omit stale or unobserved publication fields, and add the actual publication date/tag commit/release URL only after observing them. Add a DOI only when one has actually been issued. |
 
 Publication of a draft as part of a software/research package does not promote it to a reviewed scientific publication. The existing human editorial gate applies when claiming `reviewed` status. A tested measurement still does not establish a broader mechanism that the measurement cannot discriminate.
 
@@ -98,3 +98,16 @@ Direct identity between the supplied matrix and Table S1 does not establish that
 The [project brief](../README.md) sets a 12–24 month aim: useful hypotheses or literature maps cited or tested by others, tools adopted by researchers, and reasoning that others can audit and improve. Closing v0.1 does not establish those outcomes.
 
 Track actual external reproduction, concrete corrections from domain researchers, documented use of an analysis/tool, and experiments that distinguish a hypothesis from its rivals. Link the observable evidence and preserve negative feedback. Page views, number of records, AI agreement and passing tests cannot substitute for these outcomes. Continued work should prioritize the smallest analysis or feedback request likely to change a research decision; retain a question as unresolved or stop it when available measurements cannot distinguish its central alternatives.
+
+
+## v0.3.0 candidate evidence — 13 December 2026
+
+The operational candidate adds the separately frozen GSE314817 description while preserving its original input stop and all prior outcomes. [PR #19](https://github.com/streamentry/OpenHypothesis/pull/19) merged at `2a806da3deca147c477cf410e097473592150f74`, retaining all seven public scientific freezes in ancestry. All four [PR jobs](https://github.com/streamentry/OpenHypothesis/actions/runs/49058175147) and [main jobs](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859) passed.
+
+- The [separate numerical review](../research/notes/2026-12-13-gse314817-fractional-descriptive-review.md) reproduced all 14 fits and seven normalizations, with read-only primary/reviewer replays and unchanged protected artifacts. Its editorial assessment is **16/20**; human approval is absent and status remains draft.
+- The [publication review](../research/notes/2026-12-13-gse314817-publication-review.md) records the concrete wording and staged-index corrections. No scientific model or threshold changed after outcomes.
+- The [downloaded fresh-runner evidence](verification/2026-12-13-gse314817-fresh-inputs/artifact-provenance.json) confirms genuine acquisition, both preserved outcomes and unchanged scientific/tracked/index state.
+- The [live-site proof](verification/2026-12-13-live-pages.json) verifies 15 pages, 27 resources, four figures and all five reports' draft boundaries at the same candidate revision.
+- The [candidate CFF validation](verification/2026-12-13-v0.3.0-citation-candidate.json) checks version `0.3.0` against the official schema, omitting unobserved publication fields so the new immutable package does not cite v0.2.0.
+
+The subsequent release-ready change adds documentation, durable verification records, citation metadata and the explicit manifest decision. Scientific artifacts, engines and public freezes remain unchanged. This checklist authorizes an **experimental draft package** after the exact release-ready main commit passes CI; it does not record an already published v0.3.0 release. The publisher outcome and exact tag target must still be observed and recorded.

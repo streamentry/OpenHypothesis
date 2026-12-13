@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-13",
+  "observed_at_utc": "2026-12-13T02:50:37Z",
+  "repository": "streamentry/OpenHypothesis",
+  "workflow_run_id": 49058255906,
+  "workflow_run_attempt": 1,
+  "workflow_run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255906/attempts/1",
+  "workflow_name": "GSE314817 reproduction",
+  "workflow_path": ".github/workflows/reproduce-gse314817.yml",
+  "source_commit": "2a806da3deca147c477cf410e097473592150f74",
+  "source_git_tree": "536bcef62c8923d9260659888ce0f90116619e80",
+  "github_run_status": "completed",
+  "github_run_conclusion": "success",
+  "workflow_event": "push",
+  "workflow_ref": "refs/heads/main",
+  "workflow_run_started_at": "2026-12-13T02:48:32Z",
+  "workflow_run_updated_at": "2026-12-13T02:49:03Z",
+  "jobs": [
+    {
+      "id": 150903480808,
+      "name": "reproduce",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49058255906,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out the requested main revision and public history",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Set up Node.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install the pinned numerical environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check research records and verification-record failure gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Ensure both public freezes and the preserved v1 stop are available",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Acquire the fresh shared source and verify v1 plus fractional v1.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Add the verification record to the job summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Upload only the compact verification record",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Set up Node.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Check out the requested main revision and public history",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "artifact_id": 16652945872,
+  "artifact_name": "gse314817-reproduction-49058255906-1",
+  "artifact_created_at": "2026-12-13T02:49:01Z",
+  "artifact_expires_at": "2027-03-13T02:48:32Z",
+  "artifact_expired_at_observation": false,
+  "artifact_metadata_url": "https://api.github.com/repos/streamentry/OpenHypothesis/actions/artifacts/16652945872",
+  "archive_bytes": 3649,
+  "archive_sha256": "4599b6f90602568f7454a1222ee25fba35935fe443a1a6fbbf58677c70d18a14",
+  "archive_matches_github_size_and_digest": true,
+  "archive_entries": [
+    "verification.json",
+    "verification.md"
+  ],
+  "files": {
+    "verification.json": {
+      "bytes": 11040,
+      "sha256": "326e30500fe527659e767a8725aec3b34ed5c1a0385f066fc5ef37b617148e75"
+    },
+    "verification.md": {
+      "bytes": 1879,
+      "sha256": "76db3380a593089d91882a07cee20a9ed7d05087b88cc1242b479b60127da320"
+    }
+  },
+  "files_preserved_byte_identical": true,
+  "temporary_download_url_preserved": false,
+  "outcome": "verified",
+  "record_review": {
+    "all_record_fields_inspected": true,
+    "workflow_commit_tree_and_attempt_match": true,
+    "exact_python_numpy_scipy_match": true,
+    "both_expected_read_only_commands_match": true,
+    "child_exit_codes": [
+      0,
+      0
+    ],
+    "first_verifier_may_download": true,
+    "second_verifier_offline": true,
+    "fresh_cache_required_and_absent_at_start": true,
+    "final_source_size_and_sha256_match": true,
+    "same_source_in_both_tracked_manifests": true,
+    "scientific_record_count": 12,
+    "scientific_record_before_after_hashes_match_source_git_blobs": true,
+    "tracked_file_count": 255,
+    "tracked_snapshot_sha256": "dcc64bfc2f132c9440ac04cdd4fdfa921b10935e73974852e2e101d81ae9753e",
+    "entire_tracked_snapshot_reconstructed_from_source_git_objects": true,
+    "snapshot_symlink_semantics": "The existing CLAUDE.md symlink resolves to AGENTS.md, matching tracked_snapshot() file-content hashing.",
+    "tracked_changed_paths": [],
+    "index_changed_paths": [],
+    "index_matches_head_before": true,
+    "index_matches_head_after": true,
+    "commit_unchanged": true,
+    "integer_plan_protocol_and_samples_match_public_freeze": true,
+    "fractional_plan_and_protocol_match_public_freeze": true,
+    "shared_original_sample_map_matches_both_public_freezes": true,
+    "six_parent_artifacts_match_preserved_integer_stop_commit": true,
+    "fixed_evidence_limits_preserved": true
+  },
+  "public_history": {
+    "fractional_protocol": {
+      "commit": "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+      "git_tree": "f2adfa90c0c508bd7b0082ad11e0847b958cfbfb",
+      "is_ancestor_of_source_commit": true
+    },
+    "integer_protocol": {
+      "commit": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+      "git_tree": "dbfc41e74b836b4601b4b61cdd39cf6783b0c94c",
+      "is_ancestor_of_source_commit": true
+    },
+    "preserved_integer_stop": {
+      "commit": "80e67b37c98980dc21baa283159faf229eb22cd3",
+      "git_tree": "4b3bbb30de0f80dbe08a8620e5ebbaad9db623b6",
+      "is_ancestor_of_source_commit": true
+    }
+  },
+  "implementation_at_source_commit": {
+    "tools/reproduce_gse314817.py": {
+      "bytes": 15589,
+      "sha256": "c65c3dc86ddb98c4e33b27a1b2467c128c9c15d3013fd92982cd5e99e6227c84"
+    },
+    "tools/reproduce_release.py": {
+      "bytes": 18949,
+      "sha256": "2113c143158e84e20c14735d11fab8b07c87f55bb05ba9e17413b763279454f6"
+    },
+    "tools/gse314817_descriptive.py": {
+      "bytes": 44247,
+      "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+    },
+    "tools/gse314817_fractional_descriptive.py": {
+      "bytes": 33771,
+      "sha256": "5064323cc3f9d459f9e00a5d7a5bcad9f8207f045e9da37eaf5fde790f2941b0"
+    },
+    ".github/workflows/reproduce-gse314817.yml": {
+      "bytes": 3351,
+      "sha256": "1cfee0c4c5d6726018a9dda2ed2a3050673db54734aa9683da22f7f452a4c5dd"
+    }
+  },
+  "source_pins_relaxed": false,
+  "scientific_records_modified": false,
+  "local_source_matrix_access_for_this_archive_review": false,
+  "scope": "Observed fresh-input computational reproduction by project automation of two preserved GSE314817 records on the same 51 animals: the original integer-input stop (0 fits) and its fractional-count amendment (14 fits). Both read-only verifiers ran from one newly acquired checksum-pinned source. The artifact review matched all 12 scientific files and the complete tracked-file snapshot to the exact source commit, and checked the frozen history. This is not independent biological replication, outside researcher reproduction, human editorial approval, or a causal result; the failed age/collection-cohort screen and absence of confidence intervals/p-values remain unchanged."
+}

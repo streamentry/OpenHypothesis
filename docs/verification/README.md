@@ -46,3 +46,13 @@ This JSON was generated from the live responses and GitHub deployment evidence. 
 ## Published v0.2.0 release
 
 [2026-12-12-v0.2.0-release.json](2026-12-12-v0.2.0-release.json) preserves the observed GitHub release, exact tag target, successful main CI and publisher jobs, checked-in/published note hashes, original v0.1.0 tag, and archival retention of all five public protocol freezes. It is a post-publication observation of [v0.2.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.2.0), not a claim that the earlier fresh-input run executed this later documentation/history commit. Its unchanged code/scientific-path check records that relationship explicitly.
+
+
+## 13 December 2026 — GSE314817 fresh-input reproduction
+
+[Run 49058255906, attempt 1](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255906/attempts/1) passed at `2a806da3deca147c477cf410e097473592150f74`. The shared 80,287,289-byte input was absent initially, then matched its frozen SHA-256. The preserved v1 input stop and separately amended 14-fit descriptive result both passed read-only verification. All 12 scientific artifacts and all 255 tracked-file contents remained unchanged; the index matched HEAD before and after.
+
+The [original JSON](2026-12-13-gse314817-fresh-inputs/verification.json) and [Markdown](2026-12-13-gse314817-fresh-inputs/verification.md) are byte-identical to the downloaded compact artifact. The [artifact provenance](2026-12-13-gse314817-fresh-inputs/artifact-provenance.json) records the successful run/jobs, archive identity, file hashes and independent comparison with the source Git objects. No raw matrix or signed download URL is archived. These are two computational records on the same animals, not two biological replications or outside review.
+
+
+The [13 December live-site record](2026-12-13-live-pages.json) verifies 15 HTML pages, 27 resources, four byte-identical figures and five draft/noindex reports at the same source commit. [Candidate citation validation](2026-12-13-v0.3.0-citation-candidate.json) records the v0.3.0 package version without claiming publication before it happens.

@@ -1,0 +1,987 @@
+{
+  "canonical_verifier": {
+    "command": [
+      "node",
+      "scripts/verify-build.mjs",
+      "/tmp/oh13-live-pages-2a806da3-20261213-final"
+    ],
+    "exit_code": 0,
+    "output": "Verified 15 pages, source links, metadata, draft status, JSON, RSS, sitemap and public base path (/OpenHypothesis/).",
+    "sha256": "00875ffae8a3a281950716fb97706ba9d7a5329824b063a16e6a8348ad1aede0",
+    "source_path": "website/scripts/verify-build.mjs"
+  },
+  "capture_script": {
+    "command": [
+      "python3",
+      "/tmp/oh13_verify_live.py",
+      "--source-commit",
+      "2a806da3deca147c477cf410e097473592150f74",
+      "--output-dir",
+      "/tmp/oh13-live-pages-2a806da3-20261213-final",
+      "--evidence",
+      "/tmp/oh13-live-evidence-8jqwsof6/github-workflows.json"
+    ],
+    "path": "/tmp/oh13_verify_live.py",
+    "sha256": "85993a58a0fad89bfb126a66f343989099676187f3d5f5ffefbfb69c5d613bed"
+  },
+  "completed_at_utc": "2026-12-13T02:51:12.015434+00:00",
+  "explicit_checks": {
+    "all_final_urls_on_expected_https_base": true,
+    "all_resources_http_200": true,
+    "canonical_verifier_preserved": true,
+    "capture_script_modified": false,
+    "draft_analysis_reports": [
+      {
+        "excluded_from_sitemap": true,
+        "id": "OH-0002-report",
+        "robots": "noindex, follow",
+        "status": "draft",
+        "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/"
+      },
+      {
+        "excluded_from_sitemap": true,
+        "id": "OH-0002-gse314817-descriptive",
+        "robots": "noindex, follow",
+        "status": "draft",
+        "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-descriptive/"
+      },
+      {
+        "excluded_from_sitemap": true,
+        "id": "OH-0002-gse314817-fractional-descriptive",
+        "robots": "noindex, follow",
+        "status": "draft",
+        "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-fractional-descriptive/"
+      },
+      {
+        "excluded_from_sitemap": true,
+        "id": "OH-0002-measurement-audit",
+        "robots": "noindex, follow",
+        "status": "draft",
+        "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/measurement-audit/"
+      },
+      {
+        "excluded_from_sitemap": true,
+        "id": "OH-0002-normalization-robustness",
+        "robots": "noindex, follow",
+        "status": "draft",
+        "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/"
+      }
+    ],
+    "registered_figures_byte_identical": [
+      {
+        "byte_identical": true,
+        "bytes": 144205,
+        "canonical_source": "research/analyses/OH-0002/library-depth.png",
+        "height": 1044,
+        "sha256": "724d11c9fcd714de40c674909b1649817a7b03cea212c722f3fa3b7decfeab7e",
+        "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/library-depth.png",
+        "width": 1908
+      },
+      {
+        "byte_identical": true,
+        "bytes": 296361,
+        "canonical_source": "research/analyses/OH-0002/qc-followup/association.png",
+        "height": 1404,
+        "sha256": "ee25c3a6bf7dc9e127fbab81d533c51435f9922446e171b8a47b3415bf8f7d2e",
+        "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/qc-followup/association.png",
+        "width": 2556
+      },
+      {
+        "byte_identical": true,
+        "bytes": 235713,
+        "canonical_source": "research/analyses/OH-0002/replication/association.png",
+        "height": 1404,
+        "sha256": "9d5f7d9a38fc195367dd0e338d9c328466dbc3d16f4ffc3cb915fa085a68d4a1",
+        "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/replication/association.png",
+        "width": 2556
+      },
+      {
+        "byte_identical": true,
+        "bytes": 251918,
+        "canonical_source": "research/analyses/OH-0002/gse314817-fractional-descriptive/descriptive.png",
+        "height": 1200,
+        "sha256": "5c1a0b60485de09b651c0f94467b4a286a8ae2199141e3cde7d86a590fc1a09f",
+        "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/gse314817-fractional-descriptive/descriptive.png",
+        "width": 2400
+      }
+    ]
+  },
+  "html_page_count": 15,
+  "limitations": [
+    "Point-in-time public HTTPS observation; no browser rendering or availability guarantee.",
+    "Deployed source is identified by GitHub workflow evidence; HTML embeds no commit identifier.",
+    "Known routes and referenced same-origin assets were checked; unlinked server paths were not enumerated.",
+    "Project publication and numerical verification do not establish human review or biological validation."
+  ],
+  "resources": [
+    {
+      "bytes": 19249,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/",
+      "observed_at_utc": "2026-12-13T02:50:44.467211+00:00",
+      "robots": "index, follow",
+      "sha256": "12eb11ddd97489e6cefeb6c70fa44bdc0a3185ea5b0ec488c0abc2b43839b39b",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/"
+    },
+    {
+      "bytes": 5662,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/404.html",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/404.html",
+      "observed_at_utc": "2026-12-13T02:50:44.428422+00:00",
+      "robots": "noindex, follow",
+      "sha256": "f5836bee1b616cc8b958fcf8bd58eadb594f619492d76efeb5cc9337bfd682f3",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/404.html"
+    },
+    {
+      "bytes": 10967,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/_astro/BaseLayout.k-o8TETe.css",
+      "observed_at_utc": "2026-12-13T02:51:04.797788+00:00",
+      "sha256": "47459df242824667c6db7d5beb9d465688cd1c844d4cc0a34f4d87b91310aea5",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/_astro/BaseLayout.k-o8TETe.css"
+    },
+    {
+      "bytes": 9009,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/about/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/about/",
+      "observed_at_utc": "2026-12-13T02:50:44.426443+00:00",
+      "robots": "index, follow",
+      "sha256": "b22f9739e802e1970c790393abe9ee3c0226fc1838fa388d2172e3b7990334b3",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/about/"
+    },
+    {
+      "bytes": 18812,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses.json",
+      "observed_at_utc": "2026-12-13T02:50:44.499369+00:00",
+      "sha256": "4d06fb37f581dc8a9e89e2825402cd6dd886d18573b283fef57c7759360c7194",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses.json"
+    },
+    {
+      "bytes": 15916,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses/",
+      "observed_at_utc": "2026-12-13T02:50:44.372043+00:00",
+      "robots": "index, follow",
+      "sha256": "f4a5667b065d07339b15a7d561925c833fa953cd698f5f0ca98f2c0329c9fcf0",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/"
+    },
+    {
+      "bytes": 42028,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/",
+      "observed_at_utc": "2026-12-13T02:50:44.425784+00:00",
+      "robots": "noindex, follow",
+      "sha256": "1c481e1a0b3248792dff70682253a68b17eeb69d0369ddcc81932deacbf84f52",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/"
+    },
+    {
+      "bytes": 30369,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-descriptive/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-descriptive/",
+      "observed_at_utc": "2026-12-13T02:50:49.711685+00:00",
+      "robots": "noindex, follow",
+      "sha256": "e3456fe25a070d987ef4920538067a0409e68ddc089295066c158a4043a8bf17",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-descriptive/"
+    },
+    {
+      "bytes": 34157,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-fractional-descriptive/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-fractional-descriptive/",
+      "observed_at_utc": "2026-12-13T02:50:49.723905+00:00",
+      "robots": "noindex, follow",
+      "sha256": "e4b1be47a9ee0003f9af1aa212ef75def93133f5be28d0d5f66aa19316afd5d1",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-fractional-descriptive/"
+    },
+    {
+      "bytes": 25831,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/measurement-audit/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/measurement-audit/",
+      "observed_at_utc": "2026-12-13T02:50:49.801059+00:00",
+      "robots": "noindex, follow",
+      "sha256": "c6e9b61d971e7ace9553e0e15522fca7dfb5333581c53353a6be12ec23f88ff3",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/measurement-audit/"
+    },
+    {
+      "bytes": 24717,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/",
+      "observed_at_utc": "2026-12-13T02:50:49.758145+00:00",
+      "robots": "noindex, follow",
+      "sha256": "56071ebf1d016e467640096f6f0bb0381fa3bbec8ac760e878fc1b28c8d65247",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/normalization-robustness/"
+    },
+    {
+      "bytes": 286,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/favicon.svg",
+      "observed_at_utc": "2026-12-13T02:51:04.910758+00:00",
+      "sha256": "cfd0d07f3452f8ed7a3a01ca8873644dc86f907bb88cc9ee194ebc8fc483d789",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/favicon.svg"
+    },
+    {
+      "bytes": 251918,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/gse314817-fractional-descriptive/descriptive.png",
+      "observed_at_utc": "2026-12-13T02:51:05.153219+00:00",
+      "sha256": "5c1a0b60485de09b651c0f94467b4a286a8ae2199141e3cde7d86a590fc1a09f",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/gse314817-fractional-descriptive/descriptive.png"
+    },
+    {
+      "bytes": 144205,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/library-depth.png",
+      "observed_at_utc": "2026-12-13T02:51:04.943350+00:00",
+      "sha256": "724d11c9fcd714de40c674909b1649817a7b03cea212c722f3fa3b7decfeab7e",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/library-depth.png"
+    },
+    {
+      "bytes": 296361,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/qc-followup/association.png",
+      "observed_at_utc": "2026-12-13T02:51:05.150231+00:00",
+      "sha256": "ee25c3a6bf7dc9e127fbab81d533c51435f9922446e171b8a47b3415bf8f7d2e",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/qc-followup/association.png"
+    },
+    {
+      "bytes": 235713,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/replication/association.png",
+      "observed_at_utc": "2026-12-13T02:51:05.201833+00:00",
+      "sha256": "9d5f7d9a38fc195367dd0e338d9c328466dbc3d16f4ffc3cb915fa085a68d4a1",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/figures/oh-0002/replication/association.png"
+    },
+    {
+      "bytes": 4164,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/hypotheses.json",
+      "observed_at_utc": "2026-12-13T02:50:49.664945+00:00",
+      "sha256": "81d59816e6174c1ba5f474c6e26006c2de9aab2bd405ea69ece5e41870340b48",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses.json"
+    },
+    {
+      "bytes": 10118,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/hypotheses/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/hypotheses/",
+      "observed_at_utc": "2026-12-13T02:50:49.774569+00:00",
+      "robots": "index, follow",
+      "sha256": "7293b032966bac1748f23d30c47165fd4c29e6628b2318e262a5f4a518c2469c",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses/"
+    },
+    {
+      "bytes": 16570,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-bulk-marker-adjustment/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-bulk-marker-adjustment/",
+      "observed_at_utc": "2026-12-13T02:50:54.576130+00:00",
+      "robots": "noindex, follow",
+      "sha256": "bc778b1c77caf5c1e1cb346501ef8a3b8d74a03647fac01f1a0505ed4678a06f",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-bulk-marker-adjustment/"
+    },
+    {
+      "bytes": 15874,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-macrophage-composition/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-macrophage-composition/",
+      "observed_at_utc": "2026-12-13T02:50:54.556769+00:00",
+      "robots": "noindex, follow",
+      "sha256": "323b2ba14080ac37e31c4cfe616db15d6f07b6589479c0dcfe01c3abcd73514e",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/hypotheses/2026-12-12-cd38-macrophage-composition/"
+    },
+    {
+      "bytes": 7392,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/literature/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/literature/",
+      "observed_at_utc": "2026-12-13T02:50:54.514328+00:00",
+      "robots": "index, follow",
+      "sha256": "1abe18d31ce0f660890df96588032ffb5f1f68195a6397e6450455c415dec3af",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/literature/"
+    },
+    {
+      "bytes": 16146,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/literature/2026-12-12-cd38-evidence-map/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/literature/2026-12-12-cd38-evidence-map/",
+      "observed_at_utc": "2026-12-13T02:50:54.623172+00:00",
+      "robots": "noindex, follow",
+      "sha256": "7c275afe60e5a14075c98b3ccea92d4be4f11ca8259e0c078558dfa673a20cc4",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/literature/2026-12-12-cd38-evidence-map/"
+    },
+    {
+      "bytes": 12481,
+      "canonical": "https://streamentry.github.io/OpenHypothesis/methodology/",
+      "final_url": "https://streamentry.github.io/OpenHypothesis/methodology/",
+      "observed_at_utc": "2026-12-13T02:50:54.603675+00:00",
+      "robots": "index, follow",
+      "sha256": "7930b20e8fe42b2daf0b268396630e573539dbe9c707dec8d5f19849efe40adb",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/methodology/"
+    },
+    {
+      "bytes": 41020,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/og-default.png",
+      "observed_at_utc": "2026-12-13T02:51:09.749829+00:00",
+      "sha256": "afcff1e917144019b875113c8c2ef2c9c40fe8fdb1b0cbfb65f9f3b9df488d05",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/og-default.png"
+    },
+    {
+      "bytes": 104,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/robots.txt",
+      "observed_at_utc": "2026-12-13T02:50:54.457292+00:00",
+      "sha256": "7e3dabae41732362f787928025ee003c063b27ef2615a3503dd17bbcac1f35e3",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/robots.txt"
+    },
+    {
+      "bytes": 6952,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/rss.xml",
+      "observed_at_utc": "2026-12-13T02:50:59.436114+00:00",
+      "sha256": "0ecb827381fb92bf7cf6c6d1634269a03299719776352811e50c14715e3054bb",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/rss.xml"
+    },
+    {
+      "bytes": 560,
+      "final_url": "https://streamentry.github.io/OpenHypothesis/sitemap.xml",
+      "observed_at_utc": "2026-12-13T02:50:59.419500+00:00",
+      "sha256": "272ed0da55f5759e99f94c9444c8827ce0107251e6493e81834d46c8ee3b50fe",
+      "status": 200,
+      "url": "https://streamentry.github.io/OpenHypothesis/sitemap.xml"
+    }
+  ],
+  "same_origin_resources_fetched": 27,
+  "schema_version": 1,
+  "site_url": "https://streamentry.github.io/OpenHypothesis/",
+  "source_commit": "2a806da3deca147c477cf410e097473592150f74",
+  "source_tree": "536bcef62c8923d9260659888ce0f90116619e80",
+  "started_at_utc": "2026-12-13T02:50:37.985801+00:00",
+  "verification_runtime": {
+    "node": "v24.24.0",
+    "python": "3.12.16"
+  },
+  "workflow_evidence": {
+    "repository": "streamentry/OpenHypothesis",
+    "retrieval": "Public GitHub REST API over HTTPS",
+    "source_commit": "2a806da3deca147c477cf410e097473592150f74",
+    "workflows": [
+      {
+        "jobs": [
+          {
+            "completed_at": "2026-12-13T02:49:18Z",
+            "conclusion": "success",
+            "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+            "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884/job/150903481006",
+            "id": 150903481006,
+            "name": "build",
+            "run_id": 49058255884,
+            "started_at": "2026-12-13T02:48:34Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-12-13T02:48:36Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "started_at": "2026-12-13T02:48:35Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:38Z",
+                "conclusion": "success",
+                "name": "Check out the requested main-branch revision",
+                "number": 2,
+                "started_at": "2026-12-13T02:48:36Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:39Z",
+                "conclusion": "success",
+                "name": "Set up Node.js",
+                "number": 3,
+                "started_at": "2026-12-13T02:48:38Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:41Z",
+                "conclusion": "success",
+                "name": "Set up Python",
+                "number": 4,
+                "started_at": "2026-12-13T02:48:39Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:49Z",
+                "conclusion": "success",
+                "name": "Install numerical analysis dependencies",
+                "number": 5,
+                "started_at": "2026-12-13T02:48:41Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:50Z",
+                "conclusion": "success",
+                "name": "Check research records and tools",
+                "number": 6,
+                "started_at": "2026-12-13T02:48:49Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:00Z",
+                "conclusion": "success",
+                "name": "Test the numerical analysis engine",
+                "number": 7,
+                "started_at": "2026-12-13T02:48:50Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:05Z",
+                "conclusion": "success",
+                "name": "Install website dependencies",
+                "number": 8,
+                "started_at": "2026-12-13T02:49:00Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:11Z",
+                "conclusion": "success",
+                "name": "Check website types and content",
+                "number": 9,
+                "started_at": "2026-12-13T02:49:05Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:11Z",
+                "conclusion": "success",
+                "name": "Test website behavior",
+                "number": 10,
+                "started_at": "2026-12-13T02:49:11Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:14Z",
+                "conclusion": "success",
+                "name": "Build for GitHub Pages",
+                "number": 11,
+                "started_at": "2026-12-13T02:49:11Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:14Z",
+                "conclusion": "success",
+                "name": "Verify the generated Pages artifact",
+                "number": 12,
+                "started_at": "2026-12-13T02:49:14Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:15Z",
+                "conclusion": "success",
+                "name": "Upload the verified static site",
+                "number": 13,
+                "started_at": "2026-12-13T02:49:14Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:16Z",
+                "conclusion": "success",
+                "name": "Post Set up Python",
+                "number": 24,
+                "started_at": "2026-12-13T02:49:15Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:16Z",
+                "conclusion": "success",
+                "name": "Post Set up Node.js",
+                "number": 25,
+                "started_at": "2026-12-13T02:49:16Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:16Z",
+                "conclusion": "success",
+                "name": "Post Check out the requested main-branch revision",
+                "number": 26,
+                "started_at": "2026-12-13T02:49:16Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:16Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 27,
+                "started_at": "2026-12-13T02:49:16Z",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "completed_at": "2026-12-13T02:49:32Z",
+            "conclusion": "success",
+            "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+            "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884/job/150903695301",
+            "id": 150903695301,
+            "name": "deploy",
+            "run_id": 49058255884,
+            "started_at": "2026-12-13T02:49:21Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-12-13T02:49:23Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "started_at": "2026-12-13T02:49:22Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:24Z",
+                "conclusion": "success",
+                "name": "Read the configured Pages destination",
+                "number": 2,
+                "started_at": "2026-12-13T02:49:23Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:24Z",
+                "conclusion": "success",
+                "name": "Check the destination matches the verified build",
+                "number": 3,
+                "started_at": "2026-12-13T02:49:24Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:30Z",
+                "conclusion": "success",
+                "name": "Publish the verified artifact",
+                "number": 4,
+                "started_at": "2026-12-13T02:49:24Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:49:30Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 5,
+                "started_at": "2026-12-13T02:49:30Z",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "jobs_endpoint": "https://api.github.com/repos/streamentry/OpenHypothesis/actions/runs/49058255884/jobs?filter=latest&per_page=100",
+        "jobs_observed_at_utc": "2026-12-13T02:50:25.939887+00:00",
+        "role": "pages",
+        "run": {
+          "conclusion": "success",
+          "created_at": "2026-12-13T02:48:32Z",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+          "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884",
+          "id": 49058255884,
+          "name": "GitHub Pages",
+          "run_attempt": 1,
+          "run_started_at": "2026-12-13T02:48:32Z",
+          "status": "completed",
+          "updated_at": "2026-12-13T02:49:32Z",
+          "workflow_id": 451021889
+        },
+        "run_endpoint": "https://api.github.com/repos/streamentry/OpenHypothesis/actions/runs/49058255884",
+        "run_observed_at_utc": "2026-12-13T02:50:26.004911+00:00"
+      },
+      {
+        "jobs": [
+          {
+            "completed_at": "2026-12-13T02:48:48Z",
+            "conclusion": "success",
+            "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+            "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859/job/150903480736",
+            "id": 150903480736,
+            "name": "research (24)",
+            "run_id": 49058255859,
+            "started_at": "2026-12-13T02:48:34Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-12-13T02:48:36Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "started_at": "2026-12-13T02:48:35Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:38Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 2,
+                "started_at": "2026-12-13T02:48:36Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:41Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+                "number": 3,
+                "started_at": "2026-12-13T02:48:38Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:41Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                "number": 4,
+                "started_at": "2026-12-13T02:48:41Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:45Z",
+                "conclusion": "success",
+                "name": "Run npm run check",
+                "number": 5,
+                "started_at": "2026-12-13T02:48:41Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:45Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                "number": 8,
+                "started_at": "2026-12-13T02:48:45Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:45Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+                "number": 9,
+                "started_at": "2026-12-13T02:48:45Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:45Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 10,
+                "started_at": "2026-12-13T02:48:45Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:45Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 11,
+                "started_at": "2026-12-13T02:48:45Z",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "completed_at": "2026-12-13T02:49:01Z",
+            "conclusion": "success",
+            "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+            "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859/job/150903480856",
+            "id": 150903480856,
+            "name": "numerical-analysis",
+            "run_id": 49058255859,
+            "started_at": "2026-12-13T02:48:34Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-12-13T02:48:36Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "started_at": "2026-12-13T02:48:35Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:38Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 2,
+                "started_at": "2026-12-13T02:48:36Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:40Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                "number": 3,
+                "started_at": "2026-12-13T02:48:38Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:47Z",
+                "conclusion": "success",
+                "name": "Run python3 -m pip install -r requirements-analysis.txt",
+                "number": 4,
+                "started_at": "2026-12-13T02:48:40Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:57Z",
+                "conclusion": "success",
+                "name": "Run python3 -m unittest discover -s tools/tests -p 'test_*.py'",
+                "number": 5,
+                "started_at": "2026-12-13T02:48:47Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:57Z",
+                "conclusion": "success",
+                "name": "Check the GSE314817 v1 reviewer on synthetic inputs",
+                "number": 6,
+                "started_at": "2026-12-13T02:48:57Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:59Z",
+                "conclusion": "success",
+                "name": "Check the GSE314817 fractional v1.1 reviewer on synthetic inputs",
+                "number": 7,
+                "started_at": "2026-12-13T02:48:57Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:59Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                "number": 13,
+                "started_at": "2026-12-13T02:48:59Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:59Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 14,
+                "started_at": "2026-12-13T02:48:59Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:59Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "started_at": "2026-12-13T02:48:59Z",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "completed_at": "2026-12-13T02:48:46Z",
+            "conclusion": "success",
+            "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+            "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859/job/150903480956",
+            "id": 150903480956,
+            "name": "research (20)",
+            "run_id": 49058255859,
+            "started_at": "2026-12-13T02:48:34Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-12-13T02:48:35Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "started_at": "2026-12-13T02:48:35Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:37Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 2,
+                "started_at": "2026-12-13T02:48:35Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:41Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+                "number": 3,
+                "started_at": "2026-12-13T02:48:37Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:41Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                "number": 4,
+                "started_at": "2026-12-13T02:48:41Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Run npm run check",
+                "number": 5,
+                "started_at": "2026-12-13T02:48:41Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                "number": 8,
+                "started_at": "2026-12-13T02:48:44Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+                "number": 9,
+                "started_at": "2026-12-13T02:48:44Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 10,
+                "started_at": "2026-12-13T02:48:44Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 11,
+                "started_at": "2026-12-13T02:48:44Z",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "completed_at": "2026-12-13T02:48:50Z",
+            "conclusion": "success",
+            "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+            "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859/job/150903480965",
+            "id": 150903480965,
+            "name": "website",
+            "run_id": 49058255859,
+            "started_at": "2026-12-13T02:48:34Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-12-13T02:48:36Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "started_at": "2026-12-13T02:48:35Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:37Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 2,
+                "started_at": "2026-12-13T02:48:36Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:38Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+                "number": 3,
+                "started_at": "2026-12-13T02:48:37Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:41Z",
+                "conclusion": "success",
+                "name": "Run npm ci --prefix website",
+                "number": 4,
+                "started_at": "2026-12-13T02:48:38Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Run npm run check --prefix website",
+                "number": 5,
+                "started_at": "2026-12-13T02:48:41Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:44Z",
+                "conclusion": "success",
+                "name": "Run npm test --prefix website",
+                "number": 6,
+                "started_at": "2026-12-13T02:48:44Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:48Z",
+                "conclusion": "success",
+                "name": "Run npm run verify:matrix --prefix website",
+                "number": 7,
+                "started_at": "2026-12-13T02:48:44Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:48Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+                "number": 13,
+                "started_at": "2026-12-13T02:48:48Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:48Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "number": 14,
+                "started_at": "2026-12-13T02:48:48Z",
+                "status": "completed"
+              },
+              {
+                "completed_at": "2026-12-13T02:48:48Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 15,
+                "started_at": "2026-12-13T02:48:48Z",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "jobs_endpoint": "https://api.github.com/repos/streamentry/OpenHypothesis/actions/runs/49058255859/jobs?filter=latest&per_page=100",
+        "jobs_observed_at_utc": "2026-12-13T02:50:25.990709+00:00",
+        "role": "main_ci",
+        "run": {
+          "conclusion": "success",
+          "created_at": "2026-12-13T02:48:32Z",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "2a806da3deca147c477cf410e097473592150f74",
+          "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859",
+          "id": 49058255859,
+          "name": "Research checks",
+          "run_attempt": 1,
+          "run_started_at": "2026-12-13T02:48:32Z",
+          "status": "completed",
+          "updated_at": "2026-12-13T02:49:02Z",
+          "workflow_id": 450912997
+        },
+        "run_endpoint": "https://api.github.com/repos/streamentry/OpenHypothesis/actions/runs/49058255859",
+        "run_observed_at_utc": "2026-12-13T02:50:25.943869+00:00"
+      }
+    ]
+  }
+}

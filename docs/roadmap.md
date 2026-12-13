@@ -45,6 +45,9 @@ OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editoriall
 - [x] Publish and verify [v0.2.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.2.0) at `6f89305` after [exact main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/48981199404) and [publisher success](https://github.com/streamentry/OpenHypothesis/actions/runs/48981239502); retain the [release proof](verification/2026-12-12-v0.2.0-release.json), all five original freeze commits in release ancestry, and the unchanged v0.1.0 tag and notes.
 - [x] Verify the actual [public Pages site](https://streamentry.github.io/OpenHypothesis/): [deployment run 48979324721](https://github.com/streamentry/OpenHypothesis/actions/runs/48979324721) succeeded for `2927aa1`; all 13 live pages, discovery files and three original figures passed direct HTTPS checks. Preserve the [point-in-time verification record](verification/2026-12-12-live-pages.json), including draft/noindex and feedback-link checks.
 
+- [x] Observe and archive [GSE314817 fresh-input run 49058255906](verification/2026-12-13-gse314817-fresh-inputs/artifact-provenance.json): both preserved records reproduce from an initially absent checksum-pinned source; all 12 scientific records, 255 tracked files and Git index remain unchanged at `2a806da3deca147c477cf410e097473592150f74`.
+- [x] Verify the expanded [15-page live site](verification/2026-12-13-live-pages.json) at the same revision: 27 resources, all four canonical figure hashes, and five separate draft/noindex report pages.
+
 ## Milestone 3 — scale only after feedback
 
 - [ ] Obtain an external reproduction or concrete methodological correction and link the evidence.
