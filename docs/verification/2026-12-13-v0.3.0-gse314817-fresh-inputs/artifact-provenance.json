@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-13T02:59:33Z",
+  "repository": "streamentry/OpenHypothesis",
+  "workflow_run_id": 49059026959,
+  "workflow_run_attempt": 1,
+  "workflow_run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49059026959/attempts/1",
+  "workflow_path": ".github/workflows/reproduce-gse314817.yml",
+  "source_commit": "907978a14ea2057943c5645cc127711d1e490ba8",
+  "source_git_tree": "ba0977cc11dc9122fbc373e37c715cddb390b7a3",
+  "github_run_status": "completed",
+  "github_run_conclusion": "success",
+  "job_id": 150905958267,
+  "job_conclusion": "success",
+  "all_job_steps_succeeded": true,
+  "artifact_id": 16652403376,
+  "artifact_name": "gse314817-reproduction-49059026959-1",
+  "artifact_metadata_url": "https://api.github.com/repos/streamentry/OpenHypothesis/actions/artifacts/16652403376",
+  "archive_bytes": 3649,
+  "archive_sha256": "0c85b1b0fc47a05a97895d461b999533daba96ec282fb00a9f845fa70cf9b42f",
+  "archive_matches_github_size_and_digest": true,
+  "archive_entries": [
+    "verification.json",
+    "verification.md"
+  ],
+  "files": {
+    "verification.json": {
+      "bytes": 11039,
+      "sha256": "e22421eadefb70a6b1cf268d33a622a936cb4377124ed3ead79c14c8407feb9e"
+    },
+    "verification.md": {
+      "bytes": 1879,
+      "sha256": "465069dfae5a3ec881a163a2e8a006993333ca8d33d5db8c20cb37c8921b4020"
+    }
+  },
+  "files_preserved_byte_identical": true,
+  "outcome": "verified",
+  "checks": {
+    "exact_run_attempt_commit_tree_and_artifact_binding": true,
+    "exact_python_numpy_scipy": [
+      "3.12.16",
+      "2.3.5",
+      "1.17.0"
+    ],
+    "both_expected_read_only_commands_match": true,
+    "child_exit_codes": [
+      0,
+      0
+    ],
+    "fresh_source_cache_required_and_absent": true,
+    "source_bytes": 80287289,
+    "source_sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+    "source_identity_matches_both_tracked_manifests": true,
+    "all_12_scientific_before_after_hashes_match_source_git_blobs": true,
+    "tracked_file_count": 260,
+    "reconstructed_git_snapshot_sha256": "3fb36933c14b06b65fe42a2bfb5a2efe6b6229e60c3d5c3792410140534695f5",
+    "entire_snapshot_matches_before_and_after": true,
+    "snapshot_symlink_semantics": "Hash referenced file content for the existing CLAUDE.md -> AGENTS.md link, as the runner does.",
+    "tracked_changed_paths": [],
+    "index_changed_paths": [],
+    "index_matches_head_before": true,
+    "index_matches_head_after": true,
+    "commit_unchanged": true,
+    "all_three_frozen_commits_are_ancestors": true,
+    "frozen_documents_and_six_parent_outputs_match_public_history": true,
+    "evidence_limits_unchanged": true
+  },
+  "freeze_commits": {
+    "fractional_protocol": "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+    "integer_protocol": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "preserved_integer_stop": "80e67b37c98980dc21baa283159faf229eb22cd3"
+  },
+  "scientific_records_modified": false,
+  "source_pins_relaxed": false,
+  "scope": "Fresh-input computational reproduction by project automation of the preserved integer-input stop (0 fits) and fractional amendment (14 fits) on the same 51 animals. The original strict cohort-screen failure, descriptive status and absence of confidence intervals/p-values remain unchanged. This is not outside researcher reproduction, independent biological replication or causal evidence.",
+  "archive_review": "Downloaded verification.json/md are unchanged. This archive review read Git-backed records and the compact artifact only; it did not parse the source matrix, rerun models or retain a temporary signed download URL."
+}

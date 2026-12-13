@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-13",
+  "repository": "streamentry/OpenHypothesis",
+  "release": {
+    "id": 480039834,
+    "tag": "v0.3.0",
+    "url": "https://github.com/streamentry/OpenHypothesis/releases/tag/v0.3.0",
+    "draft": false,
+    "prerelease": true,
+    "published_at_utc": "2026-12-13T02:58:34Z",
+    "published_at_asia_ho_chi_minh": "2026-12-13T09:58:34+07:00",
+    "commit": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "git_tree": "ba0977cc11dc9122fbc373e37c715cddb390b7a3",
+    "github_immutable_setting": false
+  },
+  "candidate": {
+    "pr": 20,
+    "url": "https://github.com/streamentry/OpenHypothesis/pull/20",
+    "commit": "11df86712c7e5e185180fc20e6b7d29f36cef6cf",
+    "tree": "ba0977cc11dc9122fbc373e37c715cddb390b7a3",
+    "merge_method": "merge",
+    "merge_parents": [
+      "2a806da3deca147c477cf410e097473592150f74",
+      "11df86712c7e5e185180fc20e6b7d29f36cef6cf"
+    ]
+  },
+  "ci": {
+    "id": 49059026977,
+    "name": "Research checks",
+    "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49059026977",
+    "event": "push",
+    "head_sha": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "head_branch": "main",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T02:57:41Z",
+    "run_started_at": "2026-12-13T02:57:41Z",
+    "updated_at": "2026-12-13T02:58:13Z",
+    "workflow_id": 450912997,
+    "path": ".github/workflows/ci.yml",
+    "jobs": [
+      {
+        "id": 150905958366,
+        "name": "numerical-analysis",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905958818,
+        "name": "website",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905958868,
+        "name": "research (20)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905959773,
+        "name": "research (24)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "publisher": {
+    "id": 49059071625,
+    "name": "Research prerelease",
+    "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49059071625",
+    "event": "workflow_run",
+    "head_sha": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "head_branch": "main",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T02:58:15Z",
+    "run_started_at": "2026-12-13T02:58:15Z",
+    "updated_at": "2026-12-13T02:58:38Z",
+    "workflow_id": 451021894,
+    "path": ".github/workflows/release.yml",
+    "jobs": [
+      {
+        "id": 150906104404,
+        "name": "prepare",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150906143817,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "reproduction": {
+    "id": 49059026959,
+    "name": "GSE314817 reproduction",
+    "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49059026959",
+    "event": "push",
+    "head_sha": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "head_branch": "main",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T02:57:41Z",
+    "run_started_at": "2026-12-13T02:57:41Z",
+    "updated_at": "2026-12-13T02:58:11Z",
+    "workflow_id": 451799856,
+    "path": ".github/workflows/reproduce-gse314817.yml",
+    "jobs": [
+      {
+        "id": 150905958267,
+        "name": "reproduce",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "attempt": 1,
+    "source_commit": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "source_tree": "ba0977cc11dc9122fbc373e37c715cddb390b7a3",
+    "verification_record": "2026-12-13-v0.3.0-gse314817-fresh-inputs/verification.json",
+    "artifact_provenance": "2026-12-13-v0.3.0-gse314817-fresh-inputs/artifact-provenance.json",
+    "verification_sha256": "e22421eadefb70a6b1cf268d33a622a936cb4377124ed3ead79c14c8407feb9e",
+    "artifact_provenance_sha256": "fd82925cab2b72321b51d79746689bf7b4fc6ed6e8e3bd0e163a1308b33e2442",
+    "source_cache_empty_at_start": true,
+    "source": {
+      "bytes": 80287289,
+      "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338"
+    },
+    "verifiers_passed": 2,
+    "scientific_records_unchanged": 12,
+    "tracked_files_unchanged": 260,
+    "tracked_snapshot_sha256": "3fb36933c14b06b65fe42a2bfb5a2efe6b6229e60c3d5c3792410140534695f5",
+    "index_matches_head_before": true,
+    "index_matches_head_after": true,
+    "preserved_outcomes": [
+      {
+        "classification": "descriptive_check_infeasible",
+        "completed_model_fits": 0,
+        "confirmatory_evidence": false,
+        "expected_model_records": 14,
+        "id": "v1-integer-input-stop",
+        "inferential_intervals_or_p_values": false,
+        "measurement": "symbol_aggregated_supplied_raw_counts",
+        "path": "research/analyses/OH-0002/gse314817-descriptive/results.json",
+        "samples": 51,
+        "strict_cohort_screen_passed": false
+      },
+      {
+        "classification": "uniformly_positive_descriptive_direction",
+        "completed_model_fits": 14,
+        "confirmatory_evidence": false,
+        "expected_model_records": 14,
+        "id": "v1.1-fractional-count-amendment",
+        "inferential_intervals_or_p_values": false,
+        "measurement": "symbol_aggregated_supplied_count_estimates",
+        "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/results.json",
+        "samples": 51,
+        "strict_cohort_screen_passed": false
+      }
+    ],
+    "scope": "Two preserved same-cohort computational records at the exact release commit; project automation, not outside reproduction."
+  },
+  "live_site": {
+    "url": "https://streamentry.github.io/OpenHypothesis/",
+    "full_observation_record": "2026-12-13-live-pages.json",
+    "full_observation_source_commit": "2a806da3deca147c477cf410e097473592150f74",
+    "release_commit_pages_run": {
+      "id": 49059026950,
+      "name": "GitHub Pages",
+      "html_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49059026950",
+      "event": "push",
+      "head_sha": "907978a14ea2057943c5645cc127711d1e490ba8",
+      "head_branch": "main",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-13T02:57:41Z",
+      "run_started_at": "2026-12-13T02:57:41Z",
+      "updated_at": "2026-12-13T02:58:46Z",
+      "workflow_id": 451021889,
+      "path": ".github/workflows/pages.yml",
+      "jobs": [
+        {
+          "id": 150905959200,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150906150905,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "post_release_http_check": [
+      {
+        "url": "https://streamentry.github.io/OpenHypothesis/",
+        "status": 200,
+        "bytes": 19249,
+        "canonical": "https://streamentry.github.io/OpenHypothesis/",
+        "robots": "index, follow",
+        "sha256": "12eb11ddd97489e6cefeb6c70fa44bdc0a3185ea5b0ec488c0abc2b43839b39b",
+        "observed_at_utc": "2026-12-13T03:00:04.074159+00:00"
+      },
+      {
+        "url": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-fractional-descriptive/",
+        "status": 200,
+        "bytes": 34157,
+        "canonical": "https://streamentry.github.io/OpenHypothesis/analyses/oh-0002/gse314817-fractional-descriptive/",
+        "robots": "noindex, follow",
+        "sha256": "e4b1be47a9ee0003f9af1aa212ef75def93133f5be28d0d5f66aa19316afd5d1",
+        "observed_at_utc": "2026-12-13T03:00:04.033367+00:00"
+      }
+    ],
+    "scope": "Earlier full live check: 15 pages, 27 resources, four canonical figures, five draft/noindex reports. Release-revision deployment passed; two pages rechecked directly after publication. No browser visual review."
+  },
+  "previous_releases": [
+    {
+      "tag": "v0.1.0",
+      "commit": "eb0f91bf9b45605fee83a203913a65fc9c9589b5",
+      "tag_unchanged": true
+    },
+    {
+      "tag": "v0.2.0",
+      "commit": "6f89305418bbad8c2cd9677d22d2237cf71bdf08",
+      "tag_unchanged": true
+    }
+  ],
+  "publication_integrity": {
+    "notes_sha256": "16d9e0cdc3f09eaf4be8608698c368835e030bd20be139dd2f183e1200947a49",
+    "manifest_sha256": "386aa6f4ada9323a3901006cf05de987ecea86669271b3bd25f57b3fc58dda88",
+    "published_body_sha256": "5ee3b879360347768729b6ba8d63791f5b5ce4daaac6e2bd4c65c7f99bc4c778",
+    "published_body_matches_notes_and_exact_provenance": true,
+    "source_commit_and_successful_ci_appended": true,
+    "tag_matches_successful_main_ci": true,
+    "fetched_tag_matches_api": true,
+    "preservation_scope": "Observed prior tag targets are unchanged and the publisher refuses retagging; GitHub immutable-release protection is not enabled."
+  },
+  "history_retention": {
+    "original_freezes": [
+      "d2a07ec2faa20723569a8ae203528f542f7f07ee",
+      "88a4963790d38248f6a6a28fcc98f2a1833873ce",
+      "f84049c17ef6e4d6b3365cc8f8346544575e7924",
+      "b9ccd7e403fb959ef98b46ecda00e93aa4750de0",
+      "3fea35cf7cb3ea3f6ef819b8af4ce4264e6bdbb4",
+      "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+      "05374881d05ae0d975b42ea3a2dc2743aaaee014"
+    ],
+    "all_are_ancestors_of_fetched_release_tag": true,
+    "reviewed_tree_preserved": true
+  },
+  "unchanged_since_earlier_reproduction": {
+    "source_commit": "2a806da3deca147c477cf410e097473592150f74",
+    "paths_checked": [
+      "tools",
+      ".github",
+      "website/lib",
+      "website/src",
+      "website/scripts",
+      "research/analyses",
+      "research/hypotheses",
+      "research/literature",
+      "requirements-analysis.txt",
+      "requirements-figures.txt",
+      "package.json",
+      "data/manifests"
+    ],
+    "changed_paths": []
+  },
+  "citation": {
+    "schema": "https://citation-file-format.github.io/1.2.0/schema.json",
+    "schema_sha256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+    "tagged_cff_version": "0.3.0",
+    "tagged_cff_sha256": "610b6d9990a7c56c4a64a1cf7f41ce970ed9be72b82d451cc9321cdd8b0639c9",
+    "tagged_cff_schema_validated": true,
+    "tagged_cff_omits_unobserved_publication_fields": true,
+    "post_publication_main_version": "0.3.0",
+    "post_publication_main_date_released": "2026-12-13",
+    "post_publication_main_commit": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "post_publication_main_url": "https://github.com/streamentry/OpenHypothesis/releases/tag/v0.3.0",
+    "post_publication_main_cff_sha256": "db42a02aa0c8f92cee0184536c9a53abc5b704eff88e44fe942071556918b75b",
+    "post_publication_main_cff_schema_validated": true,
+    "publication_fields_added_after_observation": true,
+    "tag_was_not_moved_to_add_publication_fields": true
+  },
+  "post_publication_manifest": {
+    "version": "v0.3.0",
+    "ready": false,
+    "purpose": "Disarm the completed publication request; a future release requires its own version and explicit readiness."
+  },
+  "limitations": [
+    "Scientific records remain editorial drafts; no recorded human scientific approval.",
+    "The positive GSE314817 coefficients are descriptive. Age and collection cohort remain confounded; no inferential or confirmatory claim.",
+    "The earlier opposite GSE291420 direction and unresolved producer/export semantics remain visible.",
+    "The original integer-input stop remains a distinct recorded outcome, with zero fitted models.",
+    "Reproduction is by project automation, not an outside researcher; no biological validation, external adoption, citation or experimental testing has been demonstrated.",
+    "The full live-site observation belongs to the stated earlier source revision. Production code and scientific records were unchanged before the release; the release deployment and subsequent two-page checks are separately recorded."
+  ],
+  "release_metadata_verified_clock": {
+    "current_time": "2026-12-13 02:59:16 UTC"
+  },
+  "record_completed_at_utc": "2026-12-13T03:00:04.085194+00:00"
+}

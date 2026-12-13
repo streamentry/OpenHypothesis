@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "ready": true,
+  "ready": false,
   "version": "v0.3.0",
   "releaseNotes": "release-notes-v0.3.0.md",
   "prerelease": true

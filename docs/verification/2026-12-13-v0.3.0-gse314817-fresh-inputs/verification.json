@@ -1,0 +1,327 @@
+{
+  "analyses": [
+    {
+      "classification": "descriptive_check_infeasible",
+      "completed_model_fits": 0,
+      "confirmatory_evidence": false,
+      "expected_model_records": 14,
+      "id": "v1-integer-input-stop",
+      "inferential_intervals_or_p_values": false,
+      "measurement": "symbol_aggregated_supplied_raw_counts",
+      "path": "research/analyses/OH-0002/gse314817-descriptive/results.json",
+      "samples": 51,
+      "strict_cohort_screen_passed": false
+    },
+    {
+      "classification": "uniformly_positive_descriptive_direction",
+      "completed_model_fits": 14,
+      "confirmatory_evidence": false,
+      "expected_model_records": 14,
+      "id": "v1.1-fractional-count-amendment",
+      "inferential_intervals_or_p_values": false,
+      "measurement": "symbol_aggregated_supplied_count_estimates",
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/results.json",
+      "samples": 51,
+      "strict_cohort_screen_passed": false
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/gse314817_descriptive.py",
+        "--freeze-commit",
+        "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+        "--matrix",
+        "data/raw/GSE314817/GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+        "--verify",
+        "--download"
+      ],
+      "elapsed_seconds": 1.691,
+      "exit_code": 0,
+      "output_tail": "GSE314817 descriptive check verified read-only: descriptive_check_infeasible\n",
+      "output_truncated": false,
+      "phase": "verify-preserved-integer-stop",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "tools/gse314817_fractional_descriptive.py",
+        "--freeze-commit",
+        "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+        "--matrix",
+        "data/raw/GSE314817/GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+        "--verify"
+      ],
+      "elapsed_seconds": 8.94,
+      "exit_code": 0,
+      "output_tail": "GSE314817 fractional descriptive check verified: uniformly_positive_descriptive_direction\n",
+      "output_truncated": false,
+      "phase": "verify-fractional-amendment",
+      "status": "passed"
+    }
+  ],
+  "commit": "907978a14ea2057943c5645cc127711d1e490ba8",
+  "completed_at_utc": "2026-12-13T02:58:07.561440Z",
+  "confirmatory_evidence": false,
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "scipy": "1.17.0"
+  },
+  "expected_source": {
+    "bytes": 80287289,
+    "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "path": "data/raw/GSE314817/GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+  },
+  "freeze_commits": {
+    "fractional_protocol": "05374881d05ae0d975b42ea3a2dc2743aaaee014",
+    "integer_protocol": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "preserved_integer_stop": "80e67b37c98980dc21baa283159faf229eb22cd3"
+  },
+  "git_tree": "ba0977cc11dc9122fbc373e37c715cddb390b7a3",
+  "human_editorial_review": false,
+  "independent_biological_replication": false,
+  "index_matches_head_after": true,
+  "index_matches_head_before": true,
+  "require_empty_cache": true,
+  "schema_version": 1,
+  "scientific_records": [
+    {
+      "after": {
+        "bytes": 11217,
+        "exists": true,
+        "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 11217,
+        "exists": true,
+        "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-descriptive/results.json",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 322,
+        "exists": true,
+        "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 322,
+        "exists": true,
+        "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-descriptive/sample-derived.csv",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 132,
+        "exists": true,
+        "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 132,
+        "exists": true,
+        "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-descriptive/cohort-summaries.csv",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 3093,
+        "exists": true,
+        "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 3093,
+        "exists": true,
+        "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-descriptive/model-results.csv",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 2841,
+        "exists": true,
+        "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 2841,
+        "exists": true,
+        "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-descriptive/execution.json",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 651,
+        "exists": true,
+        "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 651,
+        "exists": true,
+        "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-descriptive/counts-source.json",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 771011,
+        "exists": true,
+        "sha256": "86e2ef8b79af4a1081e52df9181ba6f34179569d649ad546700e8d0012530369",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 771011,
+        "exists": true,
+        "sha256": "86e2ef8b79af4a1081e52df9181ba6f34179569d649ad546700e8d0012530369",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/results.json",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 72552,
+        "exists": true,
+        "sha256": "9560cd5eff1d15edc453c5881ad5501ad77544449d7682843bf7b2dc1d5ee2fc",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 72552,
+        "exists": true,
+        "sha256": "9560cd5eff1d15edc453c5881ad5501ad77544449d7682843bf7b2dc1d5ee2fc",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/sample-derived.csv",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 497,
+        "exists": true,
+        "sha256": "3ae4e2606caea5e957e70b8e40e3613a19e2fd9c09a713fde3c49d326fc1140e",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 497,
+        "exists": true,
+        "sha256": "3ae4e2606caea5e957e70b8e40e3613a19e2fd9c09a713fde3c49d326fc1140e",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/cohort-summaries.csv",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 10275,
+        "exists": true,
+        "sha256": "e0975e8e114065eeff63680958db326066c2efb6f2d7499695d71d5753e68c27",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 10275,
+        "exists": true,
+        "sha256": "e0975e8e114065eeff63680958db326066c2efb6f2d7499695d71d5753e68c27",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/model-results.csv",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 5355,
+        "exists": true,
+        "sha256": "8ff3e2416f2eac3cc1ac24e57cff9728fa95166ac60ebbdf4c92cde1221261a8",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 5355,
+        "exists": true,
+        "sha256": "8ff3e2416f2eac3cc1ac24e57cff9728fa95166ac60ebbdf4c92cde1221261a8",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/execution.json",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "bytes": 651,
+        "exists": true,
+        "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5",
+        "tracked": true
+      },
+      "before": {
+        "bytes": 651,
+        "exists": true,
+        "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5",
+        "tracked": true
+      },
+      "path": "research/analyses/OH-0002/gse314817-fractional-descriptive/counts-source.json",
+      "unchanged": true
+    }
+  ],
+  "scientific_records_unchanged": true,
+  "source": {
+    "cached_at_start": false,
+    "expected": {
+      "bytes": 80287289,
+      "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+      "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+    },
+    "observed": {
+      "bytes": 80287289,
+      "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338"
+    },
+    "path": "data/raw/GSE314817/GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "verified": true
+  },
+  "source_cache_empty_at_start": true,
+  "started_at_utc": "2026-12-13T02:57:56.823351Z",
+  "status": "verified",
+  "strict_cohort_screen_passed": false,
+  "tracked_files": {
+    "after_snapshot_sha256": "3fb36933c14b06b65fe42a2bfb5a2efe6b6229e60c3d5c3792410140534695f5",
+    "before_snapshot_sha256": "3fb36933c14b06b65fe42a2bfb5a2efe6b6229e60c3d5c3792410140534695f5",
+    "changed_paths": [],
+    "commit_after": "907978a14ea2057943c5645cc127711d1e490ba8",
+    "count_after": 260,
+    "count_before": 260,
+    "index_changed_paths": [],
+    "unchanged": true
+  },
+  "verification_scope": "two_preserved_same_cohort_computational_records",
+  "workflow": {
+    "attempt": "1",
+    "event": "push",
+    "ref": "refs/heads/main",
+    "repository": "streamentry/OpenHypothesis",
+    "run_id": "49059026959",
+    "run_url": "https://github.com/streamentry/OpenHypothesis/actions/runs/49059026959",
+    "sha": "907978a14ea2057943c5645cc127711d1e490ba8"
+  }
+}
