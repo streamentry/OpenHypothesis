@@ -65,6 +65,20 @@ python3 tools/verify_gse291420_measurement_audit.py \
 
 Only aggregate results and per-sample error counts are published, with the 143 MB workbook remaining in the ignored source cache. Direct identity passes at the fixed tolerance; the proposed logarithmic mapping fails. This establishes representation equivalence with an unresolved caption conflict, not the original processing pipeline or a new biological replication. The ordinary four-analysis reproduction wrapper does not include this larger source audit.
 
+## GSE314817 descriptive age/collection-cohort check
+
+This [separate plan](../research/analyses/OH-0002/gse314817-descriptive/plan.md) was publicly frozen at [`9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2`](https://github.com/streamentry/OpenHypothesis/commit/9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2) before expression-row access. Use a full clone containing that commit, Python 3.12.16, and the pinned numerical dependencies.
+
+```sh
+npm run reproduce:descriptive
+```
+
+This explicitly permits acquisition of the approximately 80 MB count file if absent. The downloaded compressed bytes must match the recorded size and SHA-256 before parsing; existing mismatched caches are rejected. The command then replays the fixed check while preserving every committed result and execution record. With the source already cached, `npm run verify:descriptive` runs offline. The engine refuses to overwrite an existing original execution.
+
+The code aggregates every source row once by exact gene symbol, verifies exact integer and library-total bounds, and re-estimates median-ratio normalization for the full cohort and six whole-age-cohort deletions. It computes only the two fixed OLS point-estimate models per retained set. Every fit or failure is retained. The interpretation remains descriptive: the stricter cohort screen failed, age and collection day are inseparable, and deletion ranges are not confidence intervals. No p-values, biological-mechanism identification or confirmatory replication are supplied by this command.
+
+This check has its own source and provenance records. The earlier four-analysis hosted workflow and its historical verification result do not include it.
+
 ## Reproduce the executed metadata audit
 
 The OH-0001 metadata feasibility audit remains a separate standard-library-only task. Python 3.10+ is sufficient for its script; CI uses Python 3.12. It does not read expression matrices, and the later OH-0002 analyses do not change its original stop decision.

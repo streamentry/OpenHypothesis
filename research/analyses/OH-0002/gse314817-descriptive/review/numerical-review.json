@@ -1,0 +1,420 @@
+{
+  "access_depth": {
+    "complete_source_validation": false,
+    "gzip_buffer_read_ahead": "Possible; not parsed or inspected",
+    "later_rows_parsed_or_inspected": false,
+    "maximum_parsed_source_line": 7,
+    "normalization_attempted": false,
+    "point_fits_attempted": 0
+  },
+  "aggregation": {
+    "validated_source_rows": 5,
+    "validation_complete": false
+  },
+  "analysis_id": "OH-0002-GSE314817-descriptive-v1.0",
+  "checker": {
+    "bytes": 36206,
+    "filename": "research/analyses/OH-0002/gse314817-descriptive/review/independent_check.py",
+    "sha256": "e1940df529e58912e94bc71cb7ffadd474c901eec07a703aa9901b40e6a75857"
+  },
+  "classification": "descriptive_check_infeasible",
+  "comparison": {
+    "classification": {
+      "compared_leaves": 1,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "cohort_summaries": {
+      "compared_leaves": 0,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "completed_model_fits": {
+      "compared_leaves": 1,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "evidence_limits": {
+      "compared_leaves": 5,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "exact_aggregation": {
+      "compared_leaves": 2,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "execution_summary": {
+      "compared_leaves": 2,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "identity": {
+      "compared_leaves": 5,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "model_csv": {
+      "compared_leaves": 126,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "model_records": {
+      "compared_leaves": 126,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "model_specific_summaries": {
+      "compared_leaves": 18,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "normalization_sets": {
+      "compared_leaves": 0,
+      "maximum_absolute_numeric_difference": 0.0
+    },
+    "sample_derived": {
+      "compared_leaves": 0,
+      "maximum_absolute_numeric_difference": 0.0
+    }
+  },
+  "completed_model_fits": 0,
+  "confirmatory_evidence": false,
+  "frozen_documents": {
+    "data/manifests/2026-12-13-independent-cohort-screen.json": {
+      "bytes": 176117,
+      "sha256": "0375b05baa38c04e06bfd650f83a569c5696e64475b78e40451b49c98d7166ac"
+    },
+    "research/analyses/OH-0002/gse314817-descriptive/plan.md": {
+      "bytes": 13496,
+      "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+    },
+    "research/analyses/OH-0002/gse314817-descriptive/protocol.json": {
+      "bytes": 3813,
+      "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+    },
+    "research/analyses/OH-0002/gse314817-descriptive/samples.csv": {
+      "bytes": 3665,
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    },
+    "research/notes/2026-12-13-independent-cohort-screen.md": {
+      "bytes": 12933,
+      "sha256": "ad7adff3892ce0045345f7cf10cf4a52333b5ed6de87b5a9f1d994b4421d87bc"
+    }
+  },
+  "inferential_intervals_or_p_values": false,
+  "input_stop_evidence": {
+    "header": {
+      "bytes": 19465,
+      "sha256": "98067c614b8480ee3c2fef15321ded88fff647ab929b2f365bccaceccecd5595"
+    },
+    "matrix_column": "1405838",
+    "matrix_field_index_zero_based": 2093,
+    "raw_numeric_token": "6530.978",
+    "raw_token_utf8_sha256": "915dbbe96d23d84806928eef9234d70b601000ce018b9347ad606340e5d4e743",
+    "rejection_reason": "fractional_noninteger",
+    "source_gene_is_one_of_three_targets": false,
+    "source_gene_name": "Tcea1",
+    "source_line": 7,
+    "validated_source_rows": 5
+  },
+  "methods": [
+    "Complete compressed-source hash before parsing",
+    "Independent exact-integer parsing, bounded at the first invalid selected token",
+    "Exact failure classification and all 14 unavailable records checked",
+    "No normalization, target-row search, point fit, or later source-line parsing"
+  ],
+  "model_records": [
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "full_cohort",
+      "fit_id": "full.age_only",
+      "model": "age_only",
+      "omitted_age_months": null,
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "full_cohort",
+      "fit_id": "full.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": null,
+      "sample_count": 51,
+      "set_id": "full",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_6.age_only",
+      "model": "age_only",
+      "omitted_age_months": 6,
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_6.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 6,
+      "sample_count": 43,
+      "set_id": "omit_age_6",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_12.age_only",
+      "model": "age_only",
+      "omitted_age_months": 12,
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_12.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 12,
+      "sample_count": 43,
+      "set_id": "omit_age_12",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_18.age_only",
+      "model": "age_only",
+      "omitted_age_months": 18,
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_18.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 18,
+      "sample_count": 43,
+      "set_id": "omit_age_18",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_21.age_only",
+      "model": "age_only",
+      "omitted_age_months": 21,
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_21.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 21,
+      "sample_count": 44,
+      "set_id": "omit_age_21",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_24.age_only",
+      "model": "age_only",
+      "omitted_age_months": 24,
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_24.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 24,
+      "sample_count": 41,
+      "set_id": "omit_age_24",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_27.age_only",
+      "model": "age_only",
+      "omitted_age_months": 27,
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "unavailable"
+    },
+    {
+      "age_coefficient_per_12_months": null,
+      "coefficients": [],
+      "failure_code": "invalid_count",
+      "family": "leave_whole_age_cohort_out",
+      "fit_id": "omit_age_27.age_plus_both_markers",
+      "model": "age_plus_both_markers",
+      "omitted_age_months": 27,
+      "sample_count": 41,
+      "set_id": "omit_age_27",
+      "status": "unavailable"
+    }
+  ],
+  "model_specific_summaries": {
+    "age_only": {
+      "complete_family_direction": "unavailable",
+      "completed_deletion_fits": 0,
+      "deletion_age_coefficient_maximum": null,
+      "deletion_age_coefficient_minimum": null,
+      "full_cohort_age_coefficient_per_12_months": null,
+      "full_cohort_direction": "unavailable",
+      "full_cohort_status": "unavailable",
+      "required_deletion_fits": 6,
+      "sensitivity_family_status": "incomplete"
+    },
+    "age_plus_both_markers": {
+      "complete_family_direction": "unavailable",
+      "completed_deletion_fits": 0,
+      "deletion_age_coefficient_maximum": null,
+      "deletion_age_coefficient_minimum": null,
+      "full_cohort_age_coefficient_per_12_months": null,
+      "full_cohort_direction": "unavailable",
+      "full_cohort_status": "unavailable",
+      "required_deletion_fits": 6,
+      "sensitivity_family_status": "incomplete"
+    }
+  },
+  "multiplicities_sha256": null,
+  "normalization_sets": [],
+  "numeric_deviations": {
+    "age_coefficients": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "coefficients": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "cohort_means": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "condition_number": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "leverage": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "model_summary_slopes": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "residual_rmse": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "size_factors": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "transformed_targets": {
+      "compared_values": 0,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "primary_dependencies": {
+    "tools/bulk_analysis.py": {
+      "bytes": 42960,
+      "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+    },
+    "tools/bulk_format.py": {
+      "bytes": 6141,
+      "sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b"
+    },
+    "tools/bulk_metadata.py": {
+      "bytes": 9642,
+      "sha256": "e0a242da703a19bd2aabbe29d8f515c83d56eb777ff5e56f0598d4ed83aae4fa"
+    },
+    "tools/tms_metadata.py": {
+      "bytes": 11361,
+      "sha256": "9e137c8b1a3b5102301bbbcd147278cca9d4f1de4ed7c8b11c8e3132a3b0cc95"
+    }
+  },
+  "primary_engine": {
+    "bytes": 44247,
+    "filename": "tools/gse314817_descriptive.py",
+    "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+  },
+  "primary_output_hashes": {
+    "cohort-summaries.csv": {
+      "bytes": 132,
+      "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43"
+    },
+    "counts-source.json": {
+      "bytes": 651,
+      "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+    },
+    "execution.json": {
+      "bytes": 2841,
+      "sha256": "25f70fb55d6dd6cca6230ebf96c3d681317813846e309c0d35356948d6bc26b4"
+    },
+    "model-results.csv": {
+      "bytes": 3093,
+      "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4"
+    },
+    "results.json": {
+      "bytes": 11217,
+      "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8"
+    },
+    "sample-derived.csv": {
+      "bytes": 322,
+      "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4"
+    }
+  },
+  "public_freeze_commit": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+  "review_type": "separate_AI_computational_implementation_not_human_review_or_biological_replication",
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 80287289,
+    "filename": "GSE314817_mouse_raw_counts_wo_muscle.txt.gz",
+    "sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314817/suppl/GSE314817_mouse_raw_counts_wo_muscle.txt.gz"
+  },
+  "status": "pass",
+  "strict_cohort_screen_passed": false,
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-09
+  }
+}

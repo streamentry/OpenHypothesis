@@ -2,7 +2,11 @@
 
 > An independent research project using AI as a core collaborator to generate, stress-test, and openly publish high-quality mechanistic hypotheses in biology and aging.
 
-## Current work — 12 December 2026
+## Current work — 13 December 2026
+
+The new [GSE314817 report](research/analyses/OH-0002/gse314817-descriptive/report.md) preserves an executed **v1 input-gate failure**: the finite positive value `6530.978` in a non-target row violates the frozen exact-integer assumption. Five complete rows passed before that stop; **zero age models were fitted**. The 51 mapped animals and all 14 unavailable model slots remain recorded. A separate parser reproduced the exact stop. This does not establish that the dataset is corrupt or generally unusable. The stricter age/collection-day screen also remains failed.
+
+New [GSE291420 source records](research/notes/2026-12-13-gse291420-raw-source-feasibility.md) map all 45 existing animals to public sequencing runs and quantify the resources for a future reconstruction. They do not resolve the producer/export recipe. A [conditional logarithmic-range clarification](research/notes/2026-12-13-gse291420-log-range-clarification.md) rules out one ordinary unscaled log representation using the already archived audit, while retaining the unresolved measurement label. The [producer question](research/notes/2026-12-13-gse291420-provenance-request.md) is prepared and remains unsent.
 
 The project has executed public-data analyses, preserved failure decisions, reproducible numerical outputs and a versioned-release workflow. The research records remain **editorial drafts**. The [original OH-0002 report](research/analyses/OH-0002/report.md) preserves three distinct analyses. Two separately frozen follow-ups now test a fixed relative-expression contrast and the full deposited matrix's relationship to the author's supplement. None establishes the proposed positive conditional association as a confirmed biological finding.
 
@@ -14,6 +18,7 @@ The project has executed public-data analyses, preserved failure decisions, repr
 | [Separate GSE291420 repeat, 45 samples](research/analyses/OH-0002/replication/results.json) | **Contradiction of the narrow positive prediction on supplied values** | Only the marker-adjusted primary interval excludes zero, in the negative direction. The unadjusted interval crosses zero. Exact normalization provenance remains unresolved. |
 | [Fixed relative-expression diagnostic, same 45 samples](research/analyses/OH-0002/normalization-robustness/report.md) | **Negative relative association; exploratory after prior outcomes** | Primary age coefficient −0.385238, HC3 95% interval [−0.705998, −0.064478]. All 48 sensitivity slopes are negative, but the Csf1r-only and age-3–20 intervals include zero. This is a different estimand, not another cohort. |
 | [Complete GEO / Table S1 representation audit](research/analyses/OH-0002/measurement-audit/report.md) | **Direct equivalence with unresolved caption conflict** | All 2,331,450 cells pass direct identity at the fixed tolerance; 879,141 fail the proposed `log2(1 + GEO)` mapping. This connects the files but does not verify upstream processing or raw counts. |
+| [GSE314817 v1 count-validation check, 51 mapped animals](research/analyses/OH-0002/gse314817-descriptive/report.md) | **Infeasible under the frozen integer-input rule** | A positive fractional value fails the source-cell gate before complete aggregation, target extraction or any model. This is a format-assumption failure, with no age-association result. |
 
 OH-0002 asks whether an age association in bulk liver Cd38 RNA persists after adjustment for Adgre1 and Csf1r. These transcripts are imperfect markers, not cell counts; the models do not identify macrophage abundance, cell-intrinsic induction or causality. The independent cohort supplies a **measurement-provisional directional repeat**, not independent raw-count confirmation. See the [report](research/analyses/OH-0002/report.md), [original plan](research/analyses/OH-0002/plan.md), [exploratory follow-up plan](research/analyses/OH-0002/qc-followup/plan.md) and [separate repeat plan](research/analyses/OH-0002/replication/plan.md) for the different evidence roles and stopping rules.
 
@@ -59,7 +64,7 @@ The [release workflow](.github/workflows/release.yml) can publish an experimenta
 
 ### Research website
 
-The static Astro site reads the canonical research and methodology Markdown directly. It includes hypothesis, literature and full analysis-report pages, the original analysis figures, explicit evidence roles and statuses, primary-source links, feeds, structured metadata, and machine-readable hypothesis and analysis indexes. The original report and the two later diagnostic/audit reports are separate draft pages.
+The static Astro site reads the canonical research and methodology Markdown directly. It includes hypothesis, literature and full analysis-report pages, the original analysis figures, explicit evidence roles and statuses, primary-source links, feeds, structured metadata, and machine-readable hypothesis and analysis indexes. The original report, two later diagnostic/audit reports, and GSE314817 input-stop report are separate draft pages. The new input-stop page explicitly shows zero fitted models and unavailable estimates.
 
 ```sh
 npm ci --prefix website

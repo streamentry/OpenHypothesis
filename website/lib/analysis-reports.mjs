@@ -80,6 +80,34 @@ export const analysisReports = Object.freeze([{
     { label: 'Execution and source hashes', path: 'research/analyses/OH-0002/measurement-audit/execution.json' },
     { label: 'Source provenance note', path: 'research/notes/2026-12-12-gse291420-measurement-provenance.md' },
   ],
+}, {
+  slug: 'oh-0002/gse314817-descriptive',
+  id: 'OH-0002-gse314817-descriptive',
+  hypothesis: 'OH-0002',
+  title: 'GSE314817: an executed count-validation stop',
+  description: 'The supplied matrix fails the frozen integer-count gate before any age model is fitted. The 51-animal metadata and collection-day limits are retained.',
+  evidenceRole: 'independent_age_collection_cohort_description',
+  roleLabel: 'Descriptive cohort check',
+  scopeNote: 'This independently collected cohort fails the stricter age/collection-day screen. Point estimates and whole-cohort deletion ranges describe the deposited samples; they are not confidence intervals, causal aging effects or confirmatory replication.',
+  sourcePath: 'research/analyses/OH-0002/gse314817-descriptive/report.md',
+  resultPath: 'research/analyses/OH-0002/gse314817-descriptive/results.json',
+  executionPath: 'research/analyses/OH-0002/gse314817-descriptive/execution.json',
+  hypothesisPath,
+  tags: ['aging', 'CD38', 'bulk-RNA', 'descriptive', 'reproducibility'],
+  sources: [
+    'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE314817',
+    'https://doi.org/10.1126/sciadv.ady8401',
+    'https://doi.org/10.5281/zenodo.18190271',
+  ],
+  artifacts: [
+    { label: 'Frozen descriptive plan', path: 'research/analyses/OH-0002/gse314817-descriptive/plan.md' },
+    { label: 'Machine-readable protocol', path: 'research/analyses/OH-0002/gse314817-descriptive/protocol.json' },
+    { label: 'Verified animal map', path: 'research/analyses/OH-0002/gse314817-descriptive/samples.csv' },
+    { label: 'All model records', path: 'research/analyses/OH-0002/gse314817-descriptive/results.json' },
+    { label: 'Execution and source hashes', path: 'research/analyses/OH-0002/gse314817-descriptive/execution.json' },
+    { label: 'Strict metadata screen', path: 'research/notes/2026-12-13-independent-cohort-screen.md' },
+    { label: 'Separate numerical review', path: 'research/notes/2026-12-13-gse314817-descriptive-numerical-review.md' },
+  ],
 }]);
 
 export const analysisReport = analysisReports[0];
@@ -139,6 +167,37 @@ export function readAnalysisMetadata(slug) {
 /** A compact view of saved outcomes, not a new analysis or a copied result set. */
 export function readAnalysisCases(slug = analysisReport.slug) {
   const report = getAnalysisReport(slug);
+  if (report.evidenceRole === 'independent_age_collection_cohort_description') {
+    const resultPath = report.resultPath;
+    if (!resultPath) throw new Error('Descriptive result path is required.');
+    const result = readJson(resultPath);
+    if (result.analysis_id !== 'OH-0002-GSE314817-descriptive-v1.0' ||
+        result.evidence_role !== report.evidenceRole || result.confirmatory_evidence !== false ||
+        result.strict_cohort_screen_passed !== false || result.age_collection_day_separable !== false ||
+        result.inferential_intervals_or_p_values !== false || result.upstream_feature_export_identity_verified !== false ||
+        result.measurement !== 'symbol_aggregated_supplied_raw_counts' || result.expected_model_records !== 14) {
+      throw new Error('The descriptive display requires its saved count, design and nonconfirmatory boundaries.');
+    }
+    return [{
+      id: 'age-collection-cohort-description', dataset: result.dataset, role: result.evidence_role,
+      label: result.completed_model_fits === 0 ? 'Input gate; no model estimates' : 'Two fixed descriptive models', source: resultPath,
+      sampleCount: result.sample_count, outcome: result.classification,
+      outcomeLabel: result.classification.replaceAll('_', ' '), reason: result.classification_reason,
+      confirmatoryEvidence: false, strictCohortScreenPassed: false, ageCollectionDaySeparable: false,
+      inferentialIntervalsOrPValues: false, measurement: result.measurement,
+      completedModelFits: result.completed_model_fits, expectedModelFits: result.expected_model_records,
+      inputFailureReason: result.failure_reason ?? null,
+      descriptiveModels: Object.entries(result.model_specific_summaries).map(([id, item]) => ({
+        id, label: id === 'age_only' ? 'Age / collection cohort' : 'With Adgre1 and Csf1r adjustment',
+        estimate: item.full_cohort_age_coefficient_per_12_months,
+        direction: item.full_cohort_direction,
+        deletionMinimum: item.deletion_age_coefficient_minimum,
+        deletionMaximum: item.deletion_age_coefficient_maximum,
+        deletionFits: item.completed_deletion_fits,
+        sensitivityStatus: item.sensitivity_family_status,
+      })),
+    }];
+  }
   if (report.evidenceRole === 'post_outcome_exploratory_diagnostic') {
     const resultPath = report.resultPath;
     if (!resultPath) throw new Error('Diagnostic result path is required.');

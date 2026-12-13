@@ -40,7 +40,19 @@ const number = new Intl.NumberFormat('en');
             <p class="eyebrow">{item.dataset} · {'cellCount' in item ? `${number.format(item.cellCount)} matrix cells` : `${item.sampleCount} animals`}</p>
             <h3>{item.label}</h3>
             <p class="badge badge-warning">{item.outcomeLabel}</p>
-            {'confirmatoryEvidence' in item && item.confirmatoryEvidence === false && <p class="small" data-case-limit="exploratory">Exploratory after prior outcome access. The parent analysis is preserved.</p>}
+            {'confirmatoryEvidence' in item && item.confirmatoryEvidence === false && item.role !== 'independent_age_collection_cohort_description' && <p class="small" data-case-limit="exploratory">Exploratory after prior outcome access. The parent analysis is preserved.</p>}
+            {'descriptiveModels' in item && <>
+              <p class="small" data-case-limit="descriptive">Descriptive only. Age and collection day cannot be separated. No confidence intervals or p-values are reported.</p>
+              <p class="small" data-model-completion={item.completedModelFits}>{item.completedModelFits}/{item.expectedModelFits} model fits completed.</p>
+              {item.inputFailureReason && <p class="small" data-input-failure>{item.inputFailureReason}</p>}
+              {item.descriptiveModels.map(model => <div class="small" data-descriptive-model={model.id} data-point-estimate={model.estimate ?? 'unavailable'} data-deletion-minimum={model.deletionMinimum ?? 'unavailable'} data-deletion-maximum={model.deletionMaximum ?? 'unavailable'}>
+                <strong>{model.label}</strong>
+                <p>Estimate: {model.estimate === null ? 'unavailable' : model.estimate.toFixed(6)} per 12 months.
+                  {' '}Whole-cohort deletion range: {model.deletionMinimum === null || model.deletionMaximum === null ? 'unavailable' : `[${model.deletionMinimum.toFixed(6)}, ${model.deletionMaximum.toFixed(6)}]`} ({model.deletionFits}/6 fits).
+                </p>
+              </div>)}
+              <p class="small">Deletion ranges show sensitivity across overlapping subsets; they are not uncertainty intervals.</p>
+            </>}
             {'measurementProvisional' in item && item.measurementProvisional && <p class="small" data-case-limit="measurement-provisional">Measurement provisional. Export normalization and independent raw-count replication remain unresolved.</p>}
             {item.role === 'original-primary' && <p class="small">The normalization gate failed. No original primary age coefficient was estimated.</p>}
             {'primaryAgeCoefficient' in item && <p class="small" data-primary-estimate={item.primaryAgeCoefficient.estimate} data-interval-lower={item.primaryAgeCoefficient.interval_lower} data-interval-upper={item.primaryAgeCoefficient.interval_upper}>
@@ -59,7 +71,7 @@ const number = new Intl.NumberFormat('en');
       </section>
       <section class="related-reports" aria-labelledby="related-reports">
         <h2 id="related-reports">Read the connected reports</h2>
-        <p class="small">Each report answers a different question. Later diagnostics do not replace the original assessment or add an independent cohort.</p>
+        <p class="small">Each report answers a different question. Earlier outcomes, measurement limits and cohort designs remain separate.</p>
         <ul>{relatedReports.map(item => <li><a href={withBase(`analyses/${item.slug}/`)}>{item.title}</a><span class="small">{item.roleLabel}</span></li>)}</ul>
       </section>
       <details class="report-contents">

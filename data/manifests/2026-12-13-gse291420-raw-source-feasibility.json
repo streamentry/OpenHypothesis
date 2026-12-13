@@ -1,0 +1,3371 @@
+{
+  "schema_version": 1,
+  "audit_id": "2026-12-13-gse291420-raw-source-feasibility",
+  "date": "2026-12-13",
+  "status": "draft_metadata_only_source_audit",
+  "related_hypothesis": "OH-0002",
+  "post_outcome": true,
+  "existing_same_cohort_outcomes_known": true,
+  "starting_project_commit": "8fe0a56",
+  "prior_release": "v0.2.0",
+  "decision": "Exact producer/export semantics remain unresolved. Complete raw-run metadata linkage and one directly reachable full-quality SRA object make a separately frozen one-sample technical check attainable; no read analysis is specified or executed by this record.",
+  "prior_audits": {
+    "measurement_report": "research/analyses/OH-0002/measurement-audit/report.md",
+    "source_manifest": "data/manifests/gse291420-measurement-provenance.json",
+    "prior_author_head": "2c8fb7af4122ace525f3b4749ebebc0292e3ecd0",
+    "prior_broad_code_and_matrix_work_repeated": false
+  },
+  "source_metadata": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=SRX27919360%2CSRX27919473%2CSRX27919479%2CSRX27919485%2CSRX27919493%2CSRX27919250%2CSRX27919255%2CSRX27919474%2CSRX27919486%2CSRX27919480%2CSRX27919487%2CSRX27919251%2CSRX27919256%2CSRX27919260%2CSRX27919361%2CSRX27919494%2CSRX27919481%2CSRX27919488%2CSRX27919495%2CSRX27919257%2CSRX27919261%2CSRX27919475%2CSRX27919362%2CSRX27919252%2CSRX27919476%2CSRX27919482%2CSRX27919489%2CSRX27919490%2CSRX27919363%2CSRX27919262%2CSRX27919496%2CSRX27919253%2CSRX27919258%2CSRX27919483%2CSRX27919248%2CSRX27919254%2CSRX27919364%2CSRX27919477%2CSRX27919491%2CSRX27919259%2CSRX27919249%2CSRX27919492%2CSRX27919478%2CSRX27919484%2CSRX27919365&retmode=xml",
+    "bytes": 419655,
+    "sha256": "8b39b76a5b13a9e04b9a7b6ed2cd00f0153a505ab532c8ff003e6bd4e9d6adc9",
+    "access_depth": "SRA experiment/sample/run metadata only; no read or expression file downloaded"
+  },
+  "raw_metadata_xml_retained": false,
+  "parsed_metadata_records_retained": true,
+  "sample_map": {
+    "file": "research/analyses/OH-0002/replication/samples.csv",
+    "sha256": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6"
+  },
+  "checks": {
+    "all_frozen_sample_mapping_matches": true,
+    "all_study_matches": true,
+    "all_single": true,
+    "all_rna_seq": true,
+    "all_novaseq6000": true,
+    "all_liver_male_wt": true,
+    "one_run_per_sample": true,
+    "all_public": true,
+    "one_original_file_per_run": true,
+    "all_original_names_trimmed": true,
+    "all_original_version1": true
+  },
+  "summary": {
+    "expected_samples": 45,
+    "returned_experiments": 45,
+    "unique_runs": 45,
+    "total_spots": 765269114,
+    "total_bases": 68270648209,
+    "total_original_fastq_gz_bytes": 32967520110,
+    "total_full_quality_sra_file_bytes": 25086298837,
+    "total_sra_lite_file_bytes": 19507288621,
+    "min_spots": 7897948,
+    "max_spots": 28096960,
+    "min_original_file_bytes": 328193717,
+    "max_original_file_bytes": 1231658945,
+    "provider_average_read_length_range": [
+      72.67,
+      102.52
+    ],
+    "original_files_named_trimmed": 45,
+    "trimming_operations_verified": false,
+    "byte_totals_use": "SRAFile/@size for the specific file representation; RUN/@size is retained separately and is not silently substituted"
+  },
+  "author_repository": {
+    "url": "https://github.com/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome",
+    "head_commit": "2c8fb7af4122ace525f3b4749ebebc0292e3ecd0",
+    "tree_sha": "8ad650ea9f29807688f3546970c647dc5b480bf4",
+    "head_author_date": "2026-01-14T10:19:21Z",
+    "head_unchanged_since_prior_audit": true,
+    "pushed_at": "2026-01-14T10:19:21Z",
+    "homepage": "https://onlinelibrary.wiley.com/doi/10.1111/acel.70357",
+    "branch_api": "https://api.github.com/repos/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/branches/main",
+    "releases_api": "https://api.github.com/repos/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/releases?per_page=100",
+    "public_release_count": 0,
+    "tag_access": {
+      "collection_tool_result": "Unsupported endpoint",
+      "namespace_api": "https://api.github.com/repos/ehningerd/Morsy-Scifo_et_al_mouse_aging_transcriptome/git/refs/tags",
+      "namespace_result": "HTTP404",
+      "absence_of_tags_asserted": false
+    }
+  },
+  "newly_inspected_archive_surfaces": [
+    {
+      "url": "https://pub.dzne.de/record/285054/",
+      "record": "DZNE-2026-00178",
+      "finding": "Institutional dataset catalog record points back to GSE291420",
+      "external_link_target": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291420",
+      "access_depth": "Public dataset-record page and external-link target; no data file"
+    },
+    {
+      "url": "https://pub.dzne.de/record/283153/files/",
+      "bytes": 12225,
+      "sha256": "f03ea076c150056503c27f5247f33d3a6fd0dad3b2f3ab598b3b461a12a699fc",
+      "finding": "Article file listing exposes main PDFs plus a restricted supplementary ZIP",
+      "listed_filename": "DZNE-2026-00049 SUP.zip",
+      "listed_version": 1,
+      "listed_size_text": "23.64 MB",
+      "listed_date": "2026-01-28 10:24",
+      "listed_href": "https://pub.dzne.de/record/283153/files/DZNE-2026-00049 SUP.zip?version=1",
+      "restricted": true,
+      "restricted_file_requested": false,
+      "contents_known": false
+    },
+    {
+      "name": "crossref_publication",
+      "url": "https://api.crossref.org/works/10.1111/acel.70357",
+      "bytes": 19980,
+      "sha256": "23dd4a5ae7570f7139acb81d3ba6ba57b58c62002dbb93142fa06ba2be48600d",
+      "metadata": {
+        "DOI": "10.1111/acel.70357",
+        "URL": "https://doi.org/10.1111/acel.70357",
+        "relation": {},
+        "link": [
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/acel.70357",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/acel.70357",
+            "content-type": "application/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/acel.70357",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "resource": {
+          "primary": {
+            "URL": "https://onlinelibrary.wiley.com/doi/10.1111/acel.70357"
+          }
+        },
+        "archive": [
+          "Portico"
+        ],
+        "update-to": null,
+        "updated-by": null
+      }
+    }
+  ],
+  "primary_data_availability": {
+    "url": "https://doi.org/10.1111/acel.70357",
+    "finding": "Paper directs data to GSE291420 and code to the previously corrected author GitHub repository; no different producer archive identified in this availability statement",
+    "access_depth": "Indexed primary publisher/PMC data-availability text"
+  },
+  "search_scope": {
+    "date": "2026-12-13",
+    "queries": [
+      "\"GSE291420\" raw counts archive data availability",
+      "\"SRX27919360\"",
+      "\"Morsy-Scifo_et_al_mouse_aging_transcriptome\" archive release",
+      "\"10.1111/acel.70357\" \"Zenodo\"",
+      "\"Morsy-Scifo\" \"figshare\"",
+      "\"Deciphering the Transcriptomic Signatures of Aging Across Organs in Mice\" data code archive"
+    ],
+    "negative_result_interpretation": "No additional public producer identified in these checked surfaces; not a systematic proof of absence"
+  },
+  "selected_candidate": {
+    "selection_rule": "First row of the existing frozen 45-sample map, selected before inspecting raw-run metadata; no selection by new expression values or sequencing quality",
+    "matrix_column": "Lv_3M_c940",
+    "geo_accession": "GSM8835121",
+    "biosample": "SAMN47268067",
+    "sra_sample": "SRS24289164",
+    "sra_experiment": "SRX27919360",
+    "run_accession": "SRR32614114",
+    "ena_experiment_metadata": {
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX27919360?download=false",
+      "bytes": 2878,
+      "sha256": "e73da7469e481f6ca8bb8f497289d160eacb547ac129c7a19ba385111b5d1c84"
+    },
+    "ena_run_metadata": {
+      "name": "ena_exact_run_xml",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR32614114?download=false",
+      "bytes": 2144,
+      "sha256": "cee4600d79ddeccc977650e207a72497532f9bed80fd079f11fc9ff569bc9c06",
+      "body": "<RUN_SET>\n<RUN accession=\"SRR32614114\" alias=\"GSM8835121_r1\" broker_name=\"NCBI\">\n  <IDENTIFIERS>\n    <PRIMARY_ID>SRR32614114</PRIMARY_ID>\n    <EXTERNAL_ID namespace=\"GEO\">GSM8835121_r1</EXTERNAL_ID>\n    <SUBMITTER_ID namespace=\"\">GSM8835121_r1</SUBMITTER_ID>\n  </IDENTIFIERS>\n  <TITLE>Illumina NovaSeq 6000 sequencing; GSM8835121: GMC_BL6J_3M_ET4_c940_liver; Mus musculus; RNA-Seq</TITLE>\n  <EXPERIMENT_REF accession=\"SRX27919360\">\n    <IDENTIFIERS>\n      <PRIMARY_ID>SRX27919360</PRIMARY_ID>\n      <EXTERNAL_ID namespace=\"GEO\">GSM8835121_r1</EXTERNAL_ID>\n    </IDENTIFIERS>\n  </EXPERIMENT_REF>\n  <RUN_LINKS>\n    <RUN_LINK>\n      <XREF_LINK>\n        <DB>ENA-SUBMISSION</DB>\n        <ID>SRA2090177</ID>\n      </XREF_LINK>\n    </RUN_LINK>\n    <RUN_LINK>\n      <XREF_LINK>\n        <DB>ENA-STUDY</DB>\n        <ID>SRP568759</ID>\n      </XREF_LINK>\n    </RUN_LINK>\n    <RUN_LINK>\n      <XREF_LINK>\n        <DB>ENA-SAMPLE</DB>\n        <ID>SRS24289164</ID>\n      </XREF_LINK>\n    </RUN_LINK>\n    <RUN_LINK>\n      <XREF_LINK>\n        <DB>ENA-FASTQ-FILES</DB>\n        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRR32614114&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes]]></ID>\n      </XREF_LINK>\n    </RUN_LINK>\n    <RUN_LINK>\n      <XREF_LINK>\n        <DB>ENA-SUBMITTED-FILES</DB>\n        <ID><![CDATA[https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRR32614114&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format]]></ID>\n      </XREF_LINK>\n    </RUN_LINK>\n  </RUN_LINKS>\n  <RUN_ATTRIBUTES>\n    <RUN_ATTRIBUTE>\n      <TAG>ENA-STATUS</TAG>\n      <VALUE>PUBLIC</VALUE>\n    </RUN_ATTRIBUTE>\n    <RUN_ATTRIBUTE>\n      <TAG>ENA-FIRST-PUBLIC</TAG>\n      <VALUE>2026-02-22</VALUE>\n    </RUN_ATTRIBUTE>\n    <RUN_ATTRIBUTE>\n      <TAG>ENA-LAST-UPDATE</TAG>\n      <VALUE>2026-02-22</VALUE>\n    </RUN_ATTRIBUTE>\n    <RUN_ATTRIBUTE>\n      <TAG>ENA-BASE-COUNT</TAG>\n      <VALUE>1277794439</VALUE>\n    </RUN_ATTRIBUTE>\n    <RUN_ATTRIBUTE>\n      <TAG>ENA-SPOT-COUNT</TAG>\n      <VALUE>15606733</VALUE>\n    </RUN_ATTRIBUTE>\n  </RUN_ATTRIBUTES>\n</RUN>\n</RUN_SET>"
+    },
+    "ena_fastq_metadata": {
+      "name": "ena_exact_fastq_report",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRR32614114&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes",
+      "bytes": 174,
+      "sha256": "d339b3af6d5656b4a89c4fdfb61bb189bc063749268dc3f6f3b6f8b32ba6e276",
+      "body": "run_accession\tfastq_ftp\tfastq_md5\tfastq_bytes\nSRR32614114\tftp.sra.ebi.ac.uk/vol1/fastq/SRR326/014/SRR32614114/SRR32614114.fastq.gz\tf22c5fd0a267f221f65ac19451d90ee3\t678927090\n"
+    },
+    "ena_fastq": {
+      "reported_host_path": "ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/014/SRR32614114/SRR32614114.fastq.gz",
+      "https_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/014/SRR32614114/SRR32614114.fastq.gz",
+      "bytes": 678927090,
+      "provider_md5": "f22c5fd0a267f221f65ac19451d90ee3",
+      "checksum_verified": false
+    },
+    "ena_fastq_head": {
+      "name": "ena_first_fastq_head",
+      "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/014/SRR32614114/SRR32614114.fastq.gz",
+      "method": "HEAD",
+      "error": "HTTP Error 503: Service Unavailable",
+      "body_read": false
+    },
+    "full_quality_sra_head": {
+      "name": "ncbi_first_sra_head",
+      "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614114/SRR32614114",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "last-modified": "Fri, 06 Feb 2026 22:41:23 GMT",
+        "etag": "\"cf5745e2aebba1a51e1e27db6a75a6e6-58\"",
+        "accept-ranges": "bytes",
+        "content-length": "478884262",
+        "content-type": "binary/octet-stream"
+      },
+      "body_read": false
+    },
+    "full_quality_sra_file": {
+      "filename": "SRR32614114",
+      "semantic_name": "SRA Normalized",
+      "supertype": "Primary ETL",
+      "version": 1,
+      "bytes": 478884262,
+      "provider_md5": "c8dfc591d17f7313ed2ac0f3ae17d031",
+      "created_as_reported": "2025-03-08 20:20:44",
+      "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614114/SRR32614114",
+      "access_type": "anonymous",
+      "free_egress_as_reported": "worldwide",
+      "checksum_status": "provider_reported_only_no_file_content_downloaded"
+    },
+    "full_file_content_downloaded": false,
+    "sra_object_etag_treated_as_md5": false,
+    "check_status": "Metadata and HTTP HEAD only; one-sample acquisition/QC/quantification not executed and not publicly frozen by this record"
+  },
+  "storage": {
+    "name": "workspace_capacity",
+    "observed_at_utc": "2026-12-13T02:03:12.907820+00:00",
+    "free_bytes": 18633756672,
+    "total_bytes": 20957446144,
+    "all_at_once_cache_fits": false,
+    "sequential_processing_ruled_out": false,
+    "reference_index_intermediate_footprints_verified": false,
+    "interpretation": "Each complete representation exceeds observed free workspace bytes before reference/index/intermediate storage; this rules out caching the whole cohort here at once, not a separately designed sequential workflow."
+  },
+  "format_documentation": {
+    "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-data-formats/",
+    "normalised_format_meaning": "Archive representation retaining full per-base quality scores, not RNA-expression normalization",
+    "lite_meaning": "Archive representation with simplified quality scores; not a silent substitute in a source-reconstruction audit"
+  },
+  "access_failures": [
+    {
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRX27919360&result=read_run",
+      "result": "Initial expanded-field experiment report timed out; later exact-run four-field report succeeded",
+      "absence_inference_made": false
+    },
+    {
+      "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/014/SRR32614114/SRR32614114.fastq.gz",
+      "method": "HEAD",
+      "result": "HTTP503",
+      "file_body_read": false,
+      "absence_inference_made": false
+    },
+    {
+      "url": "https://pub.dzne.de/record/283153/files/DZNE-2026-00049 SUP.zip?version=1",
+      "result": "Listed restricted; no request for contents made",
+      "contents_inferred": false
+    }
+  ],
+  "candidate_next_step": {
+    "status": "unexecuted_not_frozen",
+    "primary_decisive_evidence": "Original producer/export script and exact normalization/transformation parameters, including within-liver versus across-organ fitting scope",
+    "bounded_technical_option": "Separately public-freeze a complete one-run acquisition and global read/format QC check on SRR32614114, using the verified full-quality object or a later validated exact ENA FASTQ; pin byte count and provider checksum and compute a local SHA-256 on acquisition",
+    "necessary_gates": [
+      "Predeclare source format and checksum; preserve full qualities unless a different format is explicitly justified",
+      "Verify reference/index/intermediate storage budget before any alignment",
+      "Retain exact sample mapping and predefined run choice",
+      "Use global technical acceptance criteria rather than target-gene agreement or age effects",
+      "Treat any later count generation as a newly declared quantification until original producer choices are verified",
+      "Do not infer DESeq2 cohort fitting scope or original normalization from one sample"
+    ],
+    "stop_conditions": [
+      "No raw-read download or expression analysis in this source audit",
+      "No more same-matrix transformations to infer undisclosed export semantics",
+      "Stop a future technical pilot on source/checksum, sample-identity or capacity failure; do not silently switch to Lite or pick a more favorable sample"
+    ],
+    "outside_contact_performed": false
+  },
+  "raw_runs": [
+    {
+      "matrix_column": "Lv_3M_c940",
+      "geo_accession": "GSM8835121",
+      "biosample": "SAMN47268067",
+      "sra_sample": "SRS24289164",
+      "sra_experiment": "SRX27919360",
+      "run_accession": "SRR32614114",
+      "source_title": "GMC_BL6J_3M_ET4_c940_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 15606733,
+      "total_bases": 1277794439,
+      "sra_run_summary_size": 478881454,
+      "published_as_reported": "2026-02-06 08:30:33",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 15606733,
+          "average_length": 81.87,
+          "standard_deviation_length": 42.41
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET4_c940_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 638176241,
+          "provider_md5": "4b25f47668806e8a30bb5c02f5d85302",
+          "created_as_reported": "2025-03-08 20:20:30",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614114/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET4_c940_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614114",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 478884262,
+          "provider_md5": "c8dfc591d17f7313ed2ac0f3ae17d031",
+          "created_as_reported": "2025-03-08 20:20:44",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614114/SRR32614114",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614114.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 369421130,
+          "provider_md5": "6de73412192556b19690d62be8bfe4c2",
+          "created_as_reported": "2025-03-08 20:32:19",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614114/SRR32614114.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_3M_c953",
+      "geo_accession": "GSM8835127",
+      "biosample": "SAMN47268061",
+      "sra_sample": "SRS24289277",
+      "sra_experiment": "SRX27919473",
+      "run_accession": "SRR32614000",
+      "source_title": "GMC_BL6J_3M_ET2_c953_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 16834719,
+      "total_bases": 1407662234,
+      "sra_run_summary_size": 522046826,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 16834719,
+          "average_length": 83.62,
+          "standard_deviation_length": 41.65
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32614000.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 404075998,
+          "provider_md5": "878d963f25bd31c42063b6c9dcaef7e7",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614000/SRR32614000.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614000",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 522049642,
+          "provider_md5": "1768339d6bcd95e9e8ee071e7911e99b",
+          "created_as_reported": "2025-03-08 20:02:07",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614000/SRR32614000",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET2_c953_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 699924690,
+          "provider_md5": "5a08406e9a328fa419cef9f6734ae7bd",
+          "created_as_reported": "2025-03-08 20:01:58",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614000/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET2_c953_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_3M_c1030",
+      "geo_accession": "GSM8835133",
+      "biosample": "SAMN47268055",
+      "sra_sample": "SRS24289284",
+      "sra_experiment": "SRX27919479",
+      "run_accession": "SRR32613994",
+      "source_title": "GMC_BL6J_ 3M_ET55_c1030_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 15769385,
+      "total_bases": 1384910947,
+      "sra_run_summary_size": 509546212,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 15769385,
+          "average_length": 87.82,
+          "standard_deviation_length": 38.87
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613994.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 394773076,
+          "provider_md5": "3d60484040b45434d3330d59562b8f5d",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613994/SRR32613994.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613994",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 509549016,
+          "provider_md5": "a8cd81458e421b432cd5088be613cd3f",
+          "created_as_reported": "2025-03-08 20:03:47",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613994/SRR32613994",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET55_c1030_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 681470185,
+          "provider_md5": "b75c70edd3cc013b59cb0dde66477b12",
+          "created_as_reported": "2025-03-08 20:03:37",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613994/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET55_c1030_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_3M_c2908",
+      "geo_accession": "GSM8835139",
+      "biosample": "SAMN47268049",
+      "sra_sample": "SRS24289289",
+      "sra_experiment": "SRX27919485",
+      "run_accession": "SRR32613988",
+      "source_title": "GMC_BL6J_ 3M_ET0_c2908_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 20128744,
+      "total_bases": 1789191121,
+      "sra_run_summary_size": 656601395,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 20128744,
+          "average_length": 88.89,
+          "standard_deviation_length": 37.56
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613988.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 507734437,
+          "provider_md5": "4f0f3b9616e337eca0784f1860da33c6",
+          "created_as_reported": "2025-03-08 20:32:03",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613988/SRR32613988.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613988",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 656604201,
+          "provider_md5": "7b5f4c1402aae674d56542958e53d697",
+          "created_as_reported": "2025-03-08 20:06:35",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613988/SRR32613988",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET0_c2908_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 877497936,
+          "provider_md5": "402afb3ff12f0da372b4868ca0cbcfa5",
+          "created_as_reported": "2025-03-08 20:06:25",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613988/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET0_c2908_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_3M_c1114",
+      "geo_accession": "GSM8835147",
+      "biosample": "SAMN47268041",
+      "sra_sample": "SRS24289298",
+      "sra_experiment": "SRX27919493",
+      "run_accession": "SRR32613980",
+      "source_title": "GMC_BL6J_ 3M_ET3_c1114_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 23399088,
+      "total_bases": 2102635345,
+      "sra_run_summary_size": 779095943,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 23399088,
+          "average_length": 89.86,
+          "standard_deviation_length": 33.53
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613980.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 601697555,
+          "provider_md5": "2b6e2e8120e3a9ad23f609421cb24384",
+          "created_as_reported": "2025-03-08 20:32:01",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613980/SRR32613980.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613980",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 779098751,
+          "provider_md5": "44f91dd1714f38d62d90bbfc85e4bdf3",
+          "created_as_reported": "2025-03-08 20:08:46",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613980/SRR32613980",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET3_c1114_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 974496693,
+          "provider_md5": "ee75fe9b17ec924f7981bd47f060ddfc",
+          "created_as_reported": "2025-03-08 20:08:35",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613980/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET3_c1114_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_3M_c1164",
+      "geo_accession": "GSM8835153",
+      "biosample": "SAMN47268035",
+      "sra_sample": "SRS24289054",
+      "sra_experiment": "SRX27919250",
+      "run_accession": "SRR32613953",
+      "source_title": "GMC_BL6J_ 3M_ET30_c1164_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 7897948,
+      "total_bases": 692155393,
+      "sra_run_summary_size": 263492948,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 7897948,
+          "average_length": 87.64,
+          "standard_deviation_length": 35.37
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613953.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 202015825,
+          "provider_md5": "0464361f402fa390d7159a70a125accd",
+          "created_as_reported": "2025-03-08 20:31:56",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613953/SRR32613953.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613953",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 263495757,
+          "provider_md5": "ead37989ded87f434996fd9703a5ea23",
+          "created_as_reported": "2025-03-08 19:57:39",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613953/SRR32613953",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET30_c1164_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 328193717,
+          "provider_md5": "d0744ddd2f2f8a9ae8a6ee5ee8afd604",
+          "created_as_reported": "2025-03-08 19:57:29",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613953/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET30_c1164_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_3M_c1190",
+      "geo_accession": "GSM8835158",
+      "biosample": "SAMN47268030",
+      "sra_sample": "SRS24289059",
+      "sra_experiment": "SRX27919255",
+      "run_accession": "SRR32613948",
+      "source_title": "GMC_BL6J_ 3M_ET8_c1190_liver",
+      "age_months": 3,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 12327399,
+      "total_bases": 1202150992,
+      "sra_run_summary_size": 436903290,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 12327399,
+          "average_length": 97.52,
+          "standard_deviation_length": 28.48
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613948.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 337746301,
+          "provider_md5": "1150f245c59268e2f60ece2a90acc1eb",
+          "created_as_reported": "2025-03-08 20:31:57",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613948/SRR32613948.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613948",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 436906101,
+          "provider_md5": "32d927f453bad50f2737e1490666b1fc",
+          "created_as_reported": "2025-03-08 20:09:07",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613948/SRR32613948",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET8_c1190_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 563792333,
+          "provider_md5": "88bbfc900f47187b6478fb63cfd950c8",
+          "created_as_reported": "2025-03-08 20:08:48",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613948/AGEING_GMC_BL6J_3M_mm_sr_SCIFO_ET8_c1190_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2231",
+      "geo_accession": "GSM8835128",
+      "biosample": "SAMN47268060",
+      "sra_sample": "SRS24289278",
+      "sra_experiment": "SRX27919474",
+      "run_accession": "SRR32613999",
+      "source_title": "GMC_BL6J_5M_ET80_c2231_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 16275586,
+      "total_bases": 1343631487,
+      "sra_run_summary_size": 503167358,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 16275586,
+          "average_length": 82.56,
+          "standard_deviation_length": 41.01
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613999.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 388147710,
+          "provider_md5": "85bed5994e0bb1e200f48cf94953eaf4",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613999/SRR32613999.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613999",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 503170170,
+          "provider_md5": "5642907d9fefc796e6a60554a4024770",
+          "created_as_reported": "2025-03-08 20:13:03",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613999/SRR32613999",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET80_c2231_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 663950007,
+          "provider_md5": "b44e8ad805cb541b4588802dc7b7c118",
+          "created_as_reported": "2025-03-08 20:12:49",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613999/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET80_c2231_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2254b",
+      "geo_accession": "GSM8835140",
+      "biosample": "SAMN47268048",
+      "sra_sample": "SRS24289291",
+      "sra_experiment": "SRX27919486",
+      "run_accession": "SRR32613987",
+      "source_title": "GMC_BL6J_ 5M_ET30_c2254_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 21948597,
+      "total_bases": 1989326015,
+      "sra_run_summary_size": 722330297,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 21948597,
+          "average_length": 90.64,
+          "standard_deviation_length": 26.59
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613987",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 722332807,
+          "provider_md5": "8d390ac86a504c1d3bbcb1f7db052787",
+          "created_as_reported": "2025-03-07 17:44:05",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613987/SRR32613987",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613987.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 573003687,
+          "provider_md5": "cad912d221af39978f584ce62e518ba1",
+          "created_as_reported": "2025-03-07 18:43:10",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613987/SRR32613987.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET30_c2254_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 978620036,
+          "provider_md5": "e61b47edce9a4c1d471b4a4412d134d8",
+          "created_as_reported": "2025-03-07 17:43:56",
+          "source_url_or_uri": "s3://sra-pub-src-4/SRR32613987/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET30_c2254_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2275b",
+      "geo_accession": "GSM8835134",
+      "biosample": "SAMN47268054",
+      "sra_sample": "SRS24289282",
+      "sra_experiment": "SRX27919480",
+      "run_accession": "SRR32613993",
+      "source_title": "GMC_BL6J_ 5M_ET24_c2275_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 13964165,
+      "total_bases": 1335913289,
+      "sra_run_summary_size": 485053380,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 13964165,
+          "average_length": 95.67,
+          "standard_deviation_length": 24.34
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET24_c2275_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 649158991,
+          "provider_md5": "2d2382787fa9176d43f57debfa73b98a",
+          "created_as_reported": "2025-03-07 17:43:49",
+          "source_url_or_uri": "s3://sra-pub-src-4/SRR32613993/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET24_c2275_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613993",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 485055894,
+          "provider_md5": "dfe3b2896528ba4b5f734ec344e765ad",
+          "created_as_reported": "2025-03-07 17:44:01",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613993/SRR32613993",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613993.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 382323474,
+          "provider_md5": "671624b57dfc8b80649786443e020617",
+          "created_as_reported": "2025-03-07 18:43:10",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613993/SRR32613993.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2287",
+      "geo_accession": "GSM8835141",
+      "biosample": "SAMN47268047",
+      "sra_sample": "SRS24289290",
+      "sra_experiment": "SRX27919487",
+      "run_accession": "SRR32613986",
+      "source_title": "GMC_BL6J_ 5m_ET66_c2287_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 14065088,
+      "total_bases": 1249798978,
+      "sra_run_summary_size": 460507607,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 14065088,
+          "average_length": 88.86,
+          "standard_deviation_length": 36.59
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET66_c2287_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 610890358,
+          "provider_md5": "c181585b46e1c90106b416ac0efb3c87",
+          "created_as_reported": "2025-03-08 20:01:48",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613986/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET66_c2287_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613986",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 460510416,
+          "provider_md5": "2de0c840c539075674395b103fcf90af",
+          "created_as_reported": "2025-03-08 20:02:15",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613986/SRR32613986",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613986.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 357189908,
+          "provider_md5": "3771f49693bf040cafe2d570d95b88c8",
+          "created_as_reported": "2025-03-08 20:31:59",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613986/SRR32613986.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2318",
+      "geo_accession": "GSM8835154",
+      "biosample": "SAMN47268034",
+      "sra_sample": "SRS24289055",
+      "sra_experiment": "SRX27919251",
+      "run_accession": "SRR32613952",
+      "source_title": "GMC_BL6J_ 5M_ET20_c2318_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 14313031,
+      "total_bases": 1174612320,
+      "sra_run_summary_size": 447599928,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 14313031,
+          "average_length": 82.07,
+          "standard_deviation_length": 38.16
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET20_c2318_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 555249262,
+          "provider_md5": "e098cabd2ba26342f0db87bfb9226ea8",
+          "created_as_reported": "2025-03-08 20:11:39",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613952/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET20_c2318_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613952",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 447602742,
+          "provider_md5": "9ec2a01d71a42324c39ee98effb70bff",
+          "created_as_reported": "2025-03-08 20:11:58",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613952/SRR32613952",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613952.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 345291602,
+          "provider_md5": "9464a57edfdbaabf40d42cf53c4d5935",
+          "created_as_reported": "2025-03-08 20:31:57",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613952/SRR32613952.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2346",
+      "geo_accession": "GSM8835159",
+      "biosample": "SAMN47268029",
+      "sra_sample": "SRS24289060",
+      "sra_experiment": "SRX27919256",
+      "run_accession": "SRR32613947",
+      "source_title": "GMC_BL6J_ 5M_ET32_c2346_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 8590099,
+      "total_bases": 880621733,
+      "sra_run_summary_size": 318531552,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 8590099,
+          "average_length": 102.52,
+          "standard_deviation_length": 22.08
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613947.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 245748833,
+          "provider_md5": "57d46dbfd73bdf49408693e4bcd5ac50",
+          "created_as_reported": "2025-03-08 20:31:56",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613947/SRR32613947.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613947",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 318534365,
+          "provider_md5": "8f35af0ef2b5327c58e8e90428b0e7a7",
+          "created_as_reported": "2025-03-08 20:04:02",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613947/SRR32613947",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET32_c2346_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 406433145,
+          "provider_md5": "b4b871c348cdb33d1944aa819ba0f96a",
+          "created_as_reported": "2025-03-08 20:03:52",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613947/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET32_c2346_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c2349",
+      "geo_accession": "GSM8835163",
+      "biosample": "SAMN47268025",
+      "sra_sample": "SRS24289064",
+      "sra_experiment": "SRX27919260",
+      "run_accession": "SRR32613943",
+      "source_title": "GMC_BL6J_ 5m_ET82_c2349_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 13689095,
+      "total_bases": 1247355519,
+      "sra_run_summary_size": 465878328,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 13689095,
+          "average_length": 91.12,
+          "standard_deviation_length": 30.53
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET82_c2349_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 582518537,
+          "provider_md5": "d2da0bbaf30aa2c63aad86dafd5fe99a",
+          "created_as_reported": "2025-03-08 20:11:31",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613943/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET82_c2349_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613943",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 465881140,
+          "provider_md5": "b3039dd657ca816d28dc75c9658d9359",
+          "created_as_reported": "2025-03-08 20:11:50",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613943/SRR32613943",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613943.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 359822128,
+          "provider_md5": "22d181681875f530a06042f317aec774",
+          "created_as_reported": "2025-03-08 20:31:57",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613943/SRR32613943.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c3670",
+      "geo_accession": "GSM8835122",
+      "biosample": "SAMN47268066",
+      "sra_sample": "SRS24289165",
+      "sra_experiment": "SRX27919361",
+      "run_accession": "SRR32614113",
+      "source_title": "GMC_BL6J_5M_ET6_c3670_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 10681129,
+      "total_bases": 888688095,
+      "sra_run_summary_size": 330724255,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 10681129,
+          "average_length": 83.2,
+          "standard_deviation_length": 43.19
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET6_c3670_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 446329830,
+          "provider_md5": "d5cff7a17be8fd7740260c676c7106d8",
+          "created_as_reported": "2025-03-08 19:57:23",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614113/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET6_c3670_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614113",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 330727071,
+          "provider_md5": "877eb2e75484572f53102685e6302a67",
+          "created_as_reported": "2025-03-08 19:58:23",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614113/SRR32614113",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614113.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 255803039,
+          "provider_md5": "4a1b9ad29d0372933cc5ca5571c6270d",
+          "created_as_reported": "2025-03-08 20:32:16",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614113/SRR32614113.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_5M_c3671",
+      "geo_accession": "GSM8835148",
+      "biosample": "SAMN47268040",
+      "sra_sample": "SRS24289297",
+      "sra_experiment": "SRX27919494",
+      "run_accession": "SRR32613979",
+      "source_title": "GMC_BL6J_ 5M_ET0_c3671_liver",
+      "age_months": 5,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 13953480,
+      "total_bases": 1254725432,
+      "sra_run_summary_size": 466594123,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 13953480,
+          "average_length": 89.92,
+          "standard_deviation_length": 32.94
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET0_c3671_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 580646455,
+          "provider_md5": "d608515aebaaa0ed83b235c1212fa7d4",
+          "created_as_reported": "2025-03-08 20:03:15",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613979/AGEING_GMC_BL6J_5M_mm_sr_SCIFO_ET0_c3671_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613979",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 466596936,
+          "provider_md5": "ca59f436060db0fb7ffea72d1bf731d8",
+          "created_as_reported": "2025-03-08 20:03:25",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613979/SRR32613979",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613979.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 362008308,
+          "provider_md5": "06c0db3ec9285b599bf78a0edea826bb",
+          "created_as_reported": "2025-03-08 20:31:59",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613979/SRR32613979.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c1358b",
+      "geo_accession": "GSM8835135",
+      "biosample": "SAMN47268053",
+      "sra_sample": "SRS24289285",
+      "sra_experiment": "SRX27919481",
+      "run_accession": "SRR32613992",
+      "source_title": "GMC_BL6J_ 8M_ET2_c1358_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 14012006,
+      "total_bases": 1298497655,
+      "sra_run_summary_size": 483119272,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 14012006,
+          "average_length": 92.67,
+          "standard_deviation_length": 26.41
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET2_c1358_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 626754223,
+          "provider_md5": "a92ea1cd5982beb7ea2f2759d5bc1453",
+          "created_as_reported": "2025-03-07 17:44:13",
+          "source_url_or_uri": "s3://sra-pub-src-4/SRR32613992/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET2_c1358_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613992",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 483121786,
+          "provider_md5": "c25e626c57842eb77461a027c3f867a6",
+          "created_as_reported": "2025-03-07 17:44:26",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613992/SRR32613992",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613992.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 373952406,
+          "provider_md5": "feddd3940265bf296e97006c86ae352b",
+          "created_as_reported": "2025-03-07 18:43:16",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613992/SRR32613992.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c1364",
+      "geo_accession": "GSM8835142",
+      "biosample": "SAMN47268046",
+      "sra_sample": "SRS24289293",
+      "sra_experiment": "SRX27919488",
+      "run_accession": "SRR32613985",
+      "source_title": "GMC_BL6J_ 8M_ET6_c1364_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 13401095,
+      "total_bases": 1299654479,
+      "sra_run_summary_size": 469846975,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 13401095,
+          "average_length": 96.98,
+          "standard_deviation_length": 31.59
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET6_c1364_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 630389119,
+          "provider_md5": "e4a09e991caf9e7f089253115fecd0ec",
+          "created_as_reported": "2025-03-08 20:01:28",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613985/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET6_c1364_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613985",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 469849789,
+          "provider_md5": "d28f630c87ceea328e5d8b422e76b930",
+          "created_as_reported": "2025-03-08 20:01:55",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613985/SRR32613985",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613985.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 363700793,
+          "provider_md5": "cb0364fca44ae2f165a31b381cf36fc9",
+          "created_as_reported": "2025-03-08 20:31:59",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613985/SRR32613985.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c1378",
+      "geo_accession": "GSM8835149",
+      "biosample": "SAMN47268039",
+      "sra_sample": "SRS24289299",
+      "sra_experiment": "SRX27919495",
+      "run_accession": "SRR32613978",
+      "source_title": "GMC_BL6J_ 8M_ET35_c1378_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 18461029,
+      "total_bases": 1571547530,
+      "sra_run_summary_size": 585472908,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 18461029,
+          "average_length": 85.13,
+          "standard_deviation_length": 38.54
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613978.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 455529224,
+          "provider_md5": "3c0cf7c36ed036705fa6f4ab918b7075",
+          "created_as_reported": "2025-03-08 20:32:06",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613978/SRR32613978.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613978",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 585475720,
+          "provider_md5": "886e23fa74d8f685789607f8a56ca585",
+          "created_as_reported": "2025-03-08 20:07:36",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613978/SRR32613978",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET35_c1378_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 736062112,
+          "provider_md5": "43a937cbb2042ec6a993ebc59aac2132",
+          "created_as_reported": "2025-03-08 20:07:25",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613978/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET35_c1378_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c1383",
+      "geo_accession": "GSM8835160",
+      "biosample": "SAMN47268028",
+      "sra_sample": "SRS24289061",
+      "sra_experiment": "SRX27919257",
+      "run_accession": "SRR32613946",
+      "source_title": "GMC_BL6J_ 8M_ET2_c1383_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 18412573,
+      "total_bases": 1665405890,
+      "sra_run_summary_size": 618967981,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 18412573,
+          "average_length": 90.45,
+          "standard_deviation_length": 32.05
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613946.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 478830241,
+          "provider_md5": "a926e08ce8b118aa1a79c31146eb38ec",
+          "created_as_reported": "2025-03-08 20:31:57",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613946/SRR32613946.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613946",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 618970793,
+          "provider_md5": "798609ba75c5ec2add4a1ac7f19c804a",
+          "created_as_reported": "2025-03-08 20:16:40",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613946/SRR32613946",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET2_c1383_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 761192535,
+          "provider_md5": "a8ba9fd8da1a8c9daa19c1c2d2bdab77",
+          "created_as_reported": "2025-03-08 20:16:19",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613946/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET2_c1383_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c1457",
+      "geo_accession": "GSM8835164",
+      "biosample": "SAMN47268024",
+      "sra_sample": "SRS24289065",
+      "sra_experiment": "SRX27919261",
+      "run_accession": "SRR32613942",
+      "source_title": "GMC_BL6J_ 8M_ET1_c1457_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 15980385,
+      "total_bases": 1493452832,
+      "sra_run_summary_size": 548745140,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 15980385,
+          "average_length": 93.46,
+          "standard_deviation_length": 29.52
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613942.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 424346051,
+          "provider_md5": "1d350d488eb432e71c0f757626c1dea9",
+          "created_as_reported": "2025-03-08 20:31:57",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613942/SRR32613942.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613942",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 548747947,
+          "provider_md5": "022847a43ab80e632d51aa325723a0c1",
+          "created_as_reported": "2025-03-08 20:02:46",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613942/SRR32613942",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET1_c1457_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 694762036,
+          "provider_md5": "b20cb94fede29c2eecbcef9dde3dccc3",
+          "created_as_reported": "2025-03-08 20:02:36",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613942/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET1_c1457_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c2295",
+      "geo_accession": "GSM8835129",
+      "biosample": "SAMN47268059",
+      "sra_sample": "SRS24289279",
+      "sra_experiment": "SRX27919475",
+      "run_accession": "SRR32613998",
+      "source_title": "GMC_BL6J_ 8M_ET66_c2295_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 14534239,
+      "total_bases": 1176440758,
+      "sra_run_summary_size": 438840344,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 14534239,
+          "average_length": 80.94,
+          "standard_deviation_length": 41.89
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET66_c2295_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 583278394,
+          "provider_md5": "b68def0811a2b4a85497ae6f46e82377",
+          "created_as_reported": "2025-03-08 20:10:22",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613998/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET66_c2295_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613998",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 438843158,
+          "provider_md5": "8feffe3e0e5addde2fa874ca61d0e7f6",
+          "created_as_reported": "2025-03-08 20:10:34",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613998/SRR32613998",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613998.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 341035762,
+          "provider_md5": "dd9ee6607c0d3173c680828e04b3cee7",
+          "created_as_reported": "2025-03-08 20:32:02",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613998/SRR32613998.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c3662",
+      "geo_accession": "GSM8835123",
+      "biosample": "SAMN47268065",
+      "sra_sample": "SRS24289166",
+      "sra_experiment": "SRX27919362",
+      "run_accession": "SRR32614112",
+      "source_title": "GMC_BL6J_8M_ET0_c3662_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 15686239,
+      "total_bases": 1139930519,
+      "sra_run_summary_size": 432516816,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 15686239,
+          "average_length": 72.67,
+          "standard_deviation_length": 46.73
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32614112.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 334114528,
+          "provider_md5": "00894b50c40dbeef59aa8d88b2942736",
+          "created_as_reported": "2025-03-08 20:32:17",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614112/SRR32614112.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614112",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 432519624,
+          "provider_md5": "c577db4ae0b319e8ac671d75b6eabc7d",
+          "created_as_reported": "2025-03-08 20:00:48",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614112/SRR32614112",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET0_c3662_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 584837257,
+          "provider_md5": "ed2c894d387aec644a4930e81c0f60e2",
+          "created_as_reported": "2025-03-08 20:00:37",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614112/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET0_c3662_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_8M_c3663",
+      "geo_accession": "GSM8835155",
+      "biosample": "SAMN47268033",
+      "sra_sample": "SRS24289056",
+      "sra_experiment": "SRX27919252",
+      "run_accession": "SRR32613951",
+      "source_title": "GMC_BL6J_ 8M_ET0_c3663_liver",
+      "age_months": 8,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 18144791,
+      "total_bases": 1630599224,
+      "sra_run_summary_size": 605370126,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 18144791,
+          "average_length": 89.87,
+          "standard_deviation_length": 32.89
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET0_c3663_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 745435102,
+          "provider_md5": "27538c7eab8c8c2f3197dc233412eb93",
+          "created_as_reported": "2025-03-08 20:19:39",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613951/AGEING_GMC_BL6J_8M_mm_sr_SCIFO_ET0_c3663_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613951",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 605372934,
+          "provider_md5": "3d3a90f607582a511d6c627bc8de1bed",
+          "created_as_reported": "2025-03-08 20:19:59",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613951/SRR32613951",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613951.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 469342338,
+          "provider_md5": "a9ead436146372015331a23287bbb7eb",
+          "created_as_reported": "2025-03-08 20:31:58",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613951/SRR32613951.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c568",
+      "geo_accession": "GSM8835130",
+      "biosample": "SAMN47268058",
+      "sra_sample": "SRS24289280",
+      "sra_experiment": "SRX27919476",
+      "run_accession": "SRR32613997",
+      "source_title": "GMC_BL6J_14M_ET2_c568_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 15104728,
+      "total_bases": 1343058370,
+      "sra_run_summary_size": 494114294,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 15104728,
+          "average_length": 88.92,
+          "standard_deviation_length": 36.68
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET2_c568_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 659527899,
+          "provider_md5": "44c6656e1e5989603d89647e5daac16e",
+          "created_as_reported": "2025-03-08 20:07:28",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613997/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET2_c568_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613997",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 494117104,
+          "provider_md5": "49e51235fc8f1dd7e6e6e96eed2aba6d",
+          "created_as_reported": "2025-03-08 20:07:39",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613997/SRR32613997",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613997.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 383286472,
+          "provider_md5": "0ce1940c1fbb0a00dcf0082b9e2eeb57",
+          "created_as_reported": "2025-03-08 20:31:59",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613997/SRR32613997.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c636",
+      "geo_accession": "GSM8835136",
+      "biosample": "SAMN47268052",
+      "sra_sample": "SRS24289287",
+      "sra_experiment": "SRX27919482",
+      "run_accession": "SRR32613991",
+      "source_title": "GMC_BL6J_14M_ET20_c636_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 17131921,
+      "total_bases": 1452726063,
+      "sra_run_summary_size": 535677820,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 17131921,
+          "average_length": 84.8,
+          "standard_deviation_length": 40.02
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "SRR32613991.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 417256045,
+          "provider_md5": "10f8c21b2a1ea4185f03f50cc257f137",
+          "created_as_reported": "2025-03-08 20:32:02",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613991/SRR32613991.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613991",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 535680629,
+          "provider_md5": "42ca26374a0a533a9bdd00042a3165be",
+          "created_as_reported": "2025-03-08 20:14:59",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613991/SRR32613991",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET20_c636_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 711268023,
+          "provider_md5": "4a6aae9b9452469464ef6fec0410727c",
+          "created_as_reported": "2025-03-08 20:14:14",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613991/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET20_c636_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c755",
+      "geo_accession": "GSM8835143",
+      "biosample": "SAMN47268045",
+      "sra_sample": "SRS24289292",
+      "sra_experiment": "SRX27919489",
+      "run_accession": "SRR32613984",
+      "source_title": "GMC_BL6J_ 14M_ET4_c755_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 17909836,
+      "total_bases": 1611705770,
+      "sra_run_summary_size": 589287068,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 17909836,
+          "average_length": 89.99,
+          "standard_deviation_length": 36.69
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET4_c755_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 774861878,
+          "provider_md5": "d7ec8a0a8d956314520eb3af771147e0",
+          "created_as_reported": "2025-03-08 20:05:53",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613984/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET4_c755_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613984",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 589289876,
+          "provider_md5": "7367d5a04fef318c2a7ad90ae8c062e8",
+          "created_as_reported": "2025-03-08 20:06:04",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613984/SRR32613984",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613984.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 458582980,
+          "provider_md5": "02695079e70528ea1628037a477b843d",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613984/SRR32613984.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c847",
+      "geo_accession": "GSM8835144",
+      "biosample": "SAMN47268044",
+      "sra_sample": "SRS24289294",
+      "sra_experiment": "SRX27919490",
+      "run_accession": "SRR32613983",
+      "source_title": "GMC_BL6J_ 14M_ET3_c847_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 17396482,
+      "total_bases": 1632059357,
+      "sra_run_summary_size": 591810006,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 17396482,
+          "average_length": 93.82,
+          "standard_deviation_length": 34.01
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET3_c847_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 794264881,
+          "provider_md5": "d42f61bfdec1f8bf80937d606b644e57",
+          "created_as_reported": "2025-03-08 20:06:51",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613983/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET3_c847_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613983",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 591812814,
+          "provider_md5": "789f40357d7f76b1fd6f061c0e5f9119",
+          "created_as_reported": "2025-03-08 20:07:02",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613983/SRR32613983",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613983.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 458955450,
+          "provider_md5": "78b643899b0d1d6c83590a401233326e",
+          "created_as_reported": "2025-03-08 20:32:01",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613983/SRR32613983.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c2600",
+      "geo_accession": "GSM8835124",
+      "biosample": "SAMN47268064",
+      "sra_sample": "SRS24289168",
+      "sra_experiment": "SRX27919363",
+      "run_accession": "SRR32614111",
+      "source_title": "GMC_BL6J_14M_ET0_c2600_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 14404858,
+      "total_bases": 1179097761,
+      "sra_run_summary_size": 440514797,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 14404858,
+          "average_length": 81.85,
+          "standard_deviation_length": 42.5
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET0_c2600_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 590781601,
+          "provider_md5": "da79ebef65cc84d3385e52c2b4fedd57",
+          "created_as_reported": "2025-03-08 20:02:03",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614111/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET0_c2600_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614111",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 440517609,
+          "provider_md5": "4d0f00b06d3783a03a9847873ad4e659",
+          "created_as_reported": "2025-03-08 20:02:29",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614111/SRR32614111",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614111.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 340997353,
+          "provider_md5": "9c7f5ef2f994b73f3a59207560da84d3",
+          "created_as_reported": "2025-03-08 20:32:17",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614111/SRR32614111.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c2626",
+      "geo_accession": "GSM8835165",
+      "biosample": "SAMN47268023",
+      "sra_sample": "SRS24289066",
+      "sra_experiment": "SRX27919262",
+      "run_accession": "SRR32613941",
+      "source_title": "GMC_BL6J_ 14M_ET0_c2626_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 15324985,
+      "total_bases": 1411415191,
+      "sra_run_summary_size": 522076333,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 15324985,
+          "average_length": 92.1,
+          "standard_deviation_length": 30.15
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET0_c2626_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 637728014,
+          "provider_md5": "d0b2a138aa1b71902cdc00b1ca4c7a98",
+          "created_as_reported": "2025-03-08 20:03:31",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613941/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET0_c2626_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613941",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 522079147,
+          "provider_md5": "bbe20c243d3a30b062b3b0be6fc7343d",
+          "created_as_reported": "2025-03-08 20:03:41",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613941/SRR32613941",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613941.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 404768675,
+          "provider_md5": "cddaf44bd7997b13fd405d385e7dee48",
+          "created_as_reported": "2025-03-08 20:31:56",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613941/SRR32613941.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c2634b",
+      "geo_accession": "GSM8835150",
+      "biosample": "SAMN47268038",
+      "sra_sample": "SRS24289300",
+      "sra_experiment": "SRX27919496",
+      "run_accession": "SRR32613977",
+      "source_title": "GMC_BL6J_ 14M_ET8_c2634_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 16992502,
+      "total_bases": 1575436223,
+      "sra_run_summary_size": 591478579,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 16992502,
+          "average_length": 92.71,
+          "standard_deviation_length": 25.46
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET8_c2634_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 736783769,
+          "provider_md5": "abdfd117718710f64686e78dbcb13891",
+          "created_as_reported": "2025-03-07 17:44:00",
+          "source_url_or_uri": "s3://sra-pub-src-4/SRR32613977/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET8_c2634_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613977",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 591481097,
+          "provider_md5": "33de5440fc667478b509d678ee6fb31d",
+          "created_as_reported": "2025-03-07 17:44:11",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613977/SRR32613977",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613977.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 453337233,
+          "provider_md5": "b3ff2129d5b977ae8f9eb86a975e79b2",
+          "created_as_reported": "2025-03-07 18:43:09",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613977/SRR32613977.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c3840",
+      "geo_accession": "GSM8835156",
+      "biosample": "SAMN47268032",
+      "sra_sample": "SRS24289057",
+      "sra_experiment": "SRX27919253",
+      "run_accession": "SRR32613950",
+      "source_title": "GMC_BL6J_ 14M_ET30_c3840_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 21014251,
+      "total_bases": 1935618670,
+      "sra_run_summary_size": 708605970,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 21014251,
+          "average_length": 92.11,
+          "standard_deviation_length": 31.37
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET30_c3840_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 937850099,
+          "provider_md5": "b692c803927cecda6a0e40b4f12b09ad",
+          "created_as_reported": "2025-03-08 20:06:45",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613950/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET30_c3840_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613950",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 708608780,
+          "provider_md5": "5214053e3696263f0d58565c8e0f5eaf",
+          "created_as_reported": "2025-03-08 20:06:55",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613950/SRR32613950",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613950.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 548092584,
+          "provider_md5": "fe9a711dc27ff7752b911e74e76526d5",
+          "created_as_reported": "2025-03-08 20:31:58",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613950/SRR32613950.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_14M_c3841",
+      "geo_accession": "GSM8835161",
+      "biosample": "SAMN47268027",
+      "sra_sample": "SRS24289062",
+      "sra_experiment": "SRX27919258",
+      "run_accession": "SRR32613945",
+      "source_title": "GMC_BL6J_14M_ET20_c3841_liver",
+      "age_months": 14,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 11532408,
+      "total_bases": 1113131398,
+      "sra_run_summary_size": 407446628,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 11532408,
+          "average_length": 96.52,
+          "standard_deviation_length": 27.14
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET20_c3841_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 519289015,
+          "provider_md5": "cb2d844eccf3a69aeee2886856808610",
+          "created_as_reported": "2025-03-08 19:59:46",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613945/AGEING_GMC_BL6J_14M_mm_sr_SCIFO_ET20_c3841_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613945",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 407449440,
+          "provider_md5": "8f4ec784515566e688b0faeb1e2c813f",
+          "created_as_reported": "2025-03-08 20:00:13",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613945/SRR32613945",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613945.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 315261012,
+          "provider_md5": "68fa621d817a9852237b9a9d8262c636",
+          "created_as_reported": "2025-03-08 20:31:57",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613945/SRR32613945.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c1300",
+      "geo_accession": "GSM8835137",
+      "biosample": "SAMN47268051",
+      "sra_sample": "SRS24289286",
+      "sra_experiment": "SRX27919483",
+      "run_accession": "SRR32613990",
+      "source_title": "GMC_BL6J_ 20M_ET60_c1300_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 19415544,
+      "total_bases": 1745227464,
+      "sra_run_summary_size": 655249653,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 19415544,
+          "average_length": 89.89,
+          "standard_deviation_length": 31.99
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET60_c1300_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 837625472,
+          "provider_md5": "d4df8fbd7fa8e223407ea44c5765ff19",
+          "created_as_reported": "2025-03-08 20:16:47",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613990/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET60_c1300_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613990",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 655252467,
+          "provider_md5": "15e787824fa59a72b4ca22185aa94c93",
+          "created_as_reported": "2025-03-08 20:17:01",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613990/SRR32613990",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613990.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 498861863,
+          "provider_md5": "05c17511a754153bf374f948af9fe946",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613990/SRR32613990.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c1312",
+      "geo_accession": "GSM8835151",
+      "biosample": "SAMN47268037",
+      "sra_sample": "SRS24289052",
+      "sra_experiment": "SRX27919248",
+      "run_accession": "SRR32613955",
+      "source_title": "GMC_BL6J_ 20M_ET3_c1312_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 16894179,
+      "total_bases": 1573825749,
+      "sra_run_summary_size": 585507987,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 16894179,
+          "average_length": 93.16,
+          "standard_deviation_length": 29.15
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET3_c1312_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 753398767,
+          "provider_md5": "1bae0d43e7e56800ca99b19faeeb64b6",
+          "created_as_reported": "2025-03-08 20:02:32",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613955/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET3_c1312_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613955",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 585510802,
+          "provider_md5": "6e5e67a8c8302d417d9f2f0208adc587",
+          "created_as_reported": "2025-03-08 20:02:43",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613955/SRR32613955",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613955.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 446241894,
+          "provider_md5": "7b34ec46b6cd6e564c6246fe57953e08",
+          "created_as_reported": "2025-03-08 20:31:58",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613955/SRR32613955.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c1315",
+      "geo_accession": "GSM8835157",
+      "biosample": "SAMN47268031",
+      "sra_sample": "SRS24289058",
+      "sra_experiment": "SRX27919254",
+      "run_accession": "SRR32613949",
+      "source_title": "GMC_BL6J_ 20M_ET9_c1315_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 25504706,
+      "total_bases": 2573197210,
+      "sra_run_summary_size": 881024795,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 25504706,
+          "average_length": 100.89,
+          "standard_deviation_length": 25.65
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET9_c1315_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 1231658945,
+          "provider_md5": "84d7079107c326027757f0fe7651fc2d",
+          "created_as_reported": "2025-03-08 20:29:12",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613949/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET9_c1315_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613949",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 881027606,
+          "provider_md5": "69e9e35560ec76afd0c6ac2b6bf700bb",
+          "created_as_reported": "2025-03-08 20:29:34",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613949/SRR32613949",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613949.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 708605906,
+          "provider_md5": "be3fc6645e261cec079c0d728dc0274a",
+          "created_as_reported": "2025-03-08 20:31:59",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613949/SRR32613949.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c2140",
+      "geo_accession": "GSM8835125",
+      "biosample": "SAMN47268063",
+      "sra_sample": "SRS24289167",
+      "sra_experiment": "SRX27919364",
+      "run_accession": "SRR32614110",
+      "source_title": "GMC_BL6J_20M_ET0_c2140_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 16739276,
+      "total_bases": 1455383068,
+      "sra_run_summary_size": 546506269,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 16739276,
+          "average_length": 86.94,
+          "standard_deviation_length": 33.1
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET0_c2140_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 709618006,
+          "provider_md5": "70fea0350df9a21805303e1534f121bc",
+          "created_as_reported": "2025-03-08 20:06:06",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614110/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET0_c2140_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614110",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 546509084,
+          "provider_md5": "e904fc1881f72dbe4be3666ebe2528f5",
+          "created_as_reported": "2025-03-08 20:06:17",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614110/SRR32614110",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614110.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 422695324,
+          "provider_md5": "4cb6a023257edd7f7e533f409623626f",
+          "created_as_reported": "2025-03-08 20:32:17",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614110/SRR32614110.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c3054",
+      "geo_accession": "GSM8835131",
+      "biosample": "SAMN47268057",
+      "sra_sample": "SRS24289281",
+      "sra_experiment": "SRX27919477",
+      "run_accession": "SRR32613996",
+      "source_title": "GMC_BL6J_20M_ET5_c3054_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 25976684,
+      "total_bases": 2042318260,
+      "sra_run_summary_size": 752438979,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 25976684,
+          "average_length": 78.62,
+          "standard_deviation_length": 40.29
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET5_c3054_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 1030919208,
+          "provider_md5": "bb3fbbfecf82f923dbe624fb81e7bd1e",
+          "created_as_reported": "2025-03-08 20:09:06",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613996/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET5_c3054_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613996",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 752441792,
+          "provider_md5": "1da207e31be06a7d628052d109e2d627",
+          "created_as_reported": "2025-03-08 20:09:17",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613996/SRR32613996",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613996.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 592917976,
+          "provider_md5": "4489b747d7bdcd22f115896b070ece12",
+          "created_as_reported": "2025-03-08 20:32:04",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613996/SRR32613996.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c3055",
+      "geo_accession": "GSM8835145",
+      "biosample": "SAMN47268043",
+      "sra_sample": "SRS24289295",
+      "sra_experiment": "SRX27919491",
+      "run_accession": "SRR32613982",
+      "source_title": "GMC_BL6J_ 20M_ET66_c3055_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 20941721,
+      "total_bases": 2025937374,
+      "sra_run_summary_size": 722754769,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 20941721,
+          "average_length": 96.74,
+          "standard_deviation_length": 29.44
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET66_c3055_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 979458904,
+          "provider_md5": "22619c77c6cdef3aa80b2426275f88e4",
+          "created_as_reported": "2025-03-08 20:11:18",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613982/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET66_c3055_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613982",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 722757585,
+          "provider_md5": "af725f2e6f75688b73a0103d6db43d8c",
+          "created_as_reported": "2025-03-08 20:11:30",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613982/SRR32613982",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613982.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 564474281,
+          "provider_md5": "642c22d0692870f4d32c793b0975dae9",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613982/SRR32613982.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_20M_c3580b",
+      "geo_accession": "GSM8835162",
+      "biosample": "SAMN47268026",
+      "sra_sample": "SRS24289063",
+      "sra_experiment": "SRX27919259",
+      "run_accession": "SRR32613944",
+      "source_title": "GMC_BL6J_ 20M_ET0_c3580_liver",
+      "age_months": 20,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 14152503,
+      "total_bases": 1235239728,
+      "sra_run_summary_size": 473919815,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 14152503,
+          "average_length": 87.28,
+          "standard_deviation_length": 29.85
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET0_c3580_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 604255489,
+          "provider_md5": "4a69075f0d99ed3f55b7a0986fac6fb6",
+          "created_as_reported": "2025-03-07 17:44:16",
+          "source_url_or_uri": "s3://sra-pub-src-4/SRR32613944/AGEING_GMC_BL6J_20M_mm_sr_SCIFO_ET0_c3580_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613944",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 473922329,
+          "provider_md5": "ea01808f944156c11779839441f6701b",
+          "created_as_reported": "2025-03-07 17:44:29",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613944/SRR32613944",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613944.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 359605041,
+          "provider_md5": "b3d5023ba7b72bc26612c1608e61cecd",
+          "created_as_reported": "2025-03-07 18:43:09",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613944/SRR32613944.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_26M_c620",
+      "geo_accession": "GSM8835152",
+      "biosample": "SAMN47268036",
+      "sra_sample": "SRS24289053",
+      "sra_experiment": "SRX27919249",
+      "run_accession": "SRR32613954",
+      "source_title": "GMC_BL6J_ 26M_ET30_c620_liver",
+      "age_months": 26,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 20845655,
+      "total_bases": 1996808385,
+      "sra_run_summary_size": 720892439,
+      "published_as_reported": "2026-02-06 08:30:35",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 20845655,
+          "average_length": 95.79,
+          "standard_deviation_length": 29.29
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET30_c620_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 969345156,
+          "provider_md5": "34c74546a6a5bcb9d63d7b578516e15b",
+          "created_as_reported": "2025-03-08 20:20:07",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613954/AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET30_c620_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613954",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 720895248,
+          "provider_md5": "97c56b1d548e5c2fb38646273a12f795",
+          "created_as_reported": "2025-03-08 20:20:20",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613954/SRR32613954",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613954.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 558689496,
+          "provider_md5": "861701b5ecbd3905f50929be479fde75",
+          "created_as_reported": "2025-03-08 20:31:58",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613954/SRR32613954.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_26M_c2293",
+      "geo_accession": "GSM8835146",
+      "biosample": "SAMN47268042",
+      "sra_sample": "SRS24289296",
+      "sra_experiment": "SRX27919492",
+      "run_accession": "SRR32613981",
+      "source_title": "GMC_BL6J_ 26M_ET5_c2293_liver",
+      "age_months": 26,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 24527369,
+      "total_bases": 2434759112,
+      "sra_run_summary_size": 838220102,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 24527369,
+          "average_length": 99.27,
+          "standard_deviation_length": 27.31
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET5_c2293_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 1164251251,
+          "provider_md5": "bb1ba5e5e2957f7e20cc3ddf0f217b5d",
+          "created_as_reported": "2025-03-08 20:09:55",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613981/AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET5_c2293_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613981",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 838222916,
+          "provider_md5": "1e9fe44dba0d17e92b54efa5bb478087",
+          "created_as_reported": "2025-03-08 20:10:07",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613981/SRR32613981",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613981.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 674764720,
+          "provider_md5": "6c4f32111a97b9bcb4b9ca95676b60ef",
+          "created_as_reported": "2025-03-08 20:32:01",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613981/SRR32613981.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_26M_c3667",
+      "geo_accession": "GSM8835132",
+      "biosample": "SAMN47268056",
+      "sra_sample": "SRS24289283",
+      "sra_experiment": "SRX27919478",
+      "run_accession": "SRR32613995",
+      "source_title": "GMC_BL6J_ 26M_ET0_c3667_liver",
+      "age_months": 26,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 21215718,
+      "total_bases": 1921773631,
+      "sra_run_summary_size": 688616649,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 21215718,
+          "average_length": 90.58,
+          "standard_deviation_length": 33.34
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET0_c3667_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 947926840,
+          "provider_md5": "99c99f090d1f5a0cde73667b678c3d31",
+          "created_as_reported": "2025-03-08 20:07:29",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613995/AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET0_c3667_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613995",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 688619457,
+          "provider_md5": "a06c08aaa5830797500db71a2cd260b0",
+          "created_as_reported": "2025-03-08 20:07:40",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613995/SRR32613995",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613995.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 547227981,
+          "provider_md5": "d757828fbee83463cef0b48b0c75635c",
+          "created_as_reported": "2025-03-08 20:32:00",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613995/SRR32613995.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_26M_c3668",
+      "geo_accession": "GSM8835138",
+      "biosample": "SAMN47268050",
+      "sra_sample": "SRS24289288",
+      "sra_experiment": "SRX27919484",
+      "run_accession": "SRR32613989",
+      "source_title": "GMC_BL6J_ 26M_ET0_c3668_liver",
+      "age_months": 26,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 28096960,
+      "total_bases": 2106500055,
+      "sra_run_summary_size": 783019660,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 28096960,
+          "average_length": 74.97,
+          "standard_deviation_length": 41.59
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET0_c3668_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 1088740077,
+          "provider_md5": "f4f449a6a5aa3122d9232fedff77c045",
+          "created_as_reported": "2025-03-08 20:29:49",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32613989/AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET0_c3668_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613989",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 783022472,
+          "provider_md5": "971d9f632d5ad436668427c7a0998768",
+          "created_as_reported": "2025-03-08 20:30:09",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32613989/SRR32613989",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32613989.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 617657288,
+          "provider_md5": "1f03aeb803e1234e454cdd002cf302fd",
+          "created_as_reported": "2025-03-08 20:32:01",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32613/SRR32613989/SRR32613989.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    },
+    {
+      "matrix_column": "Lv_26M_c3775",
+      "geo_accession": "GSM8835126",
+      "biosample": "SAMN47268062",
+      "sra_sample": "SRS24289170",
+      "sra_experiment": "SRX27919365",
+      "run_accession": "SRR32614109",
+      "source_title": "GMC_BL6J_26M_ET65_c3775_liver",
+      "age_months": 26,
+      "study_accession": "SRP568759",
+      "library_layout": "SINGLE",
+      "library_strategy": "RNA-Seq",
+      "instrument": "Illumina NovaSeq 6000",
+      "total_spots": 16070185,
+      "total_bases": 1408727144,
+      "sra_run_summary_size": 527176751,
+      "published_as_reported": "2026-02-06 08:30:34",
+      "read_statistics": [
+        {
+          "index": 0,
+          "count": 16070185,
+          "average_length": 87.66,
+          "standard_deviation_length": 34.48
+        }
+      ],
+      "frozen_sample_mapping_matches": true,
+      "files": [
+        {
+          "filename": "AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET65_c3775_liver_R1_trimmed.fastq.gz",
+          "semantic_name": "fastq",
+          "supertype": "Original",
+          "version": 1,
+          "bytes": 687907622,
+          "provider_md5": "ed0ce069456c0881d95e51a59fc4eda2",
+          "created_as_reported": "2025-03-08 20:03:51",
+          "source_url_or_uri": "s3://sra-pub-src-3/SRR32614109/AGEING_GMC_BL6J_26M_mm_sr_SCIFO_ET65_c3775_liver_R1_trimmed.fastq.gz.1",
+          "access_type": "Use Cloud Data Delivery",
+          "free_egress_as_reported": "-",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614109",
+          "semantic_name": "SRA Normalized",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 527179561,
+          "provider_md5": "6c21f64b8a4a555b15b3e80231b74a15",
+          "created_as_reported": "2025-03-08 20:04:01",
+          "source_url_or_uri": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR32614109/SRR32614109",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        },
+        {
+          "filename": "SRR32614109.lite",
+          "semantic_name": "SRA Lite",
+          "supertype": "Primary ETL",
+          "version": 1,
+          "bytes": 407354693,
+          "provider_md5": "ece7119abd8c40ef9515668ee4b790e8",
+          "created_as_reported": "2025-03-08 20:32:17",
+          "source_url_or_uri": "https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos10/sra-pub-zq-1002/SRR032/32614/SRR32614109/SRR32614109.lite.1",
+          "access_type": "anonymous",
+          "free_egress_as_reported": "worldwide",
+          "checksum_status": "provider_reported_only_no_file_content_downloaded"
+        }
+      ]
+    }
+  ],
+  "access_boundaries": {
+    "raw_read_file_bodies_downloaded": 0,
+    "new_expression_values_downloaded": false,
+    "new_expression_analysis": false,
+    "existing_frozen_files_changed": false,
+    "authors_contacted": false,
+    "remote_mutations": false
+  },
+  "ai_assistance": {
+    "model_identity": "ChatGPT GPT-6 Astra Pro, as identified by this environment",
+    "role": "Primary-source metadata retrieval, deterministic identity/size summaries and bounded feasibility assessment",
+    "human_domain_review_recorded": false
+  },
+  "limitations": [
+    "Source filenames do not verify trimming operations or exact preprocessing",
+    "Original raw-count matrix and producer/export parameters remain unavailable in inspected public sources",
+    "One sample cannot reproduce cohort-wide normalization or resolve within-organ versus across-organ fitting",
+    "Successful metadata/HEAD access is not a downloaded-file checksum or raw-read QC result",
+    "The institutional restricted ZIP remains uninspected",
+    "This metadata adds source linkage and resource sizing, not independent biological replication"
+  ]
+}

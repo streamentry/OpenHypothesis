@@ -1,0 +1,87 @@
+{
+  "classification": "descriptive_check_infeasible",
+  "command": [
+    "python3",
+    "tools/gse314817_descriptive.py",
+    "--freeze-commit",
+    "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "--download"
+  ],
+  "completed_model_fits": 0,
+  "confirmatory_evidence": false,
+  "executed_at_utc": "2026-12-13T02:19:57.333007+00:00",
+  "inferential_intervals_or_p_values": false,
+  "output_hashes": {
+    "cohort-summaries.csv": {
+      "bytes": 132,
+      "sha256": "518bdbc0a5aaeffbdcc9fb20b7cba26f7431989954b496ad850b7975311f5e43"
+    },
+    "counts-source.json": {
+      "bytes": 651,
+      "sha256": "b4d6fb140102e2093f85eabaf41d7d364830887c0257255d5db0a21b1482b2e5"
+    },
+    "model-results.csv": {
+      "bytes": 3093,
+      "sha256": "b869d20764e76450efeddfa8149011027cfbb46dd6b33e8a9f863a00cd19ebd4"
+    },
+    "results.json": {
+      "bytes": 11217,
+      "sha256": "77af8fdb038228abf820b7680a5a75ef386f70915d83f0ec15ce8bd8b3ef23c8"
+    },
+    "sample-derived.csv": {
+      "bytes": 322,
+      "sha256": "dbb61c40ff00ba6f625061c52553598c7c699ade4a6ad15711f553dd735dbfc4"
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "provenance": {
+    "engine": {
+      "bytes": 44247,
+      "filename": "tools/gse314817_descriptive.py",
+      "sha256": "8ebfc0cda1c08994fc61cb52a58b8a9735983e6ca314054bedb2a729d0c0b8f0"
+    },
+    "numerical_runtime": {
+      "numpy": "2.3.5",
+      "python": "3.12.16",
+      "scipy": "1.17.0"
+    },
+    "plan": {
+      "bytes": 13496,
+      "sha256": "9ad2d7093f5dfdedc8385ade762844b7a9a3620c1c10c2bfa69a1a51bfe42d96"
+    },
+    "project_dependencies": {
+      "tools/bulk_analysis.py": {
+        "bytes": 42960,
+        "sha256": "f43ac6bc9e44388e21c92191313e2477ed8425e69d2bf19441a1f0fa5dd0a2f6"
+      },
+      "tools/bulk_format.py": {
+        "bytes": 6141,
+        "sha256": "c61c791e4664e7fa4f992dcff81d70ad4f751d165568785d328bb4786b55f93b"
+      },
+      "tools/bulk_metadata.py": {
+        "bytes": 9642,
+        "sha256": "e0a242da703a19bd2aabbe29d8f515c83d56eb777ff5e56f0598d4ed83aae4fa"
+      },
+      "tools/tms_metadata.py": {
+        "bytes": 11361,
+        "sha256": "9e137c8b1a3b5102301bbbcd147278cca9d4f1de4ed7c8b11c8e3132a3b0cc95"
+      }
+    },
+    "protocol": {
+      "bytes": 3813,
+      "sha256": "08434ce180b303259d410e1b13040c70d719ee4d52b0c4110ef9e1636e53c9d3"
+    },
+    "public_freeze_commit": "9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "public_freeze_url": "https://github.com/streamentry/OpenHypothesis/commit/9a854fd62ae933a5846ab63b960d0c0c3d4b9ce2",
+    "sample_map": {
+      "bytes": 3665,
+      "sha256": "1561a3aa875e832042ef94e84f91c0f3dd4727c0b4e66a325b01e496edc8ebfe"
+    },
+    "verification_tolerances": {
+      "atol": 1e-10,
+      "rtol": 1e-09
+    }
+  },
+  "strict_cohort_screen_passed": false,
+  "upstream_matrix_redistributed": false
+}
