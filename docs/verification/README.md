@@ -56,3 +56,11 @@ The [original JSON](2026-12-13-gse314817-fresh-inputs/verification.json) and [Ma
 
 
 The [13 December live-site record](2026-12-13-live-pages.json) verifies 15 HTML pages, 27 resources, four byte-identical figures and five draft/noindex reports at the same source commit. [Candidate citation validation](2026-12-13-v0.3.0-citation-candidate.json) records the v0.3.0 package version without claiming publication before it happens.
+
+## Published v0.3.0 and exact-tag fresh-input verification
+
+[2026-12-13-v0.3.0-release.json](2026-12-13-v0.3.0-release.json) records the actual [v0.3.0 release](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.3.0), published at 02:58:34 UTC on 13 December 2026, with tag target `907978a14ea2057943c5645cc127711d1e490ba8`. [Main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/49059026977) and [publisher jobs](https://github.com/streamentry/OpenHypothesis/actions/runs/49059071625) succeeded for that commit. The experimental prerelease retains all seven public scientific freezes and the unchanged earlier release tags.
+
+An additional [fresh-input run 49059026959, attempt 1](https://github.com/streamentry/OpenHypothesis/actions/runs/49059026959/attempts/1) ran at this exact tag target, tree `ba0977cc11dc9122fbc373e37c715cddb390b7a3`. Its source was absent initially, then matched the pinned 80,287,289 bytes and SHA-256. Both read-only verifiers exited successfully; the original zero-fit stop and amended 14-fit descriptive result remain separate. All 12 scientific artifact hashes match the released Git objects; all 260 tracked files and staged content were unchanged.
+
+The [downloaded JSON](2026-12-13-v0.3.0-gse314817-fresh-inputs/verification.json), [Markdown](2026-12-13-v0.3.0-gse314817-fresh-inputs/verification.md) and [artifact provenance](2026-12-13-v0.3.0-gse314817-fresh-inputs/artifact-provenance.json) preserve the new run independently of the earlier candidate evidence. No prior record was overwritten or assigned a later source commit. These observations establish computational distribution and reproduction by project automation; they do not supply human scientific approval or outside researcher use.

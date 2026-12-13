@@ -2,7 +2,7 @@
 
 The finite target for **v0.1** is a reusable, auditable research workflow demonstrated on public data. A release can contain null, contradictory or inconclusive results. A successful build, a plausible mechanism, or a favorable AI review does not establish a biological finding.
 
-This document defines acceptance criteria and records the verified v0.1.0 and v0.2.0 experimental prereleases below. The public website was separately deployed and checked. No DOI, human editorial approval or completion of the long-term project mission is claimed.
+This document defines acceptance criteria and records the verified v0.1.0, v0.2.0 and v0.3.0 experimental prereleases below. The public website was separately deployed and checked. No DOI, human editorial approval or completion of the long-term project mission is claimed.
 
 ## Required evidence for v0.1
 
@@ -100,7 +100,7 @@ The [project brief](../README.md) sets a 12–24 month aim: useful hypotheses or
 Track actual external reproduction, concrete corrections from domain researchers, documented use of an analysis/tool, and experiments that distinguish a hypothesis from its rivals. Link the observable evidence and preserve negative feedback. Page views, number of records, AI agreement and passing tests cannot substitute for these outcomes. Continued work should prioritize the smallest analysis or feedback request likely to change a research decision; retain a question as unresolved or stop it when available measurements cannot distinguish its central alternatives.
 
 
-## v0.3.0 candidate evidence — 13 December 2026
+## Historical v0.3.0 candidate evidence — 13 December 2026
 
 The operational candidate adds the separately frozen GSE314817 description while preserving its original input stop and all prior outcomes. [PR #19](https://github.com/streamentry/OpenHypothesis/pull/19) merged at `2a806da3deca147c477cf410e097473592150f74`, retaining all seven public scientific freezes in ancestry. All four [PR jobs](https://github.com/streamentry/OpenHypothesis/actions/runs/49058175147) and [main jobs](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859) passed.
 
@@ -111,3 +111,11 @@ The operational candidate adds the separately frozen GSE314817 description while
 - The [candidate CFF validation](verification/2026-12-13-v0.3.0-citation-candidate.json) checks version `0.3.0` against the official schema, omitting unobserved publication fields so the new immutable package does not cite v0.2.0.
 
 The subsequent release-ready change adds documentation, durable verification records, citation metadata and the explicit manifest decision. Scientific artifacts, engines and public freezes remain unchanged. This checklist authorizes an **experimental draft package** after the exact release-ready main commit passes CI; it does not record an already published v0.3.0 release. The publisher outcome and exact tag target must still be observed and recorded.
+
+## Verified v0.3.0 release — 13 December 2026
+
+[v0.3.0](https://github.com/streamentry/OpenHypothesis/releases/tag/v0.3.0) was published at **02:58:34 UTC (09:58:34 Asia/Ho_Chi_Minh)**. The tag resolves to `907978a14ea2057943c5645cc127711d1e490ba8`, tree `ba0977cc11dc9122fbc373e37c715cddb390b7a3`. All four jobs in [exact main CI](https://github.com/streamentry/OpenHypothesis/actions/runs/49059026977) and the preparation/publication jobs in [publisher run 49059071625](https://github.com/streamentry/OpenHypothesis/actions/runs/49059071625) succeeded. GitHub release `480039834` has `draft: false` and `prerelease: true`. The [release proof](verification/2026-12-13-v0.3.0-release.json) records the observed object, tag and workflow evidence.
+
+The [exact-tag fresh-input run](https://github.com/streamentry/OpenHypothesis/actions/runs/49059026959/attempts/1) separately verified the preserved v1 stop and v1.1 result. The shared input began absent and matched its frozen size/hash; all 12 scientific artifacts, 260 tracked files and staged content remained unchanged. The [downloaded record and independent Git-object comparison](verification/2026-12-13-v0.3.0-gse314817-fresh-inputs/artifact-provenance.json) are preserved alongside the earlier candidate run. All seven public scientific freezes remain ancestors, and the v0.1.0/v0.2.0 tags are unchanged.
+
+The finite v0.3.0 distribution milestone is complete. The separate [live-site observation](verification/2026-12-13-live-pages.json) retains its actual source commit `2a806da3deca147c477cf410e097473592150f74`. Age/collection confounding, exact upstream assignment settings, GSE291420 normalization provenance, outside use and human review remain unresolved; scientific status stays **draft**.
