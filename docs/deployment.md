@@ -1,5 +1,10 @@
 # GitHub Pages deployment
 
+## Latest observed deployment — 13 December 2026
+
+[Pages run 49058255884](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884) deployed `2a806da3deca147c477cf410e097473592150f74` after its build and deployment jobs succeeded; [main Research checks](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859) also passed. Direct HTTPS verification at 02:50:37–02:51:12 UTC fetched **15 HTML pages and 27 resources**, checked the canonical source/output contracts, matched all four figures byte-for-byte and confirmed all five analysis reports remain draft/noindex and excluded from the sitemap. The [complete live record](verification/2026-12-13-live-pages.json) includes exact run/job/step evidence, source tree and response hashes. The earlier deployment history below remains unchanged.
+
+
 The project is published at **[https://streamentry.github.io/OpenHypothesis/](https://streamentry.github.io/OpenHypothesis/)**. The [GitHub Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`. Manual runs remain available; their `deploy` input defaults to `false` for a build without publication. No repository-variable deployment gate is used.
 
 ## Verified deployment snapshot

@@ -1,0 +1,18 @@
+{
+  "status": "valid_candidate_citation",
+  "verified_at_utc": "2026-12-13T02:50:42.427988+00:00",
+  "candidate_version": "0.3.0",
+  "publication_observed": false,
+  "citation_path": "CITATION.cff",
+  "citation_sha256": "610b6d9990a7c56c4a64a1cf7f41ce970ed9be72b82d451cc9321cdd8b0639c9",
+  "schema_url": "https://citation-file-format.github.io/1.2.0/schema.json",
+  "schema_sha256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+  "schema_bytes": 63763,
+  "validator": "jsonschema.Draft7Validator with FormatChecker",
+  "optional_unobserved_fields_omitted": [
+    "date-released",
+    "commit",
+    "url"
+  ],
+  "interpretation": "The candidate package declares its version without claiming an observed publication date, tag commit or release URL. Existing release tags remain unchanged."
+}

@@ -2,7 +2,7 @@
 
 The [GSE314817 reproduction workflow](../.github/workflows/reproduce-gse314817.yml) verifies two separate records using the same checksum-pinned source: the original v1 integer-input stop and the separately frozen fractional-count v1.1 description. The [wrapper](../tools/reproduce_gse314817.py) preserves both sets of scientific artifacts and records their integrity before and after verification.
 
-**Hosted status:** no fresh hosted success is established by this document. A completed run at the intended commit and its compact verification record must be inspected before claiming one. The [earlier four-analysis hosted success](reproduction.md) does not cover either GSE314817 record. Synthetic CI and local replay are also distinct from fresh hosted acquisition.
+**Verified fresh hosted reproduction:** [run 49058255906, attempt 1](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255906/attempts/1) passed on **13 December 2026** at commit `2a806da3deca147c477cf410e097473592150f74`. The downloaded [verification record](verification/2026-12-13-gse314817-fresh-inputs/verification.json) confirms an initially absent source cache, its exact acquired size/SHA-256, both successful read-only verifiers, and unchanged contents for all 12 scientific records and all 255 tracked files, with a clean Git index before and after. The [artifact provenance](verification/2026-12-13-gse314817-fresh-inputs/artifact-provenance.json) independently matches those records to the exact Git tree and preserves the archive identity. This is observed project-automation reproduction, not outside researcher or biological replication. The [earlier four-analysis workflow](reproduction.md) is a separate path.
 
 ## What successful verification means
 
