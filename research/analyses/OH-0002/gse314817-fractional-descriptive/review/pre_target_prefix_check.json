@@ -1,0 +1,28 @@
+{
+  "source_sha256": "8ce8d807e0bf76afc740a5459e2f473c33ca49bc5e7ea5c2bae6cf3658e0c338",
+  "access_scope": "Gene-name fields only in the five already validated source rows; no numeric values inspected and no later line parsed",
+  "rows": [
+    {
+      "source_line": 2,
+      "gene_name": "Xkr4"
+    },
+    {
+      "source_line": 3,
+      "gene_name": "Rp1"
+    },
+    {
+      "source_line": 4,
+      "gene_name": "Sox17"
+    },
+    {
+      "source_line": 5,
+      "gene_name": "Mrpl15"
+    },
+    {
+      "source_line": 6,
+      "gene_name": "Lypla1"
+    }
+  ],
+  "any_fixed_target_in_prefix": false,
+  "gzip_read_ahead": "Possible; not parsed or inspected"
+}
