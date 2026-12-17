@@ -26,6 +26,8 @@
 - [x] Publish a separate [pre-target count-estimate amendment](../research/analyses/OH-0002/gse314817-fractional-descriptive/plan.md) and execute its unchanged 14-fit family: all coefficients are descriptively positive. Exact source/aggregate accounting passes; retain age/collection confounding, unknown upstream assignment settings, the original v1 stop and the earlier cohort's opposite direction.
 - [ ] Obtain human domain feedback and document whether it changes the estimand, interpretation or next experiment.
 
+The two open items above need the project owner. The [17 December Owner Decision Packet](decisions/2026-12-17-owner-decision-packet.md) lists the three choices that unblock them.
+
 The [PR #5 cohort screen and Owner Decision Packet](../research/analyses/OH-0001/cohort-screen.md) remain a historical record of the earlier decision point: no eligible OH-0001 cohort was verified in those rounds. The later bulk work answers a different question; it neither rescues that cell-decomposition design nor leaves the OH-0002 execution decision pending.
 
 OH-0001 remains **draft / analysis infeasible**. OH-0002 also remains editorially **draft**. Its GSE291420 result contradicts only the narrow positive conditional prediction on supplied values; the unadjusted age interval crosses zero and the normalization conflict remains unresolved. The later GSE314817 description has positive directions across all 14 fixed fits, while age and collection cohort remain inseparable. The opposite directions are preserved without pooling. No result establishes a macrophage mechanism, causal aging effect or human-health claim.
