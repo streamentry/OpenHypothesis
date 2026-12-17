@@ -1,0 +1,40 @@
+{
+  "id": "OH-0002-GSE291420-count-scale-v1",
+  "date": "2026-12-18",
+  "role": "post_outcome_measurement_diagnostic",
+  "base": "6f02fe5c6efe2297448d94381be1885bf35db975",
+  "anchors": "minimum positive per column from odd one-based data rows only",
+  "holdout": "all even one-based data rows",
+  "source_protocol": "research/analyses/OH-0002/measurement-audit/protocol.json",
+  "sample_map": "research/analyses/OH-0002/replication/samples.csv",
+  "run_inventory": "data/manifests/2026-12-13-gse291420-raw-source-feasibility.json",
+  "pinned_sha256": {
+    "research/analyses/OH-0002/measurement-audit/protocol.json": "d60bb13147137ee2e316e569d67ce2e31e4a114ce48f0a7f7c03b7d02bd3e8b0",
+    "research/analyses/OH-0002/replication/samples.csv": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+    "data/manifests/2026-12-13-gse291420-raw-source-feasibility.json": "6f3b93b87c813040f9f2cc17863578b3dcf9228ad0cf52d69b259e00fdc56a5f",
+    "tools/gse291420_measurement_audit.py": "aca65eb7719236a1dfe664faa4bf7be29f81d99de72e48f7e49ed7d016ff07cc"
+  },
+  "rows": 51810,
+  "samples": 45,
+  "cells": 2331450,
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-12,
+  "maximum_candidate_integer": 2147483647,
+  "reference_rule": "all and only rows with candidate K > 0 in every column",
+  "normalization": "exp(median across reference rows of [ln K minus arithmetic mean ln K across all 45 samples])",
+  "gates": [
+    "integer_spacing",
+    "median_ratio_replay"
+  ],
+  "counts_budget": "conditional diagnostic only, no more than one assigned count per single-end SRA spot",
+  "labels": [
+    "input_gate_failed",
+    "spacing_rejected",
+    "no_reference_rows",
+    "spacing_only",
+    "full_ratio_compatible"
+  ],
+  "author_pipeline_verified": false,
+  "independent_replication": false,
+  "measurement_provisional": true
+}
