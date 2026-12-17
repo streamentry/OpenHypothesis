@@ -10,6 +10,10 @@ on:
       - 'tools/acquire_bulk_inputs.py'
       - 'tools/tests/test_acquire_bulk_inputs.py'
       - 'tools/bulk_*.py'
+      - 'tools/gse291420_count_scale.py'
+      - 'tools/certify_gse291420_scale.py'
+      - 'tools/gse291420_measurement_audit.py'
+      - 'data/manifests/2026-12-13-gse291420-raw-source-feasibility.json'
       - 'tools/tms_metadata.py'
       - 'requirements-analysis.txt'
       - 'data/manifests/oh-0002-candidate.json'
@@ -68,6 +72,14 @@ jobs:
           python3 tools/reproduce_release.py
           --require-empty-cache
           --output-dir "$RUNNER_TEMP/openhypothesis-reproduction"
+      - name: Verify the frozen GSE291420 count scale from the same fresh input
+        run: python3 tools/gse291420_count_scale.py --verify --cache data/raw/OH-0002-replication
+      - name: Check the integer candidate and ratio bounds using exact arithmetic
+        run: >-
+          python3 tools/certify_gse291420_scale.py
+          --source data/raw/OH-0002-replication/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz
+      - name: Confirm both added checks left the checkout unchanged
+        run: git diff --exit-code HEAD --
       - name: Add the verification record to the job summary
         if: always()
         shell: bash

@@ -1,0 +1,47 @@
+{
+  "analysis_id": "OH-0002-GSE291420-count-scale-v1",
+  "started_at_utc": "2026-12-17T17:31:05.563510+00:00",
+  "completed_at_utc": "2026-12-17T17:31:13.773664+00:00",
+  "command": [
+    "python3",
+    "tools/gse291420_count_scale.py",
+    "--record"
+  ],
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "inputs": {
+    "freeze_commit": "e62601d5bdb6ce289aa16a90e2141f16371ebd71",
+    "plan": {
+      "bytes": 6921,
+      "sha256": "cbe058f135f43b85cdef6af471763671dbb38781361287dd4a4ae0424d4b4524"
+    },
+    "protocol": {
+      "bytes": 1843,
+      "sha256": "d17d4eef4fd398b5396f52fe479a57cbe8abd80fabb5fb7b12844f42fd908f53"
+    },
+    "source": {
+      "filename": "GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291420/suppl/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+      "bytes": 6336587,
+      "sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909"
+    },
+    "pinned_files": {
+      "research/analyses/OH-0002/measurement-audit/protocol.json": "d60bb13147137ee2e316e569d67ce2e31e4a114ce48f0a7f7c03b7d02bd3e8b0",
+      "research/analyses/OH-0002/replication/samples.csv": "62c69915276c119fcdee0f48f00d8ff0818b7d027c3718dd126f41704c33c0c6",
+      "data/manifests/2026-12-13-gse291420-raw-source-feasibility.json": "6f3b93b87c813040f9f2cc17863578b3dcf9228ad0cf52d69b259e00fdc56a5f",
+      "tools/gse291420_measurement_audit.py": "aca65eb7719236a1dfe664faa4bf7be29f81d99de72e48f7e49ed7d016ff07cc"
+    },
+    "engine": {
+      "bytes": 11781,
+      "sha256": "2bda046c6b2ac29ba45cf96e00b8f0d6518bc5e58a29e007704aba571572edf5"
+    }
+  },
+  "results": {
+    "bytes": 35681,
+    "sha256": "8f8fc9fcb3953f5cb97879ce2f49a03813c053cef960ccc20af553b9fcf272b2"
+  },
+  "classification": "full_ratio_compatible",
+  "cache": "data/raw/gse291420-provenance/GSE291420_Ageing-mouse-liver_Normalized-Counts.txt.gz",
+  "status": "draft",
+  "prior_same_cohort_outcomes_known": true
+}

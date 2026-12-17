@@ -2,6 +2,10 @@
 
 **Status:** draft for the project owner. **Prepared by:** an unattended scheduled AI run. **Scope:** Milestone 1's two open items in [roadmap.md](../roadmap.md). No message was sent, no data was downloaded, and no analysis or protocol changed.
 
+## Update on 18 December 2026
+
+The owner approved the exact producer question. The first posting attempt received HTTP 403 from the GitHub integration. See the [request and delivery status](../../research/notes/2026-12-13-gse291420-provenance-request.md) before acting. The new [count-scale construction](../../research/analyses/OH-0002/count-scale/report.md) narrows the interpretation using the existing public deposit. It does not verify the producer or require the proposed raw-read pilot. The choices below record the earlier decision point.
+
 ## Why this exists
 
 Every remaining Milestone 1 item now needs a person to act. The research log's 13 December decision says no new analysis or process document is needed to extend the completed v0.3.0 cycle. More agent work on the same cohorts would add review load without new evidence. Each decision below takes under five minutes and moves real work forward.
@@ -10,7 +14,7 @@ Every remaining Milestone 1 item now needs a person to act. The research log's 1
 
 - **Decision needed:** post the already drafted, unchanged question to the author-linked code repository's issue tracker: yes or no.
 - **Evidence:** [provenance request](../../research/notes/2026-12-13-gse291420-provenance-request.md) (exact title, body, destination and stopping rule); [log-range clarification](../../research/notes/2026-12-13-gse291420-log-range-clarification.md); [raw-source audit](../../research/notes/2026-12-13-gse291420-raw-source-feasibility.md). The raw-source audit names the producer/export code as "the smallest decisive next evidence". The request asks about data interpretation and does not claim the paper is wrong.
-- **Recommended default:** yes. The owner posts it personally. Agents must not post it (AGENTS.md: no external contact).
+- **Original recommendation:** the owner could post it personally. The owner has since authorized the exact text. The earlier attribution of a blanket contact ban to this repository’s AGENTS.md was incorrect.
 - **If deferred:** the GSE291420 normalization gate stays open, and the 45-sample result stays `measurement_provisional`.
 - **Action:** open the request file, copy the "Exact proposed issue title" and "Exact proposed issue body" sections, and post them as an issue on the destination named there. Then record the URL and date in the request file.
 
