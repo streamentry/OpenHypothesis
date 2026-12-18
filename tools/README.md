@@ -224,3 +224,14 @@ const report = infer(mouseRows, {
 ```
 
 The tests cover exact identities, covariance, finite arithmetic, biological unit weighting, invalid inputs, deterministic and paired resampling, the 4-young/2-old failure case, confounding/imbalance gates, pending sensitivity evidence, influence diagnostics, and actual CLI exit behavior. Every passing/contradicting example is explicitly synthetic.
+
+## GSE291420 count-scale reconstruction
+
+A [post-outcome measurement diagnostic](../research/analyses/OH-0002/count-scale/report.md) checks the complete archived liver file against one specific normalization model. Use a full Git checkout containing [the public freeze](https://github.com/streamentry/OpenHypothesis/commit/e62601d5bdb6ce289aa16a90e2141f16371ebd71) and Python 3.12.16. No packages are required.
+
+```sh
+python3 tools/gse291420_count_scale.py --verify --download
+python3 tools/certify_gse291420_scale.py
+```
+
+The first command acquires the pinned compressed GEO file only when missing. Omit `--download` for offline replay. The second independently checks the decimal source, candidate hash, all normalization inequalities, run metadata and the premises of the [conditional uniqueness proof](../research/analyses/OH-0002/count-scale/uniqueness.md) with exact arithmetic. Both preserve the recorded outputs. Use `--cache DIRECTORY` for the first and `--source FILE.gz` for the second to use an existing download. A pass says nothing about the producer's actual choice of inputs. Report any discrepancy with the revision, operating system and Python version.

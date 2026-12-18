@@ -1,0 +1,30 @@
+{
+  "started_at_utc": "2026-12-17T17:33:45.688394+00:00",
+  "completed_at_utc": "2026-12-17T17:33:59.306143+00:00",
+  "command": [
+    "python3",
+    "tools/certify_gse291420_scale.py",
+    "--record"
+  ],
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "result": {
+    "analysis_id": "OH-0002-GSE291420-count-scale-v1",
+    "role": "post_outcome_exact_check",
+    "source_sha256": "ac51111d4573346d573c40209593b88915d88485079861478940b7087708f909",
+    "primary_results_sha256": "8f8fc9fcb3953f5cb97879ce2f49a03813c053cef960ccc20af553b9fcf272b2",
+    "checker_sha256": "8fa6b2c4fded78fce471053e9725e43322769152f838f967b7a201d43aaf72a6",
+    "candidate_sha256": "abe42866853e530b12598d09b02f3830d9cd116b343553cc889fd743b2ff6fad",
+    "exact_spacing_cells_passed": 2331450,
+    "exact_forward_cells_passed": 2331450,
+    "references": 11308,
+    "factor_checks_passed": 45,
+    "minimum_unit_fraction": "24904974110821/62500000000000",
+    "minimum_column_maximum_integer": 40717,
+    "per_sample_counts_and_run_budgets_agree": true,
+    "conditional_uniqueness_within_declared_model": true,
+    "integer_upper_bound": 2147483647,
+    "author_pipeline_verified": false,
+    "independent_biological_replication": false
+  }
+}

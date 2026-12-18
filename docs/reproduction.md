@@ -12,6 +12,10 @@ The annotation transfer succeeded at the **original EBI HTTPS endpoint on its fi
 
 The ratio verifier used the Git-backed three-gene derived values from the same 45-animal cohort; it did not perform a new raw-source re-extraction. The separate Table S1 workbook [measurement audit](../research/analyses/OH-0002/measurement-audit/report.md) was not rerun by this workflow. This observed success establishes the stated computational reproduction for the recorded commit and environment, with the scientific classifications and limitations below preserved. It is not outside human reproduction or biological validation.
 
+## Additional count-scale checks
+
+After the original four-command wrapper, the workflow now verifies the [GSE291420 count-scale result](../research/analyses/OH-0002/count-scale/report.md) and runs the [exact-arithmetic checker](../tools/certify_gse291420_scale.py) against the same freshly downloaded liver object. A final comparison checks tracked content. The two added step conclusions appear separately in the job log. The historical wrapper's compact artifact continues to describe its own four verifiers only. The original runs above predate these additions.
+
 ## What runs
 
 The workflow runs on pushes to `main` that change its own definition, the numerical/acquisition tools, their pinned requirements, the relevant source manifest or OH-0002 analysis records. It can also be started from **Actions → Published-data reproduction → Run workflow** on `main`. There is no pull-request trigger. Manual requests on another branch and fork repositories are skipped.
