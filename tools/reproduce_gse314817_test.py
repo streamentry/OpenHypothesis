@@ -8,12 +8,14 @@ import tempfile
 import unittest
 from unittest import mock
 
+from git_env import isolate_git_env
 import reproduce_gse314817 as reproduction
 from reproduce_release import git as real_git, tracked_snapshot as real_tracked_snapshot
 
 
 class ReproductionTests(unittest.TestCase):
     def setUp(self):
+        isolate_git_env(self)
         self.temporary = tempfile.TemporaryDirectory()
         self.base = Path(self.temporary.name)
         self.root, self.output = self.base / "repo", self.base / "external-record"

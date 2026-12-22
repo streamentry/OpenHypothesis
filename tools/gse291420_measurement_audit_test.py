@@ -17,6 +17,7 @@ from unittest.mock import patch
 import xml.etree.ElementTree as ET
 import zipfile
 
+from git_env import isolate_git_env
 import gse291420_measurement_audit as audit
 
 
@@ -204,6 +205,9 @@ class ParserTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
+    def setUp(self):
+        isolate_git_env(self)
+
     def test_modified_frozen_document_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
