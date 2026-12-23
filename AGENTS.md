@@ -11,3 +11,7 @@ Read README.md, docs/methodology.md, docs/ai-collaboration-protocol.md and docs/
 - Use public, appropriately licensed data. Do not redistribute raw data or personal information without authorization. No medical advice or actionable hazardous biological research.
 - Run npm test from the repository root for the dependency-free checks. Do not claim an analysis was run unless outputs and execution provenance exist.
 - Prefer small reviewable PRs; retain rejected and superseded records with reasons.
+
+## Search and AI visibility
+
+Follow [the SEO and GEO rules](docs/SEO-GEO.md) when changing public pages or research summaries. Visibility never justifies a stronger claim, an early publication or a weaker check.
