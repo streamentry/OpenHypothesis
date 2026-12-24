@@ -8,7 +8,7 @@ OpenHypothesis welcomes corrections, competing explanations, replication attempt
 4. Separate evidence from inference. Specify what would falsify the claim and what would merely leave it unresolved.
 5. For computational work, link a frozen analysis plan, dataset manifest, runnable code, environment and results (including failures).
 6. Run npm test; open a focused pull request with limitations and review status.
-7. Obtain editorial human review before changing a draft to a reviewed publication. Never imply independent biological validation unless it exists.
+7. Obtain editorial human review before changing a draft to a reviewed publication. A record with status `reviewed` or `tested` must name that review in an `editorialReview` frontmatter link to a file in this repository; `npm run validate` fails without it. The check confirms a record is linked, not that a person approved it. Never imply independent biological validation unless it exists.
 
 Please disclose material AI assistance, conflicts of interest and data/license restrictions. Report errors through a GitHub issue with the affected claim and a primary source if available. Do not include confidential, identifying or improperly licensed data.
 
