@@ -16,7 +16,14 @@ const common = {
   status,
   tags: z.array(z.string().min(1)).min(1),
   sources: z.array(z.url()).min(1),
+  // Link to the recorded human editorial review. tools/validate-research.mjs
+  // checks that the file exists; this schema only requires the link.
+  editorialReview: z.string().min(1).optional(),
 };
+const reviewGate = [
+  (data: { status: string; editorialReview?: string }) => !['reviewed', 'tested'].includes(data.status) || Boolean(data.editorialReview),
+  'A reviewed or tested record requires an editorialReview link',
+] as const;
 
 const hypotheses = defineCollection({
   loader: glob({
@@ -38,7 +45,9 @@ const hypotheses = defineCollection({
     .refine(data => data.analysisStatus === 'completed'
       ? Boolean(data.analysisOutcome && data.analysisResult)
       : data.analysisOutcome === undefined && data.analysisResult === undefined,
-    'A completed analysis requires an outcome and result link; unfinished analyses cannot claim a result'),
+    'A completed analysis requires an outcome and result link; unfinished analyses cannot claim a result')
+    .refine(...reviewGate)
+    .refine(data => data.status !== 'tested' || data.analysisStatus === 'completed', 'A tested record requires a completed analysis'),
 });
 
 const literature = defineCollection({
@@ -47,7 +56,8 @@ const literature = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
   schema: z.object({ ...common, id: z.string().regex(/^LM-\d{4}$/) }).strict()
-    .refine(data => data.updated >= data.date, 'Update date precedes initial date'),
+    .refine(data => data.updated >= data.date, 'Update date precedes initial date')
+    .refine(...reviewGate),
 });
 
 const methodology = defineCollection({
