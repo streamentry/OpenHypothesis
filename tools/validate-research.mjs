@@ -11,6 +11,10 @@ const date = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(va
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 
 const promoted = new Set(['reviewed', 'tested']);
+// Keep these fields in step with the strict schemas in website/src/content.config.ts.
+const commonFields = ['id', 'title', 'description', 'date', 'updated', 'status', 'tags', 'sources', 'editorialReview'];
+const literatureFields = new Set(commonFields);
+const hypothesisFields = new Set([...commonFields, 'confidence', 'kind', 'analysisStatus', 'analysisOutcome', 'analysisResult', 'assumptions', 'falsification', 'analysis']);
 
 function readFrontmatter(source, fail) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -40,10 +44,36 @@ function validateEditorialGate(data, filename, root, fail) {
   }
 }
 
+function requireText(data, keys, fail) {
+  for (const key of keys) if (!text(data[key])) fail(`${key} is required`);
+}
+
+function requireTextList(data, keys, fail) {
+  for (const key of keys) {
+    if (!Array.isArray(data[key]) || !data[key].length || !data[key].every(text)) fail(`${key} must contain nonempty strings`);
+  }
+}
+
+// Rules every published record shares, whatever its type.
+function validateCommon(data, fields, filename, root, fail) {
+  const unknown = Object.keys(data).find(key => !fields.has(key));
+  if (unknown !== undefined) fail(`unknown field: ${unknown}`);
+  requireText(data, ['title', 'description'], fail);
+  validateEditorialGate(data, filename, root, fail);
+  if (!date(data.date) || !date(data.updated) || data.updated < data.date) fail('invalid or reversed ISO dates');
+  requireTextList(data, ['tags', 'sources'], fail);
+  for (const sourceUrl of data.sources) {
+    let url;
+    try { url = new URL(sourceUrl); } catch { fail('invalid source URL'); }
+    if (url.protocol !== 'https:' || url.username || url.password) fail('sources require public HTTPS URLs without credentials');
+  }
+}
+
 export function validateLiterature(source, filename, root) {
   const fail = message => { throw new Error(`${relative(root, filename)}: ${message}`); };
   const { data } = readFrontmatter(source, fail);
-  validateEditorialGate(data, filename, root, fail);
+  if (!/^LM-\d{4}$/.test(data.id)) fail('id must be LM- followed by four digits');
+  validateCommon(data, literatureFields, filename, root, fail);
   return data;
 }
 
@@ -51,18 +81,10 @@ export function validateHypothesis(source, filename, root) {
   const fail = message => { throw new Error(`${relative(root, filename)}: ${message}`); };
   const { data, body } = readFrontmatter(source, fail);
   if (!/^OH-\d{4}$/.test(data.id)) fail('id must be OH- followed by four digits');
-  for (const key of ['title', 'description', 'kind', 'analysis']) if (!text(data[key])) fail(`${key} is required`);
-  validateEditorialGate(data, filename, root, fail);
+  validateCommon(data, hypothesisFields, filename, root, fail);
+  requireText(data, ['kind', 'analysis'], fail);
   if (!confidenceLevels.has(data.confidence)) fail('unknown confidence');
-  if (!date(data.date) || !date(data.updated) || data.updated < data.date) fail('invalid or reversed ISO dates');
-  for (const key of ['tags', 'assumptions', 'falsification', 'sources']) {
-    if (!Array.isArray(data[key]) || !data[key].length || !data[key].every(text)) fail(`${key} must contain nonempty strings`);
-  }
-  for (const sourceUrl of data.sources) {
-    let url;
-    try { url = new URL(sourceUrl); } catch { fail('invalid source URL'); }
-    if (url.protocol !== 'https:' || url.username || url.password) fail('sources require public HTTPS URLs without credentials');
-  }
+  requireTextList(data, ['assumptions', 'falsification'], fail);
   if (!linkedFile(data.analysis, filename, root)) fail('analysis must link to an existing file within the repository');
   if (!analysisStatuses.has(data.analysisStatus ?? 'not-started')) fail('unknown analysis status');
   if (data.analysisStatus === 'completed') {
@@ -74,25 +96,25 @@ export function validateHypothesis(source, filename, root) {
   return data;
 }
 
-export function validateResearch(root) {
-  const directory = resolve(root, 'research/hypotheses');
+// The site loads records with a **/*.md glob, so subfolders count here too.
+function validateFolder(directory, root, validate, kind) {
   const ids = new Set();
-  const files = readdirSync(directory).filter(name => name.endsWith('.md')).sort();
-  if (!files.length) throw new Error('No hypotheses found');
-  for (const name of files) {
+  const names = readdirSync(directory, { recursive: true }).filter(name => name.endsWith('.md')).sort();
+  for (const name of names) {
     const filename = resolve(directory, name);
-    const data = validateHypothesis(readFileSync(filename, 'utf8'), filename, root);
-    if (ids.has(data.id)) throw new Error(`Duplicate hypothesis id: ${data.id}`);
-    ids.add(data.id);
+    const { id } = validate(readFileSync(filename, 'utf8'), filename, root);
+    if (ids.has(id)) throw new Error(`Duplicate ${kind} id: ${id}`);
+    ids.add(id);
   }
+  return names.length;
+}
+
+export function validateResearch(root) {
+  const count = validateFolder(resolve(root, 'research/hypotheses'), root, validateHypothesis, 'hypothesis');
+  if (!count) throw new Error('No hypotheses found');
   const maps = resolve(root, 'research/literature');
-  if (existsSync(maps)) {
-    for (const name of readdirSync(maps).filter(name => name.endsWith('.md')).sort()) {
-      const filename = resolve(maps, name);
-      validateLiterature(readFileSync(filename, 'utf8'), filename, root);
-    }
-  }
-  return files.length;
+  if (existsSync(maps)) validateFolder(maps, root, validateLiterature, 'literature');
+  return count;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

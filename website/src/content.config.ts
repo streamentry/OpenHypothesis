@@ -8,6 +8,11 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
   return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
 }, 'Expected a valid ISO calendar date');
 const status = z.enum(['draft', 'reviewed', 'tested', 'superseded', 'rejected']);
+// Same rule as tools/validate-research.mjs; z.url() alone accepts any scheme.
+const source = z.url().refine(value => {
+  const url = URL.parse(value);
+  return url?.protocol === 'https:' && !url.username && !url.password;
+}, 'Sources require public HTTPS URLs without credentials');
 const common = {
   title: z.string().min(1),
   description: z.string().min(1),
@@ -15,7 +20,7 @@ const common = {
   updated: date,
   status,
   tags: z.array(z.string().min(1)).min(1),
-  sources: z.array(z.url()).min(1),
+  sources: z.array(source).min(1),
   // Link to the recorded human editorial review. tools/validate-research.mjs
   // checks that the file exists; this schema only requires the link.
   editorialReview: z.string().min(1).optional(),
